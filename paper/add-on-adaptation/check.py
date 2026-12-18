@@ -14,6 +14,8 @@ SOURCE = (HERE / "draft.src.md").read_text(encoding="utf-8")
 
 # The draft calls each of these a gain, a loss, or a difference that includes zero.
 ABOVE_ZERO = """
+pending.olist pending.chicago_sanitation rerank.nfcorpus rerank.scifact rerank.seen
+multi.monthly_tree_plus_13 multi.cost
 om.gain cb.gain om.vs_global cb.vs_bias ch2.blend ch2.blend_vs_operator ch2.paired
 ch1.profile ch2.profile ny26.vs_operator ny26.vs_bias
 se.nfcorpus.rma_minus_logistic se.scifact.rma_minus_logistic se.scifact.rma_minus_knn
@@ -21,15 +23,32 @@ se.scifact.rma_minus_document in.qwen.rma_gain in.bge.rma_gain in.qwen.clinc in.
 in.qwen.local_vs_rma in.qwen.head
 """.split()
 BELOW_ZERO = """
+pending.nyc_hpd rerank.hybrid
 ol.frozen ny25.vs_monthly re.ecom.vs_refit re.home.vs_refit tr.cook.vs_global
 tr.eta.vs_global tr.eta.vs_bare ch2.paired_vs_blend rep.operator rep.self
 """.split()
 INCLUDES_ZERO = """
+pending.nyc_dep multi.frozen_tree_plus_13 multi.linear_13
 om.mae_gain om.frozen_gain ol.addon ny25.vs_frozen ny26.vs_frozen ny26.vs_monthly
 ch1.own ch2.own ch2.covariate tr.cook.vs_bare tr.cook.delayed tr.eta.delayed
 ae.vs_additive se.nfcorpus.rma_minus_knn se.nfcorpus.rma_minus_similar
 in.bge.local_vs_rma in.bge.head in.siglip.head rep.blend rep.early
 """.split()
+
+
+def test_follow_up_decisions():
+    from claims import MULTI, CITY, RERANK
+
+    statuses = at(MULTI, "verdicts.delay_0")
+    assert statuses["claim_1"]["status"] == "not_proved"
+    assert statuses["claim_1_tree_variant"]["status"] == "passed"
+    assert statuses["claim_2"]["status"] == "not_proved"
+    assert raw("multi.frozen_tree_plus_13.ci")[0] > -0.5
+    assert raw("multi.linear_13.ci")[0] < -0.5
+    assert raw("multi.saving") > 50
+    assert not at(CITY, "verdict.level_one") and not at(CITY, "verdict.level_two")
+    assert not at(RERANK, "datasets.fiqa.selection.sota_cal.fast.active")
+    assert at(RERANK, "datasets.scifact.paired.sota_cal_fast__minus__sota_cal.unseen.mean") == 0
 
 
 def test_draft_is_the_current_build():

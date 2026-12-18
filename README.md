@@ -31,6 +31,9 @@ An independent technical audit reviewed all tracks and documented substantial ba
 
 - **What the evidence supports**
   - `FrozenAdaptiveMixture` (immediate feedback) and `BinaryLossBudget` (arbitrary settlement order) enforce a proved $\ln 2$ cumulative binary log-loss excess cap against the frozen model, checked in Lean 4 and CI ([`theory/README.md`](theory/README.md)).
+  - On [three unseen years of NYISO load](benchmarks/add-on/grid-load-nyiso-replication/README.md), a yearly LightGBM correction plus 13 residual weights met the half-percent MAE tolerance using **71% less model CPU** than plain monthly refits. Against the best tested monthly tree, it used 87% less CPU with 0.87% higher MAE. That second comparison was exploratory.
+  - With [backlog counts already in the monthly tree](benchmarks/add-on/service-requests-311/README.md), the pending-order adapter lowered RMSE by 3.24% on Olist and 0.89% in Chicago sanitation. The NYC housing result was worse and the NYC environmental result inconclusive.
+  - [Fast memory on calibrated BGE-reranker-v2-m3](benchmarks/add-on/search-reranking-sota/README.md) raised nDCG@10 by 0.0321 on NFCorpus and 0.0475 on SciFact. Improvements concentrated on recurring documents. It stayed off on FiQA.
   - On [eight new forecasting series](benchmarks/add-on/eight-series/README.md), full RMA won 4/8 against a matched global mixer (median reduction −0.29%).
   - On [65,327 Olist checkouts](benchmarks/add-on/delivery-olist/README.md), replacing monthly refits with a frozen tree plus receipt-driven RMA increased RMSE by 3.61%. Adding RMA between refits showed no reliable RMSE improvement. A separate [exploratory pending-order adapter](benchmarks/add-on/delivery-pending-orders/README.md) reduced RMSE by 4.91% on monthly LightGBM and 4.85% on monthly CatBoost. Both runs used the same orders from one marketplace.
   - On [12 grid regions](benchmarks/add-on/grid-load-chronos/README.md), blending Chronos-3 with corrected operator forecasts improved median RMSE by 2.14% over Chronos-3 given the same input. The [second panel](paper/add-on-adaptation/draft.md#5-follow-up-tests) missed its replication target with 8 wins in 12 regions and an interval spanning zero. See the [forecast adapter examples](docs/forecast-adapters.md).
@@ -166,7 +169,7 @@ See [`theory/README.md`](theory/README.md) and [`theory/design-bounds.md`](theor
 
 ### Add-on studies ([`benchmarks/add-on/`](benchmarks/add-on/))
 
-Each study puts an adapter on top of an already strong model. The [results table](benchmarks/add-on/README.md) lists all ten with their status.
+Each study puts an adapter on top of an already strong model. The [results table](benchmarks/add-on/README.md) lists all thirteen with their status.
 
 | Study | Target | Outcome | Link |
 | :--- | :--- | :--- | :--- |

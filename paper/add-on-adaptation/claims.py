@@ -339,6 +339,34 @@ for enc in ("qwen", "bge"):
     claim(f"gate.{enc}", GATE, f"{enc}.gated_vs.base.gain_pp")
 
 
+# Follow-ups to the three open comparisons in the first draft.
+MULTI = "grid-load-nyiso-replication/results/nyiso-multiyear-results.json"
+STRONGER = "grid-load-nyiso-replication/results/stronger-comparison.json"
+BACKLOG = "delivery-pending-orders/results/olist-strong-base-results.json"
+CITY = "service-requests-311/results/civic-results.json"
+RERANK = "search-reranking-sota/results/results.json"
+
+pooled = "delay_0.pooled_2022_2024"
+for arm in ("monthly_tree", "frozen_tree_plus_13", "monthly_tree_with_13_features"):
+    claim(f"multi.cpu.{arm}", MULTI, f"{pooled}.cpu_seconds.{arm}")
+    claim(f"multi.mae.{arm}", MULTI, f"{pooled}.mae_mw.{arm}", "3")
+for arm in ("linear_13", "frozen_tree_plus_13", "monthly_tree_plus_13"):
+    gain(f"multi.{arm}", MULTI, f"{pooled}.contrasts.{arm}.monthly_tree", "gain_pct", "ci95_pct")
+claim("multi.saving", STRONGER, "saving_vs_monthly_pct", "1")
+claim("multi.best_saving", STRONGER, "cpu_saving_pct", "1")
+gain("multi.cost", STRONGER, "main", "excess_mae_pct", "ci95_pct")
+contrast = "contrasts.arm6_strong_regional_vs_arm5_strong"
+gain("pending.olist", BACKLOG, f"original.{contrast}", "rmse_gain_pct", "rmse_ci95_pct")
+for stream in ("chicago_sanitation", "nyc_dep", "nyc_hpd"):
+    gain(f"pending.{stream}", CITY, f"streams.{stream}.{contrast}", "rmse_gain_pct", "rmse_ci95_pct")
+claim("pending.mean", CITY, "verdict.mean_gain_pct")
+for dataset in ("nfcorpus", "scifact"):
+    low_high(f"rerank.{dataset}", RERANK,
+             f"datasets.{dataset}.paired.sota_cal_fast__minus__sota_cal.all")
+low_high("rerank.seen", RERANK, "datasets.scifact.paired.sota_cal_fast__minus__sota_cal.seen")
+low_high("rerank.hybrid", RERANK, "datasets.scifact.paired.sota_cal_hybrid__minus__sota_cal.unseen")
+
+
 def raw(name: str):
     if name in CLAIMS:
         file, path, _ = CLAIMS[name]
