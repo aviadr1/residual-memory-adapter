@@ -19,7 +19,7 @@ Each study here puts an adapter on top of a model that is already strong, such a
 
 **Local protocol** means the rules in `protocol.md` were written on this machine before scoring. They were not registered anywhere. **Exploratory** means the data had already been examined when the comparison was chosen. **Post-hoc** means the comparison was added after the scores were seen.
 
-This table is the index of these studies, and each study's README repeats its status under the title. The root README and `docs/standards-and-gaps.md` quote some of the same numbers.
+This table is the index of these studies, and each study's README repeats its status under the title. The root README and `docs/standards-and-gaps.md` quote some of the same numbers. The [working paper draft](../../paper/add-on-adaptation/draft.md) reads all of its numbers from the `results/` folders here.
 
 ## What is in a study folder
 
