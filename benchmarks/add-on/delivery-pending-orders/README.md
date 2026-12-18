@@ -1,5 +1,7 @@
 # Learning from orders still in transit
 
+**Status:** Exploratory. [What the status words mean](../README.md#studies).
+
 **In an exploratory replay of the same 65,327 Olist checkouts, a daily
 delivery-rate correction reduced RMSE by 4.91% for monthly LightGBM
 and 4.85% for monthly CatBoost.** We developed the correction after

@@ -1,5 +1,7 @@
 # Correcting NYISO's day-ahead forecast
 
+**Status:** Local protocol, then a second one for 2026 written after the 2025 scores. [What the status words mean](../README.md#studies).
+
 **A 13-weight correction reduced 2026 mean absolute error by 17.73%**
 against the archived operator forecast and by 6.40% against a rolling
 bias correction. It used 20.5% of the CPU time of monthly tree refits

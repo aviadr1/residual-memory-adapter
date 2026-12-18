@@ -1,5 +1,7 @@
 # SigLIP 2 land-use transfer
 
+**Status:** Local protocol. [What the status words mean](../README.md#studies).
+
 The default `RepresentationAdapter` had the lowest log loss, but the
 primary accuracy comparison was inconclusive and the adapter cost more.
 Against additive logistic regression it gained **0.41 percentage points**

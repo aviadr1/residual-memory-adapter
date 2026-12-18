@@ -1,5 +1,7 @@
 # Checkout forecasts with delayed feedback
 
+**Status:** Local protocol, with exploratory controls. [What the status words mean](../README.md#studies).
+
 In a follow-up experiment, [counting orders still in transit](../delivery-pending-orders/README.md)
 reduced RMSE by 4.91% over the monthly control below. The original
 comparison and its decision criteria are preserved here.

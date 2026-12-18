@@ -1,5 +1,7 @@
 # Can we improve a frozen Chronos-3 forecast?
 
+**Status:** Local protocol, with a post-hoc blend. [What the status words mean](../README.md#studies).
+
 **Past errors alone gave little improvement on Chronos-3.** They helped
 substantially on the archived operator forecasts. The most useful
 combination was to correct the operator independently and learn one

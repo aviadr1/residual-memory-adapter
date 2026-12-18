@@ -1,5 +1,7 @@
 # Can recent labels improve a frozen classifier?
 
+**Status:** Local protocol, with an exploratory follow-up. [What the status words mean](../README.md#studies).
+
 **Yes for ranking and probability quality on these two offline tasks.**
 Full RMA improved ROC AUC over the identical tuned LightGBM by 0.03834
 on Ecom Offers and 0.00079 on Homesite quote conversion. Both gains

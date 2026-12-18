@@ -1,5 +1,7 @@
 # Do local experts help after retraining and recalibration?
 
+**Status:** Local protocol. [What the status words mean](../README.md#studies).
+
 For operational comparisons, see the [checkout replay](../delivery-olist/README.md),
 [pending-order correction](../delivery-pending-orders/README.md), [NYISO operator comparison](../grid-load-nyiso/README.md)
 and [TabReD duration benchmarks](../order-duration-tabred/README.md). The pending-order and

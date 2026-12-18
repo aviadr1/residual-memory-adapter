@@ -1,5 +1,7 @@
 # Classifying requests from ten labeled examples per intent
 
+**Status:** Local protocol, with exploratory follow-ups. [What the status words mean](../README.md#studies).
+
 The default `RepresentationAdapter` improved both class-mean classifiers on
 [BANKING77](https://aclanthology.org/2020.nlp4convai-1.5/). A stronger kernel
 classifier narrowed the gains. A much smaller local correction kept most

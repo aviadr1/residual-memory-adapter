@@ -1,5 +1,7 @@
 # How close can a small CatBoost get on TabReD?
 
+**Status:** Local protocol. [What the status words mean](../README.md#studies).
+
 **On both tasks a single 400-tree model came within 0.5% of the
 original benchmark leaders.** Fitting took 26–32 seconds per seed.
 The default adapter increased static RMSE at both model sizes.

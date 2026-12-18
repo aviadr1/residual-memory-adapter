@@ -39,5 +39,5 @@ This directory holds active project standards, verified technical notes, and pre
 - **Directory entrypoints:** `README.md` in every documentation, paper, notebook, and benchmark directory.
 - **Technical notes & protocols:** lowercase `kebab-case` (`standards-and-gaps.md`, `gram-regression.md`, `protocol.md`, `market-budget.md`).
 - **Python code & scripts:** PEP 8 `snake_case.py`.
-- **Study folders:** every folder under `benchmarks/add-on/` holds `README.md`, `protocol.md`, the code with a `check.py`, and machine-written `results/`. See [`benchmarks/add-on/README.md`](../benchmarks/add-on/README.md).
+- **Study folders:** a folder under `benchmarks/add-on/` holds `README.md`, `protocol.md`, the code with a `check.py`, and machine-written `results/`. Three studies have no `check.py` yet and one exploratory study has no `protocol.md`. See [`benchmarks/add-on/README.md`](../benchmarks/add-on/README.md).
 - **Preservation rule:** Historical logs, failed benchmarks, and early drafts are kept under `archive/` or their original tier with explicit status headers rather than silently deleted.

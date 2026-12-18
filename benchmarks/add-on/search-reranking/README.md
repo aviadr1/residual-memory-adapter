@@ -1,5 +1,7 @@
 # Reranking scientific documents with historical judgments
 
+**Status:** Local protocol, with a post-hoc check for document reuse. [What the status words mean](../README.md#studies).
+
 The binary `RepresentationAdapter` improved mean nDCG@10 over its frozen
 logistic head by **0.0291 on NFCorpus** and **0.0589 on SciFact**. A simpler
 way to use the same memory, adding a weighted kNN label score, matched it

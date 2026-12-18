@@ -1,6 +1,6 @@
 # Add-on studies
 
-Each study here puts an adapter on top of a model that is already strong, such as monthly retrained trees, a pretrained forecaster or a modern encoder, and asks whether the adapter adds anything. Every study has its own folder, and every folder has the same parts.
+Each study here puts an adapter on top of a model that is already strong, such as monthly retrained trees, a pretrained forecaster or a modern encoder, and asks whether the adapter adds anything. Every study has its own folder with the same parts. The exceptions are listed below.
 
 ## Studies
 
@@ -19,14 +19,14 @@ Each study here puts an adapter on top of a model that is already strong, such a
 
 **Local protocol** means the rules in `protocol.md` were written on this machine before scoring. They were not registered anywhere. **Exploratory** means the data had already been examined when the comparison was chosen. **Post-hoc** means the comparison was added after the scores were seen.
 
-This table is the only place these results are summarized. Other pages link here.
+This table is the index of these studies, and each study's README repeats its status under the title. The root README and `docs/standards-and-gaps.md` quote some of the same numbers.
 
 ## What is in a study folder
 
 | Part | Contents |
 | :--- | :--- |
 | `README.md` | The question, the status, the base model, the result with its table, and the command to rerun it. |
-| `protocol.md` | The rules fixed before scoring. A later protocol is named `protocol-<name>.md`. |
+| `protocol.md` | The rules fixed before scoring. A later protocol is named `protocol-<name>.md`. `delivery-pending-orders` is exploratory and has only `protocol-catboost.md`, written before its CatBoost run. |
 | `*.py` | The code. `check.py` recomputes the README's numbers from `results/` and reruns the leakage checks, with no downloads. |
 | `results/` | Files written by the scripts: summary JSON, per-row or per-day losses, and timings. Nothing here is edited by hand. |
 
