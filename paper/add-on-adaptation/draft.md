@@ -22,11 +22,12 @@ model. We ask a harder question. When the base model is already strong and kept 
 date, such as gradient-boosted trees refitted every month, a pretrained forecasting
 model or a modern encoder with a trained head, does a correction fitted from feedback
 still add accuracy, and what does it cost? We report ten studies across forecasting,
-search, text, image and tabular tasks. Each is scored against the strongest reference
-we ran, and null and negative results get the same space as positive ones.
+search, text, image and tabular tasks. Each is scored against the reference named in
+its protocol, and where another arm scored higher we report that arm beside it. Null
+and negative results get the same space as positive ones.
 
-The package's default adapter, a bank of kernel memories mixed online (RMA), did not
-reliably improve a strong base. It had lower error than a matched global mixer on
+In the forecasting and tabular studies the package's default adapter, a bank of kernel
+memories mixed online (RMA), did not improve a strong base. It had lower error than a matched global mixer on
 4 of 8 forecasting series, with a median RMSE change of −0.29%. It
 had higher RMSE than the bare tree on both TabReD tasks, made no measurable difference
 to a tree correction of NYISO load forecasts, and lost to refitting on two
@@ -40,10 +41,11 @@ same orders with CatBoost gave 4.85%, which checks the base model and is not a
 second dataset. On 12 US grid regions, a one-weight blend of Chronos-3 with a separately
 corrected operator forecast lowered median RMSE by 2.14% (1.27 to 3.28)
 against Chronos-3 given the same operator forecast as input. We chose that comparison
-after seeing the scores. In scientific search, a memory of judged query and document
-pairs raised nDCG@10 over a trained logistic head by 0.0291
-on NFCorpus and 0.0589 on SciFact. The SciFact gain came only
-from queries whose relevant documents had been judged before, and the correction
+after seeing the scores. In scientific search, the default adapter used as a memory
+of judged query and document pairs raised nDCG@10 over a trained logistic head by
+0.0291 on NFCorpus and 0.0589
+on SciFact. A split made after scoring showed that the SciFact gain came only from
+queries whose relevant documents had been judged before, and that the correction
 lowered the score on the rest.
 
 Where a gain appeared, a much smaller correction usually recovered most of it at a
@@ -102,7 +104,7 @@ sees. We ask three things:
 `RepresentationAdapter` for embeddings store recent examples with the base model's
 error on each. Several experts each estimate a correction from stored neighbours at a
 different scale, and an online mixer weights them against the uncorrected prediction
-by past loss.
+by past loss. In search the stored examples are query and document pairs.
 
 **`ForecastAdapter`.** For point forecasts whose labels arrive one block at a time.
 It has no memory of neighbours. It fits one ridge regression of past errors on the
@@ -187,6 +189,8 @@ series with a positive interval and a sign test significant at the 5% level. The
 was 4 of 8, a median of −0.29%, 2 positive intervals
 and p = 1.00. One series, Zurich, improved by 11.48%
 (2.67 to 20.74) and carries most of the mean. The test missed all three targets.
+Against the best control without local experts, chosen in hindsight for each series,
+the adapter won on Zurich alone.
 
 **TabReD.** A single 400-tree CatBoost came within 0.49% and
 0.29% of the published ensemble scores on the two tasks. Adding the default
@@ -404,7 +408,7 @@ In each study where a correction helped, we can name what the base model lacked:
 | :--- | :--- |
 | Olist | Not given: the ages of orders still in transit. The tree trains on delivered orders. |
 | Chronos-3 blend | Not given: the operator's forecast with its recent bias removed. Being frozen, the model also cannot learn which of the two has been more accurate lately in a region. |
-| NYISO | Not given: the operator's own recent errors by zone and hour. The tree corrections do use them, and against the trees the gain stopped. |
+| NYISO | Not given: the operator's own recent errors. The tree corrections are given its mean error by zone over the last seven days, and against the trees the gain stopped. |
 | Search | Cannot represent: which documents were judged relevant before. The logistic head reads only scores and ranks. |
 | Request routing | Unclear. The classifier was trained on the same examples whose errors the correction stores. |
 
@@ -458,7 +462,9 @@ post-hoc. The third holds only when the relevant documents have been judged befo
 against a logistic head, with no current reranker in the comparison. The local
 residual on CLINC150 followed a rule fixed before that dataset was scored and added
 about a third of an accuracy point, with both intervals above zero. The default
-adapter did not add to a strong base in any forecasting or tabular study.
+adapter did not add to a strong base in any forecasting or tabular study. On
+embeddings it did add to trained heads: in search, and by about half an accuracy point
+in routing.
 
 **Matching a strong model with less computation.** No result here shows it with an
 interval that excludes a loss. The two closest are the frozen tree with pending orders
@@ -493,13 +499,13 @@ Against the ten gates:
 
 | Gate | Standing | Why |
 | :--- | :--- | :--- |
-| 1. Competitive reference | Partly | Forecast and tabular studies use refitted or corrected bases with a recalibration or bias control. Search lacks a current reranker. |
+| 1. Competitive reference | Partly | Forecast and tabular studies use refitted or corrected bases with a recalibration or bias control, but the rolling-bias control on Olist was run only with CatBoost. The search, routing and aerial studies have no online ridge residual anchored on the frozen model, which the gate asks for, and search lacks a current reranker. |
 | 2. Equal features | Partly | Arms in a study read the same features or embeddings, except in search, where the head reads scores and ranks and the memory reads pair embeddings. The kNN control reads the same memory. |
 | 3. Causal and oracle tuning | Partly | Settings are chosen on training or validation data. No oracle sweeps of the comparators were run. |
 | 4. Real shift | Met | No shift is injected. Forecast and tabular data follow real timestamps. The search and routing studies have no shift and test feedback from few labels. |
 | 5. Uncertainty and non-duplication | Not met | Four studies are single runs. Search intervals resample queries and not blocks. Only the eight series have a test across streams. LightGBM and CatBoost on Olist are reported as one result. |
 | 6. Script to table | Partly | Every number is read from a saved file by `build.py`, and seven studies recompute their results in CI. Three keep only a summary file, and the GPU runs cannot be repeated in CI. |
-| 7. Abstract matches tables | Met | The abstract is filled from the same files as the tables, and `check.py` asserts the direction of every interval it describes. |
+| 7. Abstract matches tables | Met | The abstract's numbers are filled from the same files as the tables, and `check.py` asserts the direction of each interval the text describes. Which studies a sentence covers is checked by reading and not by the script. |
 | 8. Pruning | Not met | No added mechanism has been ablated on data it was not developed on. |
 | 9. Terminology | Partly | The corrections are described by what they compute. The mixer and its guarantees are not restated here and no proof is claimed for any correction in this draft. |
 | 10. Hypotheses in advance, negative results shown | Not met | Negative results have equal space. The hypothesis was made after the results and is labelled so. Nothing was registered outside the repository. |
