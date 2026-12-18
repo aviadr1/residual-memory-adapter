@@ -2,18 +2,20 @@
 
 Each study here puts an adapter on top of a model that is already strong, such as monthly retrained trees, a pretrained forecaster or a modern encoder, and asks whether the adapter adds anything. Every study has its own folder with the same parts. The exceptions are listed below.
 
+See [When to use RMA](../../docs/when-to-use-rma.md) for recommendations, alternatives and the next tests.
+
 ## Studies
 
 | Study | Question | Result | Status |
 | :--- | :--- | :--- | :--- |
 | [Scientific search](search-reranking/README.md) | Can feedback improve BGE reranking? | RMA improved nDCG@10 by 0.0589 on SciFact and 0.0291 on NFCorpus over logistic reranking. It lost on SciFact queries without a previously relevant document. | Local protocol, with a post-hoc check for document reuse |
-| [Request routing](intent-routing/README.md) | Can ten examples per intent improve Qwen and BGE classifiers? | RMA improved both class-mean and kernel classifiers on BANKING77. A cheaper local residual also improved both kernels on CLINC150 by 0.28 and 0.32 accuracy points. | Local protocol, with exploratory follow-ups |
+| [Request routing](intent-routing/README.md) | Can ten examples per intent improve Qwen and BGE classifiers? | RMA improved both class-mean and kernel classifiers on BANKING77. A cheaper local residual added 0.28 and 0.32 accuracy points on CLINC150. An optional gate lost both gains. | Local protocol, with exploratory follow-ups |
 | [Aerial imagery](aerial-imagery/README.md) | Does SigLIP 2 transfer across scene collections? | RMA raised frozen accuracy from 79.58% to 86.69% and had the lowest log loss. A logistic classifier reached 87.29% at lower cost. | Local protocol |
 | [Retail and insurance](retail-insurance/README.md) | Can new labels improve LightGBM ranking? | RMA beat the frozen classifier and calibration controls on both tasks. Refitting and fitting extra trees achieved higher AUC at lower cost. | Local protocol, with an exploratory follow-up |
 | [Checkout delivery](delivery-olist/README.md) | How does receipt timing affect forecasts on 65,327 Olist orders? | Standard RMA failed to beat monthly refits on RMSE either as a replacement or as an add-on. | Local protocol, with exploratory controls |
 | [Orders still in transit](delivery-pending-orders/README.md) | Does counting unfinished orders improve monthly refits on the same Olist orders? | The pending-order adapter reduced monthly LightGBM RMSE by 4.91% and CatBoost RMSE by 4.85%. | Exploratory |
 | [NYISO](grid-load-nyiso/README.md) | Can recent errors improve the operator's day-ahead load forecasts? | A 13-weight correction reduced MAE by 17.73% in 2026. | Local protocol, then a second one for 2026 written after the 2025 scores |
-| [Chronos-3 and EIA](grid-load-chronos/README.md) | Can we improve a frozen foundation model on 12 grid regions? | Its own errors gave little improvement. A learned blend with separately corrected forecasts reduced median RMSE by 2.14% in a post-hoc comparison. | Local protocol, with a post-hoc blend |
+| [Chronos-3 and EIA](grid-load-chronos/README.md) | Does blending a corrected operator forecast with Chronos-3 help? | The initial 2.14% median RMSE gain shrank to 0.357% on a second panel. Its interval included zero. | Post-hoc blend, failed replication criterion |
 | [TabReD](order-duration-tabred/README.md) | Can a small CatBoost approach the original ensemble results on two order-duration tasks? | The compact tree did so without the adapter. | Local protocol |
 | [Regression forecasts](eight-series/README.md) | Does local adaptation improve retrained, recalibrated forecasts on eight new series? | Four wins, median RMSE reduction −0.29%, sign p = 1.00. | Local protocol |
 
@@ -41,7 +43,7 @@ python -m pip install -e ".[dev]"
 python benchmarks/add-on/delivery-pending-orders/check.py
 ```
 
-CI runs every `check.py`. Seven studies have one. `search-reranking`, `aerial-imagery` and `retail-insurance` do not yet: they keep a summary JSON without the per-row outputs a check would recompute it from.
+CI runs every `check.py`. Seven studies have one. `search-reranking`, `aerial-imagery` and `retail-insurance` keep a summary JSON without the per-row outputs needed for recomputation. The two [follow-up snapshots](../../paper/add-on-adaptation/README.md#follow-up-sources) also have only aggregate checks here.
 
 ## Adding a study
 

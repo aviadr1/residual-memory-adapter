@@ -9,7 +9,13 @@ weight between that correction and Chronos-3. In July–November the
 blend reduced median RMSE by **2.14%** [1.27%, 3.28%] over Chronos-3
 already supplied with the same operator forecast. This particular
 contrast was computed after seeing the comparison with the more
-complex method. It is a lead for replication.
+complex method.
+
+**The blend missed its replication target.** On 12 different regions it
+reduced median RMSE by 0.357% [−0.035%, 0.790%] and won 8 of 12. The rule
+required a positive lower bound and at least 9 wins. See the
+[follow-up analysis](../../../paper/add-on-adaptation/draft.md#5-follow-up-tests)
+and [saved summary](results/chronos-replication-results.json).
 
 ## Matched comparisons
 

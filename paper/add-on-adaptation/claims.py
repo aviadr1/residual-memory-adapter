@@ -23,6 +23,8 @@ NYISO25 = "grid-load-nyiso/results/nyiso-results.json"
 NYISO26 = "grid-load-nyiso/results/nyiso-2026-results.json"
 CHRONOS1 = "grid-load-chronos/results/chronos-results.json"
 CHRONOS2 = "grid-load-chronos/results/chronos-transfer-results.json"
+REPLICATION = "grid-load-chronos/results/chronos-replication-results.json"
+GATE = "intent-routing/results/packaged-results.json"
 SEARCH = "search-reranking/results/results.json"
 HISTORY = "search-reranking/results/history.json"
 INTENT = "intent-routing/results/results.json"
@@ -321,6 +323,20 @@ claim("ei.sign_p", EIGHT, "overall.sign_p")
 claim("ei.positive", EIGHT, "overall.positive_intervals", "0")
 for stream in ("zurich", "sunspots", "ili"):
     gain(f"ei.{stream}", EIGHT, f"streams.{stream}", "gain_pct", "ci95_pct")
+
+
+# Follow-up summaries from the second panel and the optional CLINC150 gate.
+for name, window, arm in [
+    ("rep.blend", "scores", "blend_with_adapted_operator"),
+    ("rep.early", "scores.windows.jan_jun_2026", "blend_with_adapted_operator"),
+    ("rep.operator", "scores", "operator_adapted"),
+    ("rep.self", "scores", "chronos_cov_plus_self_adapter"),
+]:
+    key = f"{window}.vs_chronos_cov.{arm}"
+    gain(name, REPLICATION, key, "median_gain_pct", "ci95_pct", "3")
+    claim(f"{name}.wins", REPLICATION, f"{key}.wins", "0")
+for enc in ("qwen", "bge"):
+    claim(f"gate.{enc}", GATE, f"{enc}.gated_vs.base.gain_pp")
 
 
 def raw(name: str):

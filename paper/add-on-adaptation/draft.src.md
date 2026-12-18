@@ -12,6 +12,7 @@
 [`delivery.py`](../../src/residual_memory_adapter/delivery.py).
 Every number below is filled in from a saved results file by [`build.py`](build.py).
 The [appendix](#appendix-where-each-number-comes-from) gives the file and key for each one.
+For deployment choices and research priorities, see [When to use residual memory](../../docs/when-to-use-rma.md).
 
 ## Abstract
 
@@ -39,7 +40,9 @@ same orders with CatBoost gave {{cb.gain}}%, which checks the base model and is 
 second dataset. On 12 US grid regions, a one-weight blend of Chronos-3 with a separately
 corrected operator forecast lowered median RMSE by {{ch2.blend}}% ({{ch2.blend.ci}})
 against Chronos-3 given the same operator forecast as input. We chose that comparison
-after seeing the scores. In scientific search, the default adapter used as a memory
+after seeing the scores. On a second panel the blend missed its replication target
+({{rep.blend}}%, {{rep.blend.ci}}, {{rep.blend.wins}} wins in 12 regions).
+In scientific search, a local memory
 of judged query and document pairs raised nDCG@10 over a trained logistic head by
 {{se.nfcorpus.rma_minus_logistic}} on NFCorpus and {{se.scifact.rma_minus_logistic}}
 on SciFact. A split made after scoring showed that the SciFact gain came only from
@@ -54,7 +57,7 @@ of the CPU time of monthly tree refits, the interval on the accuracy difference
 includes zero, and a frozen tree was cheaper still.
 
 No study was registered outside this repository. We state the pattern as a hypothesis,
-made after the results, and name the tests now running that could refute it.
+made after the results, and distinguish completed follow-ups from open tests.
 
 ## 1. The question
 
@@ -270,7 +273,7 @@ forecast did better than both: lower RMSE in {{ch2.blend.wins}} of 12 regions, m
 {{ch2.blend_vs_operator}}% ({{ch2.blend_vs_operator.ci}}) against the corrected
 operator alone. The disagreement regression against the blend was
 {{ch2.paired_vs_blend}}% ({{ch2.paired_vs_blend.ci}}). The blend was computed after the disagreement regression had been
-scored, so it is a lead and not a confirmed result.
+scored. [Section 5](#5-follow-up-tests) reports the unsuccessful replication.
 
 **Recent errors of an outside forecast.** In 2026 the thirteen-weight correction
 lowered NYISO's mean absolute error from {{ny26.mae.operator}} to {{ny26.mae.memory}}
@@ -307,7 +310,7 @@ on the pair embeddings, which could.
 The MiniLM cross-encoder scored {{se.nfcorpus.cross_encoder}} and
 {{se.scifact.cross_encoder}}, below the logistic head on both. It is a small, older
 reranker and was not trained on these judgments. These scores say nothing about a
-current reranker, which a study now running tests.
+current reranker. That comparison remains open in this draft.
 
 **A few labelled examples.** On BANKING77 the default adapter added
 {{in.qwen.mean_gain}} and {{in.bge.mean_gain}} accuracy points to class-mean
@@ -317,8 +320,7 @@ regression at {{in.bge.logistic}}% was still above kernel ridge with the adapter
 {{in.bge.kernel_rma}}%. The local residual was written after those scores and then
 tested on CLINC150 under a protocol fixed before that dataset was scored. It added
 {{in.qwen.clinc}} ({{in.qwen.clinc.ci}}) and {{in.bge.clinc}} ({{in.bge.clinc.ci}})
-points. This is the only comparison in the draft whose rule was fixed before a second
-dataset was scored. The gains are small. The same residual on logistic heads, an
+points. The gains are small. The same residual on logistic heads, an
 exploratory follow-up, gave {{in.qwen.head}} ({{in.qwen.head.ci}}), {{in.bge.head}}
 ({{in.bge.head.ci}}) and, on the aerial images, {{in.siglip.head}}
 ({{in.siglip.head.ci}}).
@@ -394,7 +396,7 @@ timers.
 ## 4. A hypothesis, made after the results
 
 We did not predict the pattern above. We offer it as a hypothesis for the tests in
-[Section 5](#5-tests-now-running).
+[Section 5](#5-follow-up-tests).
 
 > A feedback correction adds to a strong base model when the feedback contains
 > something the model was not given or cannot represent. Fresh labels of the kind the
@@ -422,53 +424,73 @@ to name afterwards and is not yet defined well enough to apply beforehand. The s
 row may only show that the head we chose was too small, and the routing row does not
 fit. And each row is one dataset or one system.
 
-It would be refuted by a pending-work correction that fails on a second marketplace
-or service where open work is recorded, by a blend that fails on a second period or
-panel, by a pair memory that adds nothing to a reranker able to recall documents, or
-by a default adapter that reliably improves a base already refitted on the same
-labels.
+We named a second panel of grid regions as a potential refutation. The blend
+missed its target there. We therefore use the hypothesis only to suggest which
+signals to test. A signal missing from the base is insufficient by itself to
+predict a reliable improvement.
 
-## 5. Tests now running
+## 5. Follow-up tests
 
-Three pieces of work were under way when this draft was written. None has reported,
-and this draft states no expectation for any of them. The repository's rule is that
-each study fixes its pass rule in its own `protocol.md` before scoring. Each result
-will be added here whichever way it falls.
+**Chronos-3 blend.** The second panel used 12 different EIA balancing authorities
+from January through November 2026. These regions share a reporting system and
+calendar with the first panel. New York also appears in the separate NYISO study.
+The comparison tests transfer to other regions, with no claim about which regions
+the pretrained model had seen. The interval resamples seven-day blocks jointly
+across regions.
 
-1. **Pending work on a second domain.** Stronger base-model controls on the Olist
-   orders, and the same correction on NYC and Chicago 311 service requests, where a
-   request that is still open plays the part of an order in transit. Planned folder:
-   `benchmarks/add-on/service-requests-311/`.
-2. **Search on a current reranker.** A gated residual memory on top of current
-   cross-encoder rerankers on NFCorpus, SciFact and FiQA, with CPU and GPU cost
-   measured. Planned folder: `benchmarks/add-on/search-reranking-sota/`.
-3. **Packaged fast corrections.** Library classes for a fast residual correction and a
-   fast reranking correction with a gate, with tests and a guide. This is engineering
-   work and adds no result by itself.
+| Against Chronos-3 with the operator input | Regions won | Median RMSE reduction | 95% interval |
+| :--- | ---: | ---: | :--- |
+| Blend, January through November | {{rep.blend.wins}}/12 | {{rep.blend}}% | {{rep.blend.ci}} |
+| Blend, January through June only | {{rep.early.wins}}/12 | {{rep.early}}% | {{rep.early.ci}} |
+| Chronos-3 corrected from its own errors | {{rep.self.wins}}/12 | {{rep.self}}% | {{rep.self.ci}} |
+| Corrected operator forecast alone | {{rep.operator.wins}}/12 | {{rep.operator}}% | {{rep.operator.ci}} |
 
-Still untested and not yet started: the blend on a second year or a second panel of
-regions, and the thirteen weights on top of the tree correction.
+The primary rule required at least nine wins and a positive lower bound. Both
+conditions failed. January through June, which avoids the dates of the original
+post-hoc comparison, also missed both. The data remain compatible with a small
+gain. They do not justify recommending the blend or replacing Chronos-3 with the
+cheaper corrected operator forecast.
+
+**Selective routing.** An exploratory follow-up reused the CLINC150 requests.
+The optional gate assigned lower weights to out-of-scope requests on average.
+But a separate leave-one-out test required the estimated gain to exceed one
+standard error. It set the overall correction strength to zero on all five
+draws with each encoder. Accuracy changed by {{gate.qwen}} points for Qwen and
+{{gate.bge}} for BGE. The gated rule gave up the original gains. A useful
+replacement must preserve in-scope gains while limiting changes on unfamiliar
+requests.
+
+**Open comparisons.** Three questions remain outside the reported evidence.
+Does the pending-order correction beat a tree that sees the same backlog on
+Olist and on NYC and Chicago service requests? Does memory improve a modern
+cross-encoder on NFCorpus, SciFact and FiQA without hurting queries with no
+shared positive? Do the NYISO correction's gains and costs hold across years
+against a frozen tree and a refit with the same inputs?
 
 ## 6. Two practical aims
 
 The project set out to do two things. The evidence for each is uneven.
 
-**Adding to a strong model.** Three results have intervals that exclude zero against
-a strong, refreshed reference: pending orders on Olist, the Chronos-3 blend, and the
-pair memory in search. The first is exploratory on one marketplace. The second is
-post-hoc. The third holds only when the relevant documents have been judged before,
-against a logistic head, with no current reranker in the comparison. The local
+**Adding to a strong model.** The most promising cases are pending orders on
+one marketplace and memory for repeat documents against a logistic reranking
+head. Neither establishes a general improvement over current best methods.
+The original Chronos-3 blend gain failed its replication criterion. The local
 residual on CLINC150 followed a rule fixed before that dataset was scored and added
-about a third of an accuracy point, with both intervals above zero. The default
-adapter did not add to a strong base in any forecasting or tabular study. On
-embeddings it did add to trained heads: in search, and by about half an accuracy point
-in routing.
+about a third of an accuracy point, with both intervals above zero. In the
+forecasting and tabular studies, the default adapter did not beat the strong
+refit or recalibration controls. On frozen embeddings, a single local expert
+improved search ranking and the default adapter added about half an accuracy
+point to the kernel classifiers on BANKING77.
 
-**Matching a strong model with less computation.** No result here shows it with an
-interval that excludes a loss. The two closest are the frozen tree with pending orders
+**Matching a strong model with less computation.** An interval that spans zero
+cannot by itself establish comparable performance. Choose an acceptable loss
+before scoring and require the interval to rule out worse losses. Count the
+whole prediction and update path. Two candidates are the frozen tree with pending orders
 on Olist and the thirteen weights on NYISO, at {{om.cpu.frozen_share}}% and
 {{ny26.cpu.share}}% of the refit's CPU time, each with an accuracy interval that
-includes zero. The clear savings we measured are against our own default adapter.
+includes zero. Neither comparison established a prespecified accuracy margin.
+The large speedups in routing measure only the correction step against our
+own default adapter.
 
 ## 7. Limits
 
@@ -551,7 +573,10 @@ for check in benchmarks/add-on/*/check.py; do python "$check"; done
 results and fails if the two differ. It also fails if the source contains a number
 with a decimal point, so every such number comes from a results file. Counts of
 months, regions and series are typed by hand. The checks under `benchmarks/add-on/`
-recompute seven studies' result files from their saved per-row or per-day losses.
+recompute seven studies' original results from their saved per-row or per-day losses.
+For the two follow-ups in Section 5, this draft includes only aggregate snapshots.
+The paper checks their verdicts and values. Replaying the underlying losses
+requires the separate study code and data described in the [source notes](README.md#follow-up-sources).
 Rerunning a study from raw data needs the downloads and, for some studies, a GPU. Each
 study's README gives the commands.
 

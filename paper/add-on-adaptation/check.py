@@ -8,7 +8,7 @@ import sys
 import pytest
 
 from build import build
-from claims import CLAIMS, DERIVED, HERE, HISTORY, CHRONOS2, PLACEHOLDER, at, raw
+from claims import CLAIMS, DERIVED, HERE, HISTORY, CHRONOS2, GATE, REPLICATION, PLACEHOLDER, at, raw
 
 SOURCE = (HERE / "draft.src.md").read_text(encoding="utf-8")
 
@@ -22,13 +22,13 @@ in.qwen.local_vs_rma in.qwen.head
 """.split()
 BELOW_ZERO = """
 ol.frozen ny25.vs_monthly re.ecom.vs_refit re.home.vs_refit tr.cook.vs_global
-tr.eta.vs_global tr.eta.vs_bare ch2.paired_vs_blend
+tr.eta.vs_global tr.eta.vs_bare ch2.paired_vs_blend rep.operator rep.self
 """.split()
 INCLUDES_ZERO = """
 om.mae_gain om.frozen_gain ol.addon ny25.vs_frozen ny26.vs_frozen ny26.vs_monthly
 ch1.own ch2.own ch2.covariate tr.cook.vs_bare tr.cook.delayed tr.eta.delayed
 ae.vs_additive se.nfcorpus.rma_minus_knn se.nfcorpus.rma_minus_similar
-in.bge.local_vs_rma in.bge.head in.siglip.head
+in.bge.local_vs_rma in.bge.head in.siglip.head rep.blend rep.early
 """.split()
 
 
@@ -63,6 +63,21 @@ def test_interval_is_below_zero(name):
 def test_interval_includes_zero(name):
     low, high = raw(f"{name}.ci")
     assert name in SOURCE and low < 0 < high
+
+
+def test_replication_missed_the_prespecified_win_count():
+    assert len(set(at(REPLICATION, "metadata.regions"))) == 12
+    assert raw("rep.blend.wins") == 8 and raw("rep.early.wins") == 6
+    assert at(REPLICATION, "scores.verdict.status") == "FAIL"
+
+
+@pytest.mark.parametrize("enc", ["qwen", "bge"])
+def test_gate_reverted_to_base(enc):
+    assert at(GATE, f"{enc}.by_seed.alpha") == [0.0] * 5
+    assert at(GATE, f"{enc}.rules.keeps_gain") is False
+    assert raw(f"gate.{enc}") == 0
+    for metric in ("acc_pct", "nll", "in_scope_auc"):
+        assert at(GATE, f"{enc}.{metric}.base") == at(GATE, f"{enc}.{metric}.gated")
 
 
 def test_statements_made_in_words():

@@ -9,6 +9,11 @@ of the benefit and improved both encoders on a second dataset,
 [CLINC150](https://aclanthology.org/D19-1131/). It is an experimental
 benchmark method, separate from the package defaults.
 
+**Optional gate.** A [follow-up on the same CLINC150 requests](results/packaged-results.json)
+set the correction strength to zero on all five draws for each encoder.
+Predictions reverted to the base. The gains below belong to the ungated
+rule. See the [analysis](../../../paper/add-on-adaptation/draft.md#5-follow-up-tests).
+
 ## BANKING77
 
 Top-1 accuracy on 3,080 test requests, averaged across five draws of 770

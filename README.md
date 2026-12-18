@@ -23,6 +23,8 @@
 
 ## Project Status
 
+**[When to use RMA](docs/when-to-use-rma.md)** compares it with refitting, recalibration and simpler corrections. It also lists the [next experiments worth running](docs/when-to-use-rma.md#what-to-improve-next).
+
 This repository combines a tested CPU library for adapting frozen GBDTs, a small set of Lean 4 machine-checked proofs for loss-budget and single-expert bounds, locked held-out transfer audits, and exploratory foundation-model research.
 
 An independent technical audit reviewed all tracks and documented substantial baseline, framing, and reproducibility gaps in earlier drafts (full ledger and 10 mandatory standards in [`docs/standards-and-gaps.md`](docs/standards-and-gaps.md)):
@@ -31,8 +33,8 @@ An independent technical audit reviewed all tracks and documented substantial ba
   - `FrozenAdaptiveMixture` (immediate feedback) and `BinaryLossBudget` (arbitrary settlement order) enforce a proved $\ln 2$ cumulative binary log-loss excess cap against the frozen model, checked in Lean 4 and CI ([`theory/README.md`](theory/README.md)).
   - On seven **regression development streams**, the [reviewer rerun](review/peer-review-tabular.md) found median RMSE reductions of 4.9% over frozen recalibration and 3.7% over retrained recalibration. On [eight new forecasting series](benchmarks/add-on/eight-series/README.md), full RMA won 4/8 against a matched global mixer (median reduction −0.29%).
   - On [65,327 Olist checkouts](benchmarks/add-on/delivery-olist/README.md), replacing monthly refits with a frozen tree plus receipt-driven RMA increased RMSE by 3.61%. Adding RMA between refits showed no reliable RMSE improvement. A separate [exploratory pending-order adapter](benchmarks/add-on/delivery-pending-orders/README.md) reduced RMSE by 4.91% on monthly LightGBM and 4.85% on monthly CatBoost. Both runs used the same orders from one marketplace.
-  - On [12 grid regions](benchmarks/add-on/grid-load-chronos/README.md), correcting frozen Chronos-3 from its own errors gave no reliable gain. In an exploratory comparison, blending it with corrected operator forecasts improved median RMSE by 2.14% over Chronos-3 given the same operator input. See the [forecast adapter examples](docs/forecast-adapters.md).
-  - On [NYISO load forecasts](benchmarks/add-on/grid-load-nyiso/README.md), default RMA failed to improve on the frozen tree in 2025. A 13-weight correction reduced 2026 MAE by 17.73% against NYISO and used 21% of the CPU time of monthly tree refits at similar accuracy.
+  - On [12 grid regions](benchmarks/add-on/grid-load-chronos/README.md), blending Chronos-3 with corrected operator forecasts improved median RMSE by 2.14% over Chronos-3 given the same input. The [second panel](paper/add-on-adaptation/draft.md#5-follow-up-tests) missed its replication target with 8 wins in 12 regions and an interval spanning zero. See the [forecast adapter examples](docs/forecast-adapters.md).
+  - On [NYISO load forecasts](benchmarks/add-on/grid-load-nyiso/README.md), default RMA failed to improve on the frozen tree in 2025. A 13-weight correction reduced 2026 MAE by 17.73% against NYISO and used 21% of the CPU time of monthly tree refits. Its accuracy difference from the refits was inconclusive.
   - On [TabReD Cooking Time and Delivery ETA](benchmarks/add-on/order-duration-tabred/README.md), compact CatBoost came within 1% of the original benchmark leaders. Adding static RMA increased error.
   - On NYC flights, RMA + retraining improved fixed-capacity queue recall by `+3.9%` over global recalibration (below the locked `+10%` target, but positive with a 95% block CI excluding zero).
 - **Where earlier claims overstated the evidence:**
