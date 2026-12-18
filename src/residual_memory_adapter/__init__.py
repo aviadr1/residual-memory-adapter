@@ -7,6 +7,8 @@ base as one of the candidate experts, and supports instant rollback
 (``disable()``) and selective removal of buffered rows (``evict(ids)``).
 
 Main classes:
+    PendingOrderAdapter     adjust checkout ETAs using deliveries and open orders
+    ForecastAdapter         prediction-only correction of ordered forecast blocks
     ResidualMemoryAdapter   streaming adapter for frozen GBDTs
     RepresentationAdapter   experimental adapter for frozen ``(phi(x), m0(x))`` predictors
     StaticResidualAdapter   offline post-processor for a fitted K-fold GBDT ensemble
@@ -17,7 +19,9 @@ Main classes:
 """
 
 from .budget import BinaryLossBudget
+from .delivery import PendingOrderAdapter
 from .evidence import SettledEvidenceMixer
+from .forecast import ForecastAdapter, ForecastBlend
 from .core import (
     CachedLeafEmbedder,
     StaticResidualAdapter,
@@ -44,6 +48,9 @@ MNMKernel = StaticResidualAdapter
 TreeKernelNewton = StaticResidualAdapter
 
 __all__ = [
+    "PendingOrderAdapter",
+    "ForecastAdapter",
+    "ForecastBlend",
     "SettledEvidenceMixer",
     "ResidualMemoryAdapter",
     "RepresentationAdapter",
