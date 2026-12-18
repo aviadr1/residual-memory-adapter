@@ -1,0 +1,308 @@
+{
+  "protocol_sha256": "dc77ff6876551d7dd97e09bed8f0a73c1dbee981259b21bde2ff2ac5647003fc",
+  "device": "NVIDIA GeForce RTX 3090",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.12",
+  "versions": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.3",
+    "numpy": "2.2.6",
+    "sklearn": "1.7.2",
+    "scipy": "1.16.3"
+  },
+  "revisions": {
+    "BAAI/bge-base-en-v1.5": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+    "cross-encoder/ms-marco-MiniLM-L6-v2": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+  },
+  "nfcorpus": {
+    "documents": 3633,
+    "seconds": {
+      "document_encoding": 8.411721,
+      "lexical_index": 0.37343,
+      "train_retrieve": 1.475947,
+      "train_lexical": 0.05453,
+      "fit_logistic": 0.039116,
+      "fit_history": 0.007275,
+      "fit_rma": 0.596139,
+      "dev_retrieve": 0.215158,
+      "dev_lexical": 0.010768,
+      "dev_logistic": 0.001563,
+      "dev_rma": 13.167897,
+      "dev_knn_after_search": 0.00658,
+      "dev_history": 0.020103,
+      "test_retrieve": 0.41291,
+      "test_lexical": 0.006805,
+      "test_logistic": 0.000887,
+      "test_rma": 8.630909,
+      "test_knn_after_search": 0.007584,
+      "test_history": 0.018903,
+      "test_cross_encoder": 7.512305
+    },
+    "queries": {
+      "train": 2582,
+      "dev": 323,
+      "test": 323
+    },
+    "train_positives": 13438,
+    "memory_pairs": 77460,
+    "validation_selection": {
+      "lexical_weight": 0.3,
+      "rma_scale": 1.0,
+      "knn_scale": 1.0,
+      "seen": 1.0,
+      "document": 0.5,
+      "similar": 2.0
+    },
+    "ndcg10": {
+      "bge": 0.3743288544924043,
+      "bm25": 0.3484031480836209,
+      "blend": 0.3817382877841959,
+      "cross_encoder": 0.36160934477449,
+      "logistic": 0.3795037599326322,
+      "knn": 0.4099815746393582,
+      "rma": 0.40864061839233046,
+      "seen": 0.3810401760823061,
+      "document": 0.3992159331296399,
+      "similar": 0.40608346714111015
+    },
+    "rma_minus": {
+      "bge": {
+        "mean": 0.03431176389992629,
+        "lo": 0.02247210242274935,
+        "hi": 0.04598180380887152,
+        "wins": 136,
+        "losses": 57
+      },
+      "bm25": {
+        "mean": 0.060237470308709636,
+        "lo": 0.044306474111801816,
+        "hi": 0.07614090193408071,
+        "wins": 147,
+        "losses": 53
+      },
+      "blend": {
+        "mean": 0.026902330608134625,
+        "lo": 0.016069987699589092,
+        "hi": 0.03747669619465459,
+        "wins": 128,
+        "losses": 48
+      },
+      "cross_encoder": {
+        "mean": 0.04703127361784048,
+        "lo": 0.03317347797111959,
+        "hi": 0.06141530645809098,
+        "wins": 131,
+        "losses": 65
+      },
+      "logistic": {
+        "mean": 0.02913685845969827,
+        "lo": 0.018690567690797133,
+        "hi": 0.03976773643005357,
+        "wins": 132,
+        "losses": 49
+      },
+      "knn": {
+        "mean": -0.0013409562470276233,
+        "lo": -0.006338546029886289,
+        "hi": 0.0033901080490514805,
+        "wins": 83,
+        "losses": 70
+      },
+      "seen": {
+        "mean": 0.027600442310024363,
+        "lo": 0.017476300448957392,
+        "hi": 0.037972156001869456,
+        "wins": 126,
+        "losses": 51
+      },
+      "document": {
+        "mean": 0.009424685262690595,
+        "lo": 0.001925297883472834,
+        "hi": 0.016746446019263436,
+        "wins": 100,
+        "losses": 70
+      },
+      "similar": {
+        "mean": 0.0025571512512204174,
+        "lo": -0.005134080954118712,
+        "hi": 0.01018683449020789,
+        "wins": 87,
+        "losses": 76
+      }
+    },
+    "oracle_ndcg10": 0.555779236121051,
+    "recall30": 0.24579803595558622,
+    "no_positive_retrieved": 60,
+    "posthoc_relevant_doc_overlap": {
+      "any": {
+        "queries": 323,
+        "ndcg10": {
+          "bge": 0.3743288544924043,
+          "bm25": 0.3484031480836209,
+          "blend": 0.3817382877841959,
+          "cross_encoder": 0.36160934477449,
+          "logistic": 0.3795037599326322,
+          "knn": 0.4099815746393582,
+          "rma": 0.40864061839233046,
+          "seen": 0.3810401760823061,
+          "document": 0.3992159331296399,
+          "similar": 0.40608346714111015
+        }
+      }
+    },
+    "peak_cuda_allocated_bytes": 601226752
+  },
+  "scifact": {
+    "documents": 5183,
+    "seconds": {
+      "document_encoding": 11.186069,
+      "lexical_index": 0.524323,
+      "train_retrieve": 0.37215,
+      "train_lexical": 0.051434,
+      "fit_logistic": 0.011987,
+      "fit_history": 0.001821,
+      "fit_rma": 0.13817,
+      "dev_retrieve": 0.100012,
+      "dev_lexical": 0.013204,
+      "dev_logistic": 0.00076,
+      "dev_rma": 1.165263,
+      "dev_knn_after_search": 0.003452,
+      "dev_history": 0.001575,
+      "test_retrieve": 0.172465,
+      "test_lexical": 0.024985,
+      "test_logistic": 0.000919,
+      "test_rma": 2.095051,
+      "test_knn_after_search": 0.006492,
+      "test_history": 0.002751,
+      "test_cross_encoder": 7.145384
+    },
+    "queries": {
+      "train": 643,
+      "test": 300,
+      "dev": 164
+    },
+    "train_positives": 685,
+    "memory_pairs": 19290,
+    "validation_selection": {
+      "lexical_weight": 0.5,
+      "rma_scale": 2.0,
+      "knn_scale": 2.0,
+      "seen": 2.0,
+      "document": 2.0,
+      "similar": 2.0
+    },
+    "ndcg10": {
+      "bge": 0.740391287918679,
+      "bm25": 0.6880868770105623,
+      "blend": 0.7561192734835639,
+      "cross_encoder": 0.703961399871215,
+      "logistic": 0.7607938133218679,
+      "knn": 0.7936936340668822,
+      "rma": 0.8196580860263648,
+      "seen": 0.781764526384525,
+      "document": 0.8018983417320052,
+      "similar": 0.798980540739932
+    },
+    "rma_minus": {
+      "bge": {
+        "mean": 0.07926679810768583,
+        "lo": 0.05651292498578574,
+        "hi": 0.1032317419643427,
+        "wins": 70,
+        "losses": 20
+      },
+      "bm25": {
+        "mean": 0.13157120901580255,
+        "lo": 0.09893777166909953,
+        "hi": 0.16511859932917766,
+        "wins": 97,
+        "losses": 24
+      },
+      "blend": {
+        "mean": 0.06353881254280097,
+        "lo": 0.040801246984372576,
+        "hi": 0.08793077816761709,
+        "wins": 59,
+        "losses": 22
+      },
+      "cross_encoder": {
+        "mean": 0.11569668615514977,
+        "lo": 0.08576611400554347,
+        "hi": 0.14668405392773035,
+        "wins": 87,
+        "losses": 23
+      },
+      "logistic": {
+        "mean": 0.05886427270449687,
+        "lo": 0.03734319690879543,
+        "hi": 0.08185389343043813,
+        "wins": 55,
+        "losses": 23
+      },
+      "knn": {
+        "mean": 0.025964451959482614,
+        "lo": 0.012444893473147296,
+        "hi": 0.0403053879088894,
+        "wins": 42,
+        "losses": 13
+      },
+      "seen": {
+        "mean": 0.037893559641839936,
+        "lo": 0.021955940449856003,
+        "hi": 0.054491560998289036,
+        "wins": 48,
+        "losses": 18
+      },
+      "document": {
+        "mean": 0.017759744294359676,
+        "lo": 0.006455227907079477,
+        "hi": 0.029512595451159914,
+        "wins": 32,
+        "losses": 13
+      },
+      "similar": {
+        "mean": 0.020677545286432883,
+        "lo": 0.0051757058661009775,
+        "hi": 0.0367390703521949,
+        "wins": 35,
+        "losses": 24
+      }
+    },
+    "oracle_ndcg10": 0.928273140384177,
+    "recall30": 0.9276666666666668,
+    "no_positive_retrieved": 21,
+    "posthoc_relevant_doc_overlap": {
+      "any": {
+        "queries": 165,
+        "ndcg10": {
+          "bge": 0.7259804069092214,
+          "bm25": 0.6646753490921297,
+          "blend": 0.7402919651134758,
+          "cross_encoder": 0.6766150346332117,
+          "logistic": 0.744261315720859,
+          "knn": 0.8290088179499624,
+          "rma": 0.8683726489375172,
+          "seen": 0.8042419097094191,
+          "document": 0.8544819544717129,
+          "similar": 0.8135344243943619
+        }
+      },
+      "none": {
+        "queries": 135,
+        "ndcg10": {
+          "bge": 0.7580045869302383,
+          "bm25": 0.7167009666886465,
+          "blend": 0.775463761491449,
+          "cross_encoder": 0.7373847351621081,
+          "logistic": 0.7810001992786565,
+          "knn": 0.7505306315431175,
+          "rma": 0.7601180646905119,
+          "seen": 0.7542921689874319,
+          "document": 0.7376294817168069,
+          "similar": 0.7811924607178511
+        }
+      }
+    },
+    "peak_cuda_allocated_bytes": 601226752
+  }
+}

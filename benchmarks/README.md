@@ -2,11 +2,15 @@
 
 Benchmarks are organized into **three epistemic tiers** so readers can immediately tell locked held-out audits apart from development suites and exploratory GPU experiments. All scripts and JSON artifacts from prior development phases are preserved with explicit caveats.
 
+## Add-on studies (`benchmarks/add-on/`)
+
+Studies that put an adapter on top of an already strong model: search reranking, request routing, aerial imagery, retail and insurance classification, checkout delivery, grid load and order duration. Each has its own folder with the same parts, and each row of the [results table](add-on/README.md) carries a status, because some are protocol-first and some are exploratory.
+
 ---
 
-## Tier 1 — Held-Out & Locked Transfer Audits (`benchmarks/heldout/`)
+## Tier 1 — Held-Out Transfer Audits (`benchmarks/heldout/`)
 
-Protocols committed before scoring, reporting paired uncertainty intervals and negative/null outcomes alongside wins.
+These audits committed their protocols before scoring and report negative and null outcomes alongside wins.
 
 | Suite | Question Tested | Outcome Summary |
 | :--- | :--- | :--- |

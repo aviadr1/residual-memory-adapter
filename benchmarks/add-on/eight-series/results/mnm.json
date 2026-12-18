@@ -1,0 +1,21 @@
+{
+  "check": "suite_honesty",
+  "tasks": 8,
+  "wins": 4,
+  "ties": 0,
+  "losses": 4,
+  "activation_rate": 0.5,
+  "mean_gain": 1.477817,
+  "median_gain": -0.286562,
+  "worst_loss": -1.806357,
+  "max_single_task_share": 0.7124,
+  "exact_sign_test_p": 1.0,
+  "flags": [
+    "MEDIAN_GAIN_NONPOSITIVE(median=-0.286562<=0)",
+    "WINS_DO_NOT_EXCEED_LOSSES(4W/4L)",
+    "OUTLIER_DOMINATED(1 task carries 71.2% of total gain)",
+    "SIGN_TEST_NS(p=1.0000>=0.05 across 8 tasks)"
+  ],
+  "verdict": "QUALIFY_CLAIM",
+  "audit_id": "aud_a85a13d2dab4"
+}
