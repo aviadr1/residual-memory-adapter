@@ -43,7 +43,7 @@ One region, TVA, gained less than 0.01% from the blend.
 
 The large operator gains include persistent hourly offsets. Against
 subtracting the prior week's average error separately for each hour,
-the operator adapter improved median RMSE by 5.80% and 8.30% in the
+the operator adapter improved median RMSE by 9.90% and 8.30% in the
 two periods. Final archived reports can differ from real-time readings
 in timing, definitions or revisions. We assume previous-day actuals and
 all published forecasts for the upcoming UTC block are known at midnight.
