@@ -23,13 +23,19 @@
 
 ## Project Status
 
+**[When to use RMA](docs/when-to-use-rma.md)** compares it with refitting, recalibration and simpler corrections. It also lists the [next experiments worth running](docs/when-to-use-rma.md#what-to-improve-next).
+
 This repository combines a tested CPU library for adapting frozen GBDTs, a small set of Lean 4 machine-checked proofs for loss-budget and single-expert bounds, locked held-out transfer audits, and exploratory foundation-model research.
 
 An independent technical audit reviewed all tracks and documented substantial baseline, framing, and reproducibility gaps in earlier drafts (full ledger and 10 mandatory standards in [`docs/standards-and-gaps.md`](docs/standards-and-gaps.md)):
 
-- **What is verified:**
+- **What the evidence supports**
   - `FrozenAdaptiveMixture` (immediate feedback) and `BinaryLossBudget` (arbitrary settlement order) enforce a proved $\ln 2$ cumulative binary log-loss excess cap against the frozen model, checked in Lean 4 and CI ([`theory/README.md`](theory/README.md)).
-  - On tabular **regression** streams, local residual experts add a real **1%–16% (median ~5%) RMSE gain** over online global recalibration, and opt-in `regression_mixture="gram"` adds a further `0.82%` / `1.31%` mean reduction on 5 held-out streams ([`docs/gram-regression.md`](docs/gram-regression.md)).
+  - On seven **regression development streams**, the [reviewer rerun](review/peer-review-tabular.md) found median RMSE reductions of 4.9% over frozen recalibration and 3.7% over retrained recalibration. On [eight new forecasting series](benchmarks/add-on/eight-series/README.md), full RMA won 4/8 against a matched global mixer (median reduction −0.29%).
+  - On [65,327 Olist checkouts](benchmarks/add-on/delivery-olist/README.md), replacing monthly refits with a frozen tree plus receipt-driven RMA increased RMSE by 3.61%. Adding RMA between refits showed no reliable RMSE improvement. A separate [exploratory pending-order adapter](benchmarks/add-on/delivery-pending-orders/README.md) reduced RMSE by 4.91% on monthly LightGBM and 4.85% on monthly CatBoost. Both runs used the same orders from one marketplace.
+  - On [12 grid regions](benchmarks/add-on/grid-load-chronos/README.md), blending Chronos-3 with corrected operator forecasts improved median RMSE by 2.14% over Chronos-3 given the same input. The [second panel](paper/add-on-adaptation/draft.md#5-follow-up-tests) missed its replication target with 8 wins in 12 regions and an interval spanning zero. See the [forecast adapter examples](docs/forecast-adapters.md).
+  - On [NYISO load forecasts](benchmarks/add-on/grid-load-nyiso/README.md), default RMA failed to improve on the frozen tree in 2025. A 13-weight correction reduced 2026 MAE by 17.73% against NYISO and used 21% of the CPU time of monthly tree refits. Its accuracy difference from the refits was inconclusive.
+  - On [TabReD Cooking Time and Delivery ETA](benchmarks/add-on/order-duration-tabred/README.md), compact CatBoost came within 1% of the original benchmark leaders. Adding static RMA increased error.
   - On NYC flights, RMA + retraining improved fixed-capacity queue recall by `+3.9%` over global recalibration (below the locked `+10%` target, but positive with a 95% block CI excluding zero).
 - **Where earlier claims overstated the evidence:**
   - On tabular **classification**, ~70% of the headline LogLoss reduction over bare frozen LightGBM is 2-parameter online Platt recalibration, and dropping all 7 tree-leaf residual experts changes 8-stream mean LogLoss by only `+1.5%` (`0.3283 -> 0.3332`).
@@ -54,6 +60,7 @@ residual-memory-adapter/
 │   └── archive/                   # Preserved v0.1–v0.6 research logs (superseded)
 ├── benchmarks/
 │   ├── README.md                  # Three-tier benchmark guide
+│   ├── add-on/                    # Adapter on top of a strong model, one folder per study
 │   ├── heldout/                   # Tier 1: Locked transfer audits (queues, early-signals, acquisition)
 │   ├── tabular/                   # Tier 2: Tabular dev & falsification suites (static, streaming, finance)
 │   └── foundation/                # Tier 3: Exploratory GPU suites (llm, vlm, tfm, decision-models)
@@ -153,7 +160,16 @@ See [`theory/README.md`](theory/README.md) and [`theory/design-bounds.md`](theor
 
 ## Empirical Summary by Tier
 
-### Tier 1 — Locked Held-Out Transfer Audits ([`benchmarks/heldout/`](benchmarks/heldout/))
+### Add-on studies ([`benchmarks/add-on/`](benchmarks/add-on/))
+
+Each study puts an adapter on top of an already strong model. The [results table](benchmarks/add-on/README.md) lists all ten with their status.
+
+| Study | Target | Outcome | Link |
+| :--- | :--- | :--- | :--- |
+| **Checkout delivery time** (Olist) | Improve RMSE over global recalibration using only available receipts | −1.15% reduction [−2.64%, +0.27%] | [Checkout replay](benchmarks/add-on/delivery-olist/README.md) |
+| **Regression forecasts** (8 series) | ≥3% median reduction, ≥5 positive intervals and sign p < 0.05 | −0.29% median, 2 positive intervals, p = 1.00 | [Forecast replay](benchmarks/add-on/eight-series/README.md) |
+
+### Tier 1 — Held-Out Transfer Audits ([`benchmarks/heldout/`](benchmarks/heldout/))
 
 | Audit | Target | Outcome | Link |
 | :--- | :--- | :--- | :--- |
@@ -167,7 +183,7 @@ See [`theory/README.md`](theory/README.md) and [`theory/design-bounds.md`](theor
 
 These streams were used during adapter design and are **development data**, not held-out tests. Key takeaways after the independent audit:
 
-- **Regression (7 temporal streams):** Residual experts deliver a genuine **1%–16% (median ~5%) RMSE reduction** over online global recalibration (caveat: 3 hourly streams lack lagged forecasting baselines, and `Elevators` adds 4,000 extra labels not seen by the frozen model).
+- **Regression (7 development streams):** The [reviewer](review/peer-review-tabular.md) found that the bike-sharing gain persisted with lag features under weekly feedback. Air quality and Toulouse still need station-specific lags. The shuffled elevators control gives the adapter 4,000 extra labels. The optional [Gram mixer](docs/gram-regression.md) reduced mean RMSE by 0.82% and 1.31% at two seeds on five streams reserved only for evaluating that mixer.
 - **Classification (9 streams):** Bare frozen LightGBM loses to recent label frequency on 4/6 drifting streams; ~70% of the headline drop vs. frozen is 2-parameter online recalibration, and on `covertype` (UCI file-order artifact) and `insects`, plain 1,000-row sliding-window kNN recovers 79%–108% of the remaining gain. River `AMF` beats RMA on `covertype` (`0.2267` vs `0.2322`) and `SRP` beats it on `insects_gradual` (`0.3789` vs `0.3853`).
 - **Finance dev suite (7 streams):** Single-seed without CIs or HAR/EWMA baselines; River `AMF` beats frozen on `equity_tail_risk_alert` and River `ARF` (`0.2703`) beats both frozen (`0.3512`) and RMA (`0.3222`) on `fred_credit_spread_macro`.
 
@@ -188,17 +204,19 @@ These streams were used during adapter design and are **development data**, not 
 | `house_16H` *(shuffled)* | 0.2547 | — | 0.2810 | 0.3433 | **0.2535** | Zero-drift control |
 | `nomao` *(shuffled)* | 0.0956 | — | 0.1262 | 0.1730 | **0.0945** | Zero-drift control |
 
-#### Regression — 7 temporal streams (RMSE, lower is better)
+#### Regression — 7 development streams (RMSE, lower is better)
+
+The baseline column includes the [reviewer's stand-alone recalibrators](review/results/regression_retrain_recal_results.json). Choosing the better half-life in hindsight favors the baseline.
 
 | Stream | Frozen LGBM | Best non-RMA | Adapter | vs. Frozen |
 | :--- | :---: | :---: | :---: | :---: |
-| `Bike_Sharing_Demand` | 115.72 | 66.77 (global recal) | **58.31** | −49.6% |
-| `NYC_Yellow_Taxis` | 5.407 | 4.856 (global recal) | **4.401** | −18.6% |
+| `Bike_Sharing_Demand` | 115.72 | 64.17 (fast recal) | **58.31** | −49.6% |
+| `NYC_Yellow_Taxis` | 5.407 | 4.627 (fast recal) | **4.401** | −18.6% |
 | `UK_Air_Quality_PM10` | 7.532 | 7.238 (River AMF) | **6.165** | −18.2% |
 | `Toulouse_Bikes` | 6.244 | 5.912 (River SRP) | **5.378** | −13.9% |
-| `Elevators` *(shuffled)* | 2.563 | 2.551 (global recal) | **2.454** | −4.3% *(extra labels)* |
+| `Elevators` *(shuffled)* | 2.563 | 2.549 (medium recal) | **2.454** | −4.3% *(extra labels)* |
 | `Online_News_Popularity` | 0.921 | 0.894 (global recal) | **0.885** | −4.0% |
-| `King_County_Houses` | 135.72 | 133.93 (global recal) | **130.96** | −3.5% |
+| `King_County_Houses` | 135.72 | 133.49 (medium recal) | **130.96** | −3.5% |
 
 Full tables, retrain-matrix analysis, static 8-dataset holdout (`3 wins, 5 ties, p = 0.125`), and financial charts (`assets/benchmarks/finance_overview.png`, `assets/benchmarks/finance_regimes.png`, `assets/benchmarks/rma_*.png`) are documented in [`benchmarks/tabular/streaming/README.md`](benchmarks/tabular/streaming/README.md), [`benchmarks/tabular/finance/README.md`](benchmarks/tabular/finance/README.md), and [`benchmarks/tabular/static/README.md`](benchmarks/tabular/static/README.md).
 

@@ -1,0 +1,1550 @@
+[
+  {
+    "dataset": "cooking-time",
+    "size": "compact",
+    "seed": 0,
+    "costs": {
+      "fit": {
+        "seconds": 28.699265699950047,
+        "cpu_seconds": 215.1875,
+        "trees": 400,
+        "model_bytes": 1699552
+      },
+      "bare": {
+        "seconds": 0.4340859000803903,
+        "cpu_seconds": 1.25
+      },
+      "static_global": {
+        "setup": {
+          "seconds": 0.7659011000068858,
+          "cpu_seconds": 1.09375
+        },
+        "replay": {
+          "seconds": 0.3517134999856353,
+          "cpu_seconds": 1.484375
+        }
+      },
+      "static_full": {
+        "setup": {
+          "seconds": 2.215773900039494,
+          "cpu_seconds": 2.453125
+        },
+        "replay": {
+          "seconds": 11.30319080001209,
+          "cpu_seconds": 12.40625
+        }
+      },
+      "delayed_global": {
+        "setup": {
+          "seconds": 0.6221734000137076,
+          "cpu_seconds": 1.1875
+        },
+        "replay": {
+          "seconds": 2.2399670999730006,
+          "cpu_seconds": 5.140625
+        }
+      },
+      "delayed_full": {
+        "setup": {
+          "seconds": 2.187061300035566,
+          "cpu_seconds": 2.953125
+        },
+        "replay": {
+          "seconds": 12.792463399935514,
+          "cpu_seconds": 17.296875
+        }
+      }
+    },
+    "days": {
+      "2023-12-28": {
+        "n": 7580,
+        "sse": {
+          "bare": 1766.5380737304156,
+          "static_global": 1696.7873980053496,
+          "static_full": 1700.4489000912963,
+          "delayed_global": 1707.814787322145,
+          "delayed_full": 1705.4456485351184
+        }
+      },
+      "2023-12-29": {
+        "n": 7920,
+        "sse": {
+          "bare": 1733.1166483379632,
+          "static_global": 1744.7221165403557,
+          "static_full": 1778.1203402205665,
+          "delayed_global": 1760.2023637151528,
+          "delayed_full": 1789.3242780192704
+        }
+      },
+      "2023-12-30": {
+        "n": 7077,
+        "sse": {
+          "bare": 1584.1202309406463,
+          "static_global": 1671.8009705076925,
+          "static_full": 1733.8912505704811,
+          "delayed_global": 1604.6220237015411,
+          "delayed_full": 1611.841042164203
+        }
+      },
+      "2023-12-31": {
+        "n": 3041,
+        "sse": {
+          "bare": 711.9317531648298,
+          "static_global": 764.172975383829,
+          "static_full": 801.8523947094166,
+          "delayed_global": 708.4297659186337,
+          "delayed_full": 711.2113755497683
+        }
+      },
+      "2024-01-01": {
+        "n": 4063,
+        "sse": {
+          "bare": 1111.3459399206681,
+          "static_global": 1072.5575452097246,
+          "static_full": 1094.698353269862,
+          "delayed_global": 1175.9547035403548,
+          "delayed_full": 1202.5215399561396
+        }
+      },
+      "2024-01-02": {
+        "n": 5927,
+        "sse": {
+          "bare": 1414.5910093370903,
+          "static_global": 1377.0045374760398,
+          "static_full": 1401.7007390396861,
+          "delayed_global": 1399.7922304324848,
+          "delayed_full": 1393.7195961866882
+        }
+      },
+      "2024-01-03": {
+        "n": 6040,
+        "sse": {
+          "bare": 1392.8040745151316,
+          "static_global": 1383.2952239512779,
+          "static_full": 1417.0499052929376,
+          "delayed_global": 1373.30568852892,
+          "delayed_full": 1382.3808729969578
+        }
+      }
+    }
+  },
+  {
+    "dataset": "cooking-time",
+    "size": "compact",
+    "seed": 1,
+    "costs": {
+      "fit": {
+        "seconds": 26.104265599977225,
+        "cpu_seconds": 187.40625,
+        "trees": 400,
+        "model_bytes": 1699600
+      },
+      "bare": {
+        "seconds": 0.34448920004069805,
+        "cpu_seconds": 0.796875
+      },
+      "static_global": {
+        "setup": {
+          "seconds": 0.5695168999955058,
+          "cpu_seconds": 1.140625
+        },
+        "replay": {
+          "seconds": 0.32228620001114905,
+          "cpu_seconds": 1.34375
+        }
+      },
+      "static_full": {
+        "setup": {
+          "seconds": 2.320904799969867,
+          "cpu_seconds": 3.015625
+        },
+        "replay": {
+          "seconds": 10.452042500022799,
+          "cpu_seconds": 12.703125
+        }
+      },
+      "delayed_global": {
+        "setup": {
+          "seconds": 0.6792468000203371,
+          "cpu_seconds": 0.890625
+        },
+        "replay": {
+          "seconds": 2.2293218000559136,
+          "cpu_seconds": 5.609375
+        }
+      },
+      "delayed_full": {
+        "setup": {
+          "seconds": 2.1194009000901133,
+          "cpu_seconds": 2.875
+        },
+        "replay": {
+          "seconds": 16.972398199955933,
+          "cpu_seconds": 18.40625
+        }
+      }
+    },
+    "days": {
+      "2023-12-28": {
+        "n": 7580,
+        "sse": {
+          "bare": 1771.8838223587659,
+          "static_global": 1700.3982704833593,
+          "static_full": 1703.0457321233607,
+          "delayed_global": 1711.0326496614098,
+          "delayed_full": 1705.759646213622
+        }
+      },
+      "2023-12-29": {
+        "n": 7920,
+        "sse": {
+          "bare": 1730.6956559144198,
+          "static_global": 1742.8904572757338,
+          "static_full": 1777.167540373809,
+          "delayed_global": 1760.3017394024728,
+          "delayed_full": 1791.0561070768347
+        }
+      },
+      "2023-12-30": {
+        "n": 7077,
+        "sse": {
+          "bare": 1585.5852269300626,
+          "static_global": 1674.1079517267212,
+          "static_full": 1735.8358309328198,
+          "delayed_global": 1606.7997908729367,
+          "delayed_full": 1613.4341138752488
+        }
+      },
+      "2023-12-31": {
+        "n": 3041,
+        "sse": {
+          "bare": 717.9150153150379,
+          "static_global": 769.6918362352538,
+          "static_full": 806.5222235266949,
+          "delayed_global": 714.1586694923691,
+          "delayed_full": 716.5701527403553
+        }
+      },
+      "2024-01-01": {
+        "n": 4063,
+        "sse": {
+          "bare": 1107.824308665979,
+          "static_global": 1068.8677536087516,
+          "static_full": 1092.6661477829427,
+          "delayed_global": 1171.162022769936,
+          "delayed_full": 1197.331321915799
+        }
+      },
+      "2024-01-02": {
+        "n": 5927,
+        "sse": {
+          "bare": 1413.616525763844,
+          "static_global": 1375.5724676913558,
+          "static_full": 1399.031477385513,
+          "delayed_global": 1398.5956755378354,
+          "delayed_full": 1391.7355821656893
+        }
+      },
+      "2024-01-03": {
+        "n": 6040,
+        "sse": {
+          "bare": 1394.6009362193736,
+          "static_global": 1385.9258514185412,
+          "static_full": 1422.8207027115857,
+          "delayed_global": 1375.0851617654598,
+          "delayed_full": 1383.1163236287462
+        }
+      }
+    }
+  },
+  {
+    "dataset": "cooking-time",
+    "size": "compact",
+    "seed": 2,
+    "costs": {
+      "fit": {
+        "seconds": 24.160627500037663,
+        "cpu_seconds": 181.171875,
+        "trees": 400,
+        "model_bytes": 1699656
+      },
+      "bare": {
+        "seconds": 0.255163999972865,
+        "cpu_seconds": 0.859375
+      },
+      "static_global": {
+        "setup": {
+          "seconds": 0.5953071999829262,
+          "cpu_seconds": 1.5625
+        },
+        "replay": {
+          "seconds": 0.2870462998980656,
+          "cpu_seconds": 1.34375
+        }
+      },
+      "static_full": {
+        "setup": {
+          "seconds": 2.12087350001093,
+          "cpu_seconds": 2.609375
+        },
+        "replay": {
+          "seconds": 10.240162100060843,
+          "cpu_seconds": 12.171875
+        }
+      },
+      "delayed_global": {
+        "setup": {
+          "seconds": 0.5117444999050349,
+          "cpu_seconds": 1.203125
+        },
+        "replay": {
+          "seconds": 2.1202747999923304,
+          "cpu_seconds": 4.453125
+        }
+      },
+      "delayed_full": {
+        "setup": {
+          "seconds": 2.060055200010538,
+          "cpu_seconds": 2.671875
+        },
+        "replay": {
+          "seconds": 11.526056400034577,
+          "cpu_seconds": 16.046875
+        }
+      }
+    },
+    "days": {
+      "2023-12-28": {
+        "n": 7580,
+        "sse": {
+          "bare": 1769.3898015628,
+          "static_global": 1699.3770267876712,
+          "static_full": 1702.2794613752417,
+          "delayed_global": 1711.5235023680377,
+          "delayed_full": 1705.3819224426074
+        }
+      },
+      "2023-12-29": {
+        "n": 7920,
+        "sse": {
+          "bare": 1735.0097475185962,
+          "static_global": 1745.1832213482994,
+          "static_full": 1773.6405822914817,
+          "delayed_global": 1761.7000790967436,
+          "delayed_full": 1790.2654873906904
+        }
+      },
+      "2023-12-30": {
+        "n": 7077,
+        "sse": {
+          "bare": 1583.1300618259315,
+          "static_global": 1668.7130553160277,
+          "static_full": 1727.0963796392853,
+          "delayed_global": 1603.7966317050318,
+          "delayed_full": 1609.5215005865184
+        }
+      },
+      "2023-12-31": {
+        "n": 3041,
+        "sse": {
+          "bare": 714.3184561000035,
+          "static_global": 765.5365799016236,
+          "static_full": 797.8335461134157,
+          "delayed_global": 710.7322046189106,
+          "delayed_full": 713.0105187660054
+        }
+      },
+      "2024-01-01": {
+        "n": 4063,
+        "sse": {
+          "bare": 1103.9313336744767,
+          "static_global": 1066.4690465921065,
+          "static_full": 1089.9730274682847,
+          "delayed_global": 1165.2928047687872,
+          "delayed_full": 1194.6216122800492
+        }
+      },
+      "2024-01-02": {
+        "n": 5927,
+        "sse": {
+          "bare": 1413.6244892798409,
+          "static_global": 1376.7994610523729,
+          "static_full": 1399.3901660089505,
+          "delayed_global": 1398.5729880097808,
+          "delayed_full": 1392.6566767728918
+        }
+      },
+      "2024-01-03": {
+        "n": 6040,
+        "sse": {
+          "bare": 1391.7551858276618,
+          "static_global": 1382.848366283793,
+          "static_full": 1415.128269515461,
+          "delayed_global": 1372.6406845446045,
+          "delayed_full": 1380.9947185486737
+        }
+      }
+    }
+  },
+  {
+    "dataset": "cooking-time",
+    "size": "larger",
+    "seed": 0,
+    "costs": {
+      "fit": {
+        "seconds": 91.44428699999116,
+        "cpu_seconds": 696.125,
+        "trees": 1600,
+        "model_bytes": 6753696
+      },
+      "bare": {
+        "seconds": 0.35276879998855293,
+        "cpu_seconds": 1.890625
+      },
+      "static_global": {
+        "setup": {
+          "seconds": 1.9678803000133485,
+          "cpu_seconds": 2.40625
+        },
+        "replay": {
+          "seconds": 0.38873080001212656,
+          "cpu_seconds": 1.546875
+        }
+      },
+      "static_full": {
+        "setup": {
+          "seconds": 6.383788599981926,
+          "cpu_seconds": 7.015625
+        },
+        "replay": {
+          "seconds": 30.36136370000895,
+          "cpu_seconds": 33.109375
+        }
+      },
+      "delayed_global": {
+        "setup": {
+          "seconds": 1.7488442999310791,
+          "cpu_seconds": 2.359375
+        },
+        "replay": {
+          "seconds": 7.144391000038013,
+          "cpu_seconds": 10.78125
+        }
+      },
+      "delayed_full": {
+        "setup": {
+          "seconds": 6.385397499892861,
+          "cpu_seconds": 7.28125
+        },
+        "replay": {
+          "seconds": 36.47500249999575,
+          "cpu_seconds": 41.953125
+        }
+      }
+    },
+    "days": {
+      "2023-12-28": {
+        "n": 7580,
+        "sse": {
+          "bare": 1764.5711852402624,
+          "static_global": 1696.2749433545057,
+          "static_full": 1694.1462879061019,
+          "delayed_global": 1705.8469951917882,
+          "delayed_full": 1700.5360821781683
+        }
+      },
+      "2023-12-29": {
+        "n": 7920,
+        "sse": {
+          "bare": 1730.148055695238,
+          "static_global": 1739.6620945951313,
+          "static_full": 1768.5115565690585,
+          "delayed_global": 1758.7841283833532,
+          "delayed_full": 1794.4997912763965
+        }
+      },
+      "2023-12-30": {
+        "n": 7077,
+        "sse": {
+          "bare": 1584.0875040519381,
+          "static_global": 1667.970250134104,
+          "static_full": 1730.2445774512169,
+          "delayed_global": 1604.2514970723937,
+          "delayed_full": 1609.2887617201034
+        }
+      },
+      "2023-12-31": {
+        "n": 3041,
+        "sse": {
+          "bare": 714.9119773371472,
+          "static_global": 763.9447946520231,
+          "static_full": 802.7359822873951,
+          "delayed_global": 710.9602939020177,
+          "delayed_full": 712.9783214747442
+        }
+      },
+      "2024-01-01": {
+        "n": 4063,
+        "sse": {
+          "bare": 1103.3370809913458,
+          "static_global": 1065.5267024884881,
+          "static_full": 1085.1678280212604,
+          "delayed_global": 1166.8841552330705,
+          "delayed_full": 1194.0090953187946
+        }
+      },
+      "2024-01-02": {
+        "n": 5927,
+        "sse": {
+          "bare": 1411.2630267881739,
+          "static_global": 1374.6578374356259,
+          "static_full": 1394.88685784796,
+          "delayed_global": 1396.760965958681,
+          "delayed_full": 1390.755661326944
+        }
+      },
+      "2024-01-03": {
+        "n": 6040,
+        "sse": {
+          "bare": 1386.597210003781,
+          "static_global": 1376.5745663570542,
+          "static_full": 1409.2000918162157,
+          "delayed_global": 1367.9203500022968,
+          "delayed_full": 1375.5350126362523
+        }
+      }
+    }
+  },
+  {
+    "dataset": "cooking-time",
+    "size": "larger",
+    "seed": 1,
+    "costs": {
+      "fit": {
+        "seconds": 103.41265099996235,
+        "cpu_seconds": 752.890625,
+        "trees": 1600,
+        "model_bytes": 6725464
+      },
+      "bare": {
+        "seconds": 0.34344419999979436,
+        "cpu_seconds": 0.734375
+      },
+      "static_global": {
+        "setup": {
+          "seconds": 1.85818619991187,
+          "cpu_seconds": 2.59375
+        },
+        "replay": {
+          "seconds": 0.42580569989513606,
+          "cpu_seconds": 1.546875
+        }
+      },
+      "static_full": {
+        "setup": {
+          "seconds": 6.442536800052039,
+          "cpu_seconds": 7.25
+        },
+        "replay": {
+          "seconds": 33.939091600012034,
+          "cpu_seconds": 34.234375
+        }
+      },
+      "delayed_global": {
+        "setup": {
+          "seconds": 2.0440960000269115,
+          "cpu_seconds": 2.6875
+        },
+        "replay": {
+          "seconds": 8.477900999947451,
+          "cpu_seconds": 11.8125
+        }
+      },
+      "delayed_full": {
+        "setup": {
+          "seconds": 6.266007400001399,
+          "cpu_seconds": 7.09375
+        },
+        "replay": {
+          "seconds": 38.157397000002675,
+          "cpu_seconds": 43.75
+        }
+      }
+    },
+    "days": {
+      "2023-12-28": {
+        "n": 7580,
+        "sse": {
+          "bare": 1761.1462134629905,
+          "static_global": 1692.2361048833443,
+          "static_full": 1693.699879777902,
+          "delayed_global": 1703.6338650483117,
+          "delayed_full": 1695.9426755859329
+        }
+      },
+      "2023-12-29": {
+        "n": 7920,
+        "sse": {
+          "bare": 1728.8518847216524,
+          "static_global": 1739.4738681569531,
+          "static_full": 1769.9397680915345,
+          "delayed_global": 1756.6380639634917,
+          "delayed_full": 1790.8069168418947
+        }
+      },
+      "2023-12-30": {
+        "n": 7077,
+        "sse": {
+          "bare": 1585.3908899833464,
+          "static_global": 1674.6540978061332,
+          "static_full": 1737.3082204232987,
+          "delayed_global": 1606.4058772073074,
+          "delayed_full": 1613.152119086884
+        }
+      },
+      "2023-12-31": {
+        "n": 3041,
+        "sse": {
+          "bare": 712.5072521658469,
+          "static_global": 764.3654890970273,
+          "static_full": 799.9432939533186,
+          "delayed_global": 708.660532596152,
+          "delayed_full": 710.4871540948186
+        }
+      },
+      "2024-01-01": {
+        "n": 4063,
+        "sse": {
+          "bare": 1102.3518297958708,
+          "static_global": 1064.4135989328252,
+          "static_full": 1085.0188139869472,
+          "delayed_global": 1166.4974493360248,
+          "delayed_full": 1194.2684222330731
+        }
+      },
+      "2024-01-02": {
+        "n": 5927,
+        "sse": {
+          "bare": 1409.361276095896,
+          "static_global": 1372.3447091943938,
+          "static_full": 1393.949443116158,
+          "delayed_global": 1394.7386045398098,
+          "delayed_full": 1388.1907716170335
+        }
+      },
+      "2024-01-03": {
+        "n": 6040,
+        "sse": {
+          "bare": 1388.2870334074682,
+          "static_global": 1378.6800849982951,
+          "static_full": 1412.2796292459586,
+          "delayed_global": 1369.4827394894105,
+          "delayed_full": 1378.8184465334207
+        }
+      }
+    }
+  },
+  {
+    "dataset": "cooking-time",
+    "size": "larger",
+    "seed": 2,
+    "costs": {
+      "fit": {
+        "seconds": 92.57985179999378,
+        "cpu_seconds": 697.21875,
+        "trees": 1600,
+        "model_bytes": 6749264
+      },
+      "bare": {
+        "seconds": 0.33475089992862195,
+        "cpu_seconds": 1.265625
+      },
+      "static_global": {
+        "setup": {
+          "seconds": 1.644559600041248,
+          "cpu_seconds": 2.4375
+        },
+        "replay": {
+          "seconds": 0.36408420000225306,
+          "cpu_seconds": 1.0
+        }
+      },
+      "static_full": {
+        "setup": {
+          "seconds": 6.787275000009686,
+          "cpu_seconds": 7.140625
+        },
+        "replay": {
+          "seconds": 30.34293559996877,
+          "cpu_seconds": 32.15625
+        }
+      },
+      "delayed_global": {
+        "setup": {
+          "seconds": 1.907996500027366,
+          "cpu_seconds": 2.4375
+        },
+        "replay": {
+          "seconds": 7.103071800083853,
+          "cpu_seconds": 10.296875
+        }
+      },
+      "delayed_full": {
+        "setup": {
+          "seconds": 6.036098000011407,
+          "cpu_seconds": 7.1875
+        },
+        "replay": {
+          "seconds": 38.582053799997084,
+          "cpu_seconds": 44.40625
+        }
+      }
+    },
+    "days": {
+      "2023-12-28": {
+        "n": 7580,
+        "sse": {
+          "bare": 1759.997682896855,
+          "static_global": 1690.5185508504753,
+          "static_full": 1691.94776859382,
+          "delayed_global": 1703.4471220826301,
+          "delayed_full": 1697.245288444799
+        }
+      },
+      "2023-12-29": {
+        "n": 7920,
+        "sse": {
+          "bare": 1729.4482544271343,
+          "static_global": 1740.252188523145,
+          "static_full": 1770.9878248828522,
+          "delayed_global": 1756.5629861207806,
+          "delayed_full": 1788.8315449814645
+        }
+      },
+      "2023-12-30": {
+        "n": 7077,
+        "sse": {
+          "bare": 1580.53240094162,
+          "static_global": 1669.8995073247943,
+          "static_full": 1731.1823672034384,
+          "delayed_global": 1601.7545717185103,
+          "delayed_full": 1608.6135246514991
+        }
+      },
+      "2023-12-31": {
+        "n": 3041,
+        "sse": {
+          "bare": 712.7173910506207,
+          "static_global": 764.5329729931611,
+          "static_full": 798.0639584391188,
+          "delayed_global": 709.0040165601812,
+          "delayed_full": 712.1056264195325
+        }
+      },
+      "2024-01-01": {
+        "n": 4063,
+        "sse": {
+          "bare": 1103.2594218386607,
+          "static_global": 1065.7061193652266,
+          "static_full": 1087.9788378296726,
+          "delayed_global": 1165.1672129371123,
+          "delayed_full": 1192.5114664109847
+        }
+      },
+      "2024-01-02": {
+        "n": 5927,
+        "sse": {
+          "bare": 1409.5492487103384,
+          "static_global": 1373.1069161966325,
+          "static_full": 1394.6994544210365,
+          "delayed_global": 1394.983110964993,
+          "delayed_full": 1389.4948452712008
+        }
+      },
+      "2024-01-03": {
+        "n": 6040,
+        "sse": {
+          "bare": 1386.749226495076,
+          "static_global": 1378.019373493618,
+          "static_full": 1412.308510673321,
+          "delayed_global": 1367.4014105269412,
+          "delayed_full": 1374.7238280536722
+        }
+      }
+    }
+  },
+  {
+    "dataset": "delivery-eta",
+    "size": "compact",
+    "seed": 0,
+    "costs": {
+      "fit": {
+        "seconds": 30.903309399960563,
+        "cpu_seconds": 233.15625,
+        "trees": 400,
+        "model_bytes": 1700456
+      },
+      "bare": {
+        "seconds": 0.30377120000775903,
+        "cpu_seconds": 0.78125
+      },
+      "static_global": {
+        "setup": {
+          "seconds": 0.6025400999933481,
+          "cpu_seconds": 0.96875
+        },
+        "replay": {
+          "seconds": 0.33518199995160103,
+          "cpu_seconds": 1.046875
+        }
+      },
+      "static_full": {
+        "setup": {
+          "seconds": 2.0935858000302687,
+          "cpu_seconds": 2.625
+        },
+        "replay": {
+          "seconds": 9.242383800097741,
+          "cpu_seconds": 12.15625
+        }
+      },
+      "delayed_global": {
+        "setup": {
+          "seconds": 0.6380603000288829,
+          "cpu_seconds": 1.125
+        },
+        "replay": {
+          "seconds": 2.0600159000605345,
+          "cpu_seconds": 5.03125
+        }
+      },
+      "delayed_full": {
+        "setup": {
+          "seconds": 2.062855100026354,
+          "cpu_seconds": 2.75
+        },
+        "replay": {
+          "seconds": 11.54382710007485,
+          "cpu_seconds": 16.84375
+        }
+      }
+    },
+    "days": {
+      "2023-12-18": {
+        "n": 4723,
+        "sse": {
+          "bare": 1500.8026676876716,
+          "static_global": 1502.9885207951702,
+          "static_full": 1503.1896065915735,
+          "delayed_global": 1514.9161465618376,
+          "delayed_full": 1521.076297498243
+        }
+      },
+      "2023-12-19": {
+        "n": 4871,
+        "sse": {
+          "bare": 1488.2938144956915,
+          "static_global": 1494.2211134359482,
+          "static_full": 1513.3550459694989,
+          "delayed_global": 1488.749268535929,
+          "delayed_full": 1497.4676828565794
+        }
+      },
+      "2023-12-20": {
+        "n": 5240,
+        "sse": {
+          "bare": 1584.1839414916356,
+          "static_global": 1606.9271965365338,
+          "static_full": 1631.2920280537173,
+          "delayed_global": 1577.7285597673053,
+          "delayed_full": 1572.384010270032
+        }
+      },
+      "2023-12-21": {
+        "n": 5384,
+        "sse": {
+          "bare": 1617.5174720915015,
+          "static_global": 1637.0685878707332,
+          "static_full": 1651.4119715559027,
+          "delayed_global": 1605.654341389953,
+          "delayed_full": 1608.8924833997012
+        }
+      },
+      "2023-12-22": {
+        "n": 5323,
+        "sse": {
+          "bare": 1588.9358540092376,
+          "static_global": 1607.9449875313053,
+          "static_full": 1632.5900016213052,
+          "delayed_global": 1577.4403575489741,
+          "delayed_full": 1588.5029312386077
+        }
+      },
+      "2023-12-23": {
+        "n": 5695,
+        "sse": {
+          "bare": 1684.5259733368616,
+          "static_global": 1709.4144664906053,
+          "static_full": 1724.0971200454599,
+          "delayed_global": 1669.2520905505542,
+          "delayed_full": 1662.6676920801299
+        }
+      },
+      "2023-12-24": {
+        "n": 5691,
+        "sse": {
+          "bare": 1603.3088655807728,
+          "static_global": 1630.0494196412499,
+          "static_full": 1645.5968289843897,
+          "delayed_global": 1584.5371753443906,
+          "delayed_full": 1562.5280088482973
+        }
+      }
+    }
+  },
+  {
+    "dataset": "delivery-eta",
+    "size": "compact",
+    "seed": 1,
+    "costs": {
+      "fit": {
+        "seconds": 32.74048379994929,
+        "cpu_seconds": 241.9375,
+        "trees": 400,
+        "model_bytes": 1700464
+      },
+      "bare": {
+        "seconds": 0.3602206000359729,
+        "cpu_seconds": 0.625
+      },
+      "static_global": {
+        "setup": {
+          "seconds": 0.5906506999162957,
+          "cpu_seconds": 0.703125
+        },
+        "replay": {
+          "seconds": 0.3228083999129012,
+          "cpu_seconds": 1.15625
+        }
+      },
+      "static_full": {
+        "setup": {
+          "seconds": 2.305988200008869,
+          "cpu_seconds": 3.109375
+        },
+        "replay": {
+          "seconds": 9.602125899982639,
+          "cpu_seconds": 11.71875
+        }
+      },
+      "delayed_global": {
+        "setup": {
+          "seconds": 0.5447766999714077,
+          "cpu_seconds": 0.96875
+        },
+        "replay": {
+          "seconds": 2.0657402999931946,
+          "cpu_seconds": 4.6875
+        }
+      },
+      "delayed_full": {
+        "setup": {
+          "seconds": 2.0710265000816435,
+          "cpu_seconds": 2.515625
+        },
+        "replay": {
+          "seconds": 11.351750600035302,
+          "cpu_seconds": 15.0625
+        }
+      }
+    },
+    "days": {
+      "2023-12-18": {
+        "n": 4723,
+        "sse": {
+          "bare": 1501.7705715722955,
+          "static_global": 1505.0424717065384,
+          "static_full": 1506.768709023358,
+          "delayed_global": 1516.7904269590194,
+          "delayed_full": 1522.216379124361
+        }
+      },
+      "2023-12-19": {
+        "n": 4871,
+        "sse": {
+          "bare": 1491.6607471633333,
+          "static_global": 1499.4168601359738,
+          "static_full": 1521.348702890969,
+          "delayed_global": 1492.279053252685,
+          "delayed_full": 1502.124456833526
+        }
+      },
+      "2023-12-20": {
+        "n": 5240,
+        "sse": {
+          "bare": 1585.9881616738828,
+          "static_global": 1612.879723193848,
+          "static_full": 1636.74444689911,
+          "delayed_global": 1580.1728540087393,
+          "delayed_full": 1572.7851757882295
+        }
+      },
+      "2023-12-21": {
+        "n": 5384,
+        "sse": {
+          "bare": 1615.843145981496,
+          "static_global": 1639.135965535965,
+          "static_full": 1649.8393497948537,
+          "delayed_global": 1604.1456412368166,
+          "delayed_full": 1611.1685003681812
+        }
+      },
+      "2023-12-22": {
+        "n": 5323,
+        "sse": {
+          "bare": 1594.6034928457013,
+          "static_global": 1617.5019941964981,
+          "static_full": 1644.4484219239298,
+          "delayed_global": 1582.9277044289092,
+          "delayed_full": 1593.2505921628688
+        }
+      },
+      "2023-12-23": {
+        "n": 5695,
+        "sse": {
+          "bare": 1690.0791570684994,
+          "static_global": 1720.3028445755106,
+          "static_full": 1736.881486221056,
+          "delayed_global": 1674.4742452688517,
+          "delayed_full": 1668.116355442436
+        }
+      },
+      "2023-12-24": {
+        "n": 5691,
+        "sse": {
+          "bare": 1606.573982264757,
+          "static_global": 1638.5469007703016,
+          "static_full": 1660.6267502110186,
+          "delayed_global": 1587.0092230940718,
+          "delayed_full": 1566.29453859863
+        }
+      }
+    }
+  },
+  {
+    "dataset": "delivery-eta",
+    "size": "compact",
+    "seed": 2,
+    "costs": {
+      "fit": {
+        "seconds": 31.48367599991616,
+        "cpu_seconds": 237.53125,
+        "trees": 400,
+        "model_bytes": 1700496
+      },
+      "bare": {
+        "seconds": 0.2423529999796301,
+        "cpu_seconds": 0.734375
+      },
+      "static_global": {
+        "setup": {
+          "seconds": 0.5162619000766426,
+          "cpu_seconds": 0.890625
+        },
+        "replay": {
+          "seconds": 0.2701795999892056,
+          "cpu_seconds": 1.328125
+        }
+      },
+      "static_full": {
+        "setup": {
+          "seconds": 1.9786756000248715,
+          "cpu_seconds": 2.359375
+        },
+        "replay": {
+          "seconds": 8.947002000059001,
+          "cpu_seconds": 12.03125
+        }
+      },
+      "delayed_global": {
+        "setup": {
+          "seconds": 0.5037096999585629,
+          "cpu_seconds": 1.09375
+        },
+        "replay": {
+          "seconds": 1.9230033999774605,
+          "cpu_seconds": 4.484375
+        }
+      },
+      "delayed_full": {
+        "setup": {
+          "seconds": 2.0883115000324324,
+          "cpu_seconds": 2.921875
+        },
+        "replay": {
+          "seconds": 10.664718399988487,
+          "cpu_seconds": 13.640625
+        }
+      }
+    },
+    "days": {
+      "2023-12-18": {
+        "n": 4723,
+        "sse": {
+          "bare": 1498.4305466721817,
+          "static_global": 1501.613981075679,
+          "static_full": 1502.9703296492567,
+          "delayed_global": 1514.813564215979,
+          "delayed_full": 1523.0150100460774
+        }
+      },
+      "2023-12-19": {
+        "n": 4871,
+        "sse": {
+          "bare": 1490.1604399539478,
+          "static_global": 1496.9729780572902,
+          "static_full": 1519.1813481856384,
+          "delayed_global": 1490.5257473115498,
+          "delayed_full": 1499.158279437317
+        }
+      },
+      "2023-12-20": {
+        "n": 5240,
+        "sse": {
+          "bare": 1587.9134709672421,
+          "static_global": 1612.1995880979812,
+          "static_full": 1636.7523868055082,
+          "delayed_global": 1581.2240553582906,
+          "delayed_full": 1574.1215193094952
+        }
+      },
+      "2023-12-21": {
+        "n": 5384,
+        "sse": {
+          "bare": 1619.8540323676448,
+          "static_global": 1640.3545490779438,
+          "static_full": 1650.5467976689997,
+          "delayed_global": 1608.588663121494,
+          "delayed_full": 1614.1974961983422
+        }
+      },
+      "2023-12-22": {
+        "n": 5323,
+        "sse": {
+          "bare": 1587.1702409052261,
+          "static_global": 1607.9502428255755,
+          "static_full": 1632.0922744245158,
+          "delayed_global": 1574.6390427714423,
+          "delayed_full": 1581.9213232614766
+        }
+      },
+      "2023-12-23": {
+        "n": 5695,
+        "sse": {
+          "bare": 1681.4008109027143,
+          "static_global": 1708.283064095709,
+          "static_full": 1723.9797216773004,
+          "delayed_global": 1664.940175219111,
+          "delayed_full": 1658.0308610635616
+        }
+      },
+      "2023-12-24": {
+        "n": 5691,
+        "sse": {
+          "bare": 1609.1658759896004,
+          "static_global": 1638.2153533504322,
+          "static_full": 1660.7206977368396,
+          "delayed_global": 1588.4967496809968,
+          "delayed_full": 1565.837938073718
+        }
+      }
+    }
+  },
+  {
+    "dataset": "delivery-eta",
+    "size": "larger",
+    "seed": 0,
+    "costs": {
+      "fit": {
+        "seconds": 124.93599070003256,
+        "cpu_seconds": 946.546875,
+        "trees": 1600,
+        "model_bytes": 6757056
+      },
+      "bare": {
+        "seconds": 0.35078750003594905,
+        "cpu_seconds": 1.171875
+      },
+      "static_global": {
+        "setup": {
+          "seconds": 1.861835699994117,
+          "cpu_seconds": 2.734375
+        },
+        "replay": {
+          "seconds": 0.3854981999611482,
+          "cpu_seconds": 1.71875
+        }
+      },
+      "static_full": {
+        "setup": {
+          "seconds": 6.048348100041039,
+          "cpu_seconds": 6.65625
+        },
+        "replay": {
+          "seconds": 30.990479000029154,
+          "cpu_seconds": 32.765625
+        }
+      },
+      "delayed_global": {
+        "setup": {
+          "seconds": 1.871501600020565,
+          "cpu_seconds": 2.734375
+        },
+        "replay": {
+          "seconds": 6.316354200011119,
+          "cpu_seconds": 10.265625
+        }
+      },
+      "delayed_full": {
+        "setup": {
+          "seconds": 6.117661500000395,
+          "cpu_seconds": 7.078125
+        },
+        "replay": {
+          "seconds": 36.169701499980874,
+          "cpu_seconds": 40.953125
+        }
+      }
+    },
+    "days": {
+      "2023-12-18": {
+        "n": 4723,
+        "sse": {
+          "bare": 1495.8420219361378,
+          "static_global": 1498.6152368784656,
+          "static_full": 1498.633399084354,
+          "delayed_global": 1510.4251143350466,
+          "delayed_full": 1516.8843792702992
+        }
+      },
+      "2023-12-19": {
+        "n": 4871,
+        "sse": {
+          "bare": 1486.3578187719543,
+          "static_global": 1493.0525698291572,
+          "static_full": 1511.0204597218285,
+          "delayed_global": 1486.5203691873128,
+          "delayed_full": 1497.3900105755185
+        }
+      },
+      "2023-12-20": {
+        "n": 5240,
+        "sse": {
+          "bare": 1579.8620565767842,
+          "static_global": 1605.017685673256,
+          "static_full": 1625.9504707753758,
+          "delayed_global": 1573.7579138005121,
+          "delayed_full": 1567.1713616761017
+        }
+      },
+      "2023-12-21": {
+        "n": 5384,
+        "sse": {
+          "bare": 1610.8535807245034,
+          "static_global": 1632.7120269650065,
+          "static_full": 1648.907384367102,
+          "delayed_global": 1599.775369755031,
+          "delayed_full": 1603.778573529939
+        }
+      },
+      "2023-12-22": {
+        "n": 5323,
+        "sse": {
+          "bare": 1581.11008074937,
+          "static_global": 1601.9068877398818,
+          "static_full": 1628.213967078451,
+          "delayed_global": 1569.6380607773785,
+          "delayed_full": 1580.6156130601403
+        }
+      },
+      "2023-12-23": {
+        "n": 5695,
+        "sse": {
+          "bare": 1673.0772541157976,
+          "static_global": 1700.3447885000676,
+          "static_full": 1714.729608569471,
+          "delayed_global": 1658.0172510798222,
+          "delayed_full": 1654.158285786412
+        }
+      },
+      "2023-12-24": {
+        "n": 5691,
+        "sse": {
+          "bare": 1596.3353601389354,
+          "static_global": 1625.2459985377614,
+          "static_full": 1645.6741357228964,
+          "delayed_global": 1578.7635985136717,
+          "delayed_full": 1557.2972731268214
+        }
+      }
+    }
+  },
+  {
+    "dataset": "delivery-eta",
+    "size": "larger",
+    "seed": 1,
+    "costs": {
+      "fit": {
+        "seconds": 123.50960710004438,
+        "cpu_seconds": 923.265625,
+        "trees": 1600,
+        "model_bytes": 6757136
+      },
+      "bare": {
+        "seconds": 0.34988390002399683,
+        "cpu_seconds": 1.578125
+      },
+      "static_global": {
+        "setup": {
+          "seconds": 1.7228407999500632,
+          "cpu_seconds": 2.375
+        },
+        "replay": {
+          "seconds": 0.3750119999749586,
+          "cpu_seconds": 1.5
+        }
+      },
+      "static_full": {
+        "setup": {
+          "seconds": 6.07663079991471,
+          "cpu_seconds": 6.625
+        },
+        "replay": {
+          "seconds": 26.34149499994237,
+          "cpu_seconds": 28.25
+        }
+      },
+      "delayed_global": {
+        "setup": {
+          "seconds": 1.6656106999143958,
+          "cpu_seconds": 2.828125
+        },
+        "replay": {
+          "seconds": 6.004876499995589,
+          "cpu_seconds": 10.09375
+        }
+      },
+      "delayed_full": {
+        "setup": {
+          "seconds": 6.054022400057875,
+          "cpu_seconds": 6.484375
+        },
+        "replay": {
+          "seconds": 31.852047999971546,
+          "cpu_seconds": 36.4375
+        }
+      }
+    },
+    "days": {
+      "2023-12-18": {
+        "n": 4723,
+        "sse": {
+          "bare": 1494.8240928077837,
+          "static_global": 1497.7080619415506,
+          "static_full": 1498.7529132698623,
+          "delayed_global": 1510.6347733023003,
+          "delayed_full": 1517.8505354071735
+        }
+      },
+      "2023-12-19": {
+        "n": 4871,
+        "sse": {
+          "bare": 1484.1208498063693,
+          "static_global": 1490.407845737564,
+          "static_full": 1511.5479749471792,
+          "delayed_global": 1484.020338637125,
+          "delayed_full": 1495.0813546732998
+        }
+      },
+      "2023-12-20": {
+        "n": 5240,
+        "sse": {
+          "bare": 1577.7741428335003,
+          "static_global": 1602.2224592776115,
+          "static_full": 1626.7405305627958,
+          "delayed_global": 1572.0443168982358,
+          "delayed_full": 1566.0043501805496
+        }
+      },
+      "2023-12-21": {
+        "n": 5384,
+        "sse": {
+          "bare": 1609.472214631528,
+          "static_global": 1630.4793426270703,
+          "static_full": 1644.5865755541279,
+          "delayed_global": 1598.4220620862784,
+          "delayed_full": 1602.7383864056233
+        }
+      },
+      "2023-12-22": {
+        "n": 5323,
+        "sse": {
+          "bare": 1587.5750537492531,
+          "static_global": 1607.9330121765329,
+          "static_full": 1632.129325701932,
+          "delayed_global": 1576.2507503784186,
+          "delayed_full": 1586.2136723332446
+        }
+      },
+      "2023-12-23": {
+        "n": 5695,
+        "sse": {
+          "bare": 1675.4416539299261,
+          "static_global": 1702.0318366979318,
+          "static_full": 1716.5039380368457,
+          "delayed_global": 1660.6531157637623,
+          "delayed_full": 1656.273533728481
+        }
+      },
+      "2023-12-24": {
+        "n": 5691,
+        "sse": {
+          "bare": 1595.5924775208584,
+          "static_global": 1623.9362591575962,
+          "static_full": 1643.9622804855173,
+          "delayed_global": 1577.5803741248196,
+          "delayed_full": 1555.2648227727832
+        }
+      }
+    }
+  },
+  {
+    "dataset": "delivery-eta",
+    "size": "larger",
+    "seed": 2,
+    "costs": {
+      "fit": {
+        "seconds": 116.09046940004919,
+        "cpu_seconds": 880.609375,
+        "trees": 1600,
+        "model_bytes": 6757320
+      },
+      "bare": {
+        "seconds": 0.20171620009932667,
+        "cpu_seconds": 1.90625
+      },
+      "static_global": {
+        "setup": {
+          "seconds": 1.1305279999505728,
+          "cpu_seconds": 1.375
+        },
+        "replay": {
+          "seconds": 0.23160159995313734,
+          "cpu_seconds": 1.265625
+        }
+      },
+      "static_full": {
+        "setup": {
+          "seconds": 4.557859199936502,
+          "cpu_seconds": 4.734375
+        },
+        "replay": {
+          "seconds": 20.549125400022604,
+          "cpu_seconds": 23.359375
+        }
+      },
+      "delayed_global": {
+        "setup": {
+          "seconds": 1.460346599924378,
+          "cpu_seconds": 2.25
+        },
+        "replay": {
+          "seconds": 4.564489599899389,
+          "cpu_seconds": 6.921875
+        }
+      },
+      "delayed_full": {
+        "setup": {
+          "seconds": 4.437347800005227,
+          "cpu_seconds": 5.234375
+        },
+        "replay": {
+          "seconds": 29.305467500002123,
+          "cpu_seconds": 35.03125
+        }
+      }
+    },
+    "days": {
+      "2023-12-18": {
+        "n": 4723,
+        "sse": {
+          "bare": 1494.2665257958374,
+          "static_global": 1498.0008470206092,
+          "static_full": 1493.7962493412424,
+          "delayed_global": 1511.630864166617,
+          "delayed_full": 1517.9519361990206
+        }
+      },
+      "2023-12-19": {
+        "n": 4871,
+        "sse": {
+          "bare": 1483.5382543255573,
+          "static_global": 1490.706479950006,
+          "static_full": 1507.2468877595093,
+          "delayed_global": 1483.5884824429038,
+          "delayed_full": 1493.244815266396
+        }
+      },
+      "2023-12-20": {
+        "n": 5240,
+        "sse": {
+          "bare": 1579.9583124935004,
+          "static_global": 1606.727630444579,
+          "static_full": 1624.5995765657854,
+          "delayed_global": 1573.9509117450905,
+          "delayed_full": 1568.5506081927417
+        }
+      },
+      "2023-12-21": {
+        "n": 5384,
+        "sse": {
+          "bare": 1608.7087381474653,
+          "static_global": 1632.012549238903,
+          "static_full": 1640.7189735642382,
+          "delayed_global": 1597.2590018743406,
+          "delayed_full": 1600.6951013751193
+        }
+      },
+      "2023-12-22": {
+        "n": 5323,
+        "sse": {
+          "bare": 1582.6071280302494,
+          "static_global": 1604.7428013747615,
+          "static_full": 1626.6990663525655,
+          "delayed_global": 1571.2016906976478,
+          "delayed_full": 1582.9491613192179
+        }
+      },
+      "2023-12-23": {
+        "n": 5695,
+        "sse": {
+          "bare": 1674.8288083299021,
+          "static_global": 1703.6304602579153,
+          "static_full": 1717.4263439509966,
+          "delayed_global": 1660.2963012098135,
+          "delayed_full": 1657.650584871249
+        }
+      },
+      "2023-12-24": {
+        "n": 5691,
+        "sse": {
+          "bare": 1596.4849179999992,
+          "static_global": 1626.8636713770804,
+          "static_full": 1642.2521008579638,
+          "delayed_global": 1578.8159122453724,
+          "delayed_full": 1557.5433210135134
+        }
+      }
+    }
+  }
+]
