@@ -1,0 +1,58 @@
+{
+  "melbourne": {
+    "url": "https://raw.githubusercontent.com/unit8co/darts/4a71283e8a79433cf8b0541b2c31c90dda12553d/datasets/temps.csv",
+    "sha256": "24921d8f1bfcb3050566ec947a940faaf549bacbad43cae1270e37d34fda76fc",
+    "target": "Daily minimum temperatures",
+    "batch": 7,
+    "batches": 257
+  },
+  "seattle": {
+    "url": "https://raw.githubusercontent.com/vega/vega-datasets/360675726da45d8f416ba57ffff2c0cec05c5e4b/data/seattle-weather.csv",
+    "sha256": "0845078a290b48e3149ab8639966824110a251db4e06fc144c06ebb534af23be",
+    "target": "precipitation",
+    "batch": 7,
+    "batches": 100
+  },
+  "spain": {
+    "url": "https://raw.githubusercontent.com/unit8co/darts/4a71283e8a79433cf8b0541b2c31c90dda12553d/datasets/energy_dataset.csv",
+    "sha256": "6ccdba32b23e4ebb7fa4dc31b93848ea778e5c918007a5ebbb6fa2cc993886c5",
+    "target": "price actual",
+    "batch": 7,
+    "batches": 100
+  },
+  "zurich": {
+    "url": "https://raw.githubusercontent.com/unit8co/darts/4a71283e8a79433cf8b0541b2c31c90dda12553d/datasets/zurich_electricity_consumption.csv",
+    "sha256": "994d0b97cc062850231f9a8947e2a64cef10759422f47f4a318e55ec181f0b2c",
+    "target": "Value_NE5",
+    "batch": 7,
+    "batches": 196
+  },
+  "gasoline": {
+    "url": "https://raw.githubusercontent.com/unit8co/darts/4a71283e8a79433cf8b0541b2c31c90dda12553d/datasets/us_gasoline.csv",
+    "sha256": "88247f57ae77f26c56db50ee9c212860f70a2394ac1f75758a8cad56691b9be9",
+    "target": "Gasoline",
+    "batch": 4,
+    "batches": 190
+  },
+  "ili": {
+    "url": "https://raw.githubusercontent.com/unit8co/darts/4a71283e8a79433cf8b0541b2c31c90dda12553d/datasets/ILINet.csv",
+    "sha256": "a63fef36d97d9fc6fa9561c093bb48d5d8dc2bc36d6b80621a7387c3529ab811",
+    "target": "% WEIGHTED ILI",
+    "batch": 4,
+    "batches": 156
+  },
+  "sunspots": {
+    "url": "https://raw.githubusercontent.com/unit8co/darts/4a71283e8a79433cf8b0541b2c31c90dda12553d/datasets/monthly-sunspots.csv",
+    "sha256": "4b91dd8e13bdf6a95c3034c71ceca0152269986c6a91706c6eaf50c1d50081c8",
+    "target": "Sunspots",
+    "batch": 3,
+    "batches": 461
+  },
+  "pageviews": {
+    "url": "https://raw.githubusercontent.com/facebook/prophet/bc14ac2f7a14b70e4f3755b108acb5ccd6b2265e/examples/example_wp_log_peyton_manning.csv",
+    "sha256": "6b1383a6f458e317c5da0488abaf2cadccd7e80c84c7a543d084e1159d5bfa56",
+    "target": "y",
+    "batch": 7,
+    "batches": 204
+  }
+}

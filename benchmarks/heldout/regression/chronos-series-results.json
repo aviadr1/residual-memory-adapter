@@ -1,0 +1,58 @@
+{
+  "gasoline": {
+    "best_old_control": 398.55266005174246,
+    "all_history": 402.43159355027143,
+    "tree_plus": 402.92892168353757,
+    "chronos": 370.4820508472712,
+    "chronos_plus": 371.8814945746199
+  },
+  "ili": {
+    "best_old_control": 0.4936677565797212,
+    "all_history": 0.4936677565797212,
+    "tree_plus": 0.5082649569072836,
+    "chronos": 0.3707448017760042,
+    "chronos_plus": 0.37246908949802243
+  },
+  "melbourne": {
+    "best_old_control": 2.6397318371076253,
+    "all_history": 2.6960242009968107,
+    "tree_plus": 2.679357628412593,
+    "chronos": 2.6022146717675985,
+    "chronos_plus": 2.6052227622408095
+  },
+  "pageviews": {
+    "best_old_control": 0.4919500877787299,
+    "all_history": 0.4919500877787299,
+    "tree_plus": 0.49239359345379125,
+    "chronos": 0.4548018649056847,
+    "chronos_plus": 0.4646477046728575
+  },
+  "seattle": {
+    "best_old_control": 7.102159524986524,
+    "all_history": 7.286247213404055,
+    "tree_plus": 7.398221594340747,
+    "chronos": 7.784656520620192,
+    "chronos_plus": 7.324883750629571
+  },
+  "spain": {
+    "best_old_control": 6.391243999812011,
+    "all_history": 6.6827948647708215,
+    "tree_plus": 7.742469017803106,
+    "chronos": 6.211718339888889,
+    "chronos_plus": 6.469758983315936
+  },
+  "sunspots": {
+    "best_old_control": 18.09697061125275,
+    "all_history": 19.94493249003153,
+    "tree_plus": 18.860220351422363,
+    "chronos": 16.93655486453729,
+    "chronos_plus": 16.97748257265757
+  },
+  "zurich": {
+    "best_old_control": 1132.8273614966586,
+    "all_history": 1132.8273614966586,
+    "tree_plus": 1097.3348862491061,
+    "chronos": 886.2414690373174,
+    "chronos_plus": 888.3319218546468
+  }
+}
