@@ -6,10 +6,14 @@ Benchmarks are organized into **three epistemic tiers** so readers can immediate
 
 ## Tier 1 — Held-Out Transfer Audits (`benchmarks/heldout/`)
 
-These suites report negative and null outcomes alongside wins. Earlier locked audits committed protocols before scoring. The regression studies include locally written protocols and exploratory follow-ups on previously scored data. Their replays simulate when forecasts and outcomes became available.
+These suites report negative and null outcomes alongside wins. Earlier locked audits committed protocols before scoring. The newer transfer and regression studies include locally written protocols and exploratory follow-ups on previously scored data. Forecast replays simulate when forecasts and outcomes became available.
 
 | Suite | Question Tested | Outcome Summary |
 | :--- | :--- | :--- |
+| [Scientific search](heldout/retrieval_transfer/README.md) | Can feedback improve BGE reranking? | RMA improved nDCG@10 by 0.0589 on SciFact and 0.0291 on NFCorpus over logistic reranking. It lost on SciFact queries without a previously relevant document. |
+| [Request routing](heldout/intent_transfer/README.md) | Can ten examples per intent improve Qwen and BGE classifiers? | RMA improved both class-mean and kernel classifiers on BANKING77. A cheaper local residual also improved both kernels on CLINC150 by 0.28 and 0.32 accuracy points. |
+| [Aerial imagery](heldout/vision_transfer/README.md) | Does SigLIP 2 transfer across scene collections? | RMA raised frozen accuracy from 79.58% to 86.69% and had the lowest log loss. A logistic classifier reached 87.29% at lower cost. |
+| [Retail and insurance](heldout/tabular_classification/README.md) | Can new labels improve LightGBM ranking? | RMA beat the frozen classifier and calibration controls on both tasks. Refitting and fitting extra trees achieved higher AUC at lower cost. |
 | [Checkout delivery](heldout/regression/olist.md) | How does receipt timing affect forecasts on 65,327 Olist orders? | Standard RMA failed to beat monthly refits on RMSE either as a replacement or as an add-on. An [exploratory pending-order adapter](heldout/regression/bold/report.md) reduced monthly LightGBM RMSE by 4.91% and CatBoost RMSE by 4.85% on the same orders. |
 | [Chronos-3 and EIA](heldout/regression/chronos.md) | Can we improve a frozen foundation model on 12 grid regions? | Its own errors gave little improvement. A learned blend with separately corrected forecasts reduced median RMSE by 2.14% in a post-hoc comparison. |
 | [NYISO](heldout/regression/nyiso.md) | Can recent errors improve the operator's day-ahead load forecasts? | A 13-weight correction reduced MAE by 17.73% in 2026. |

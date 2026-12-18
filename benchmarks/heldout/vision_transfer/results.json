@@ -1,0 +1,217 @@
+{
+  "encoding": {
+    "model": "google/siglip2-so400m-patch14-384",
+    "revision": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f",
+    "source": {
+      "eligible": 1900,
+      "exact": 1,
+      "near": 0,
+      "by_class": [
+        99,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    "target": {
+      "eligible": 2659,
+      "exact": 0,
+      "near": 0,
+      "by_class": [
+        169,
+        123,
+        130,
+        132,
+        144,
+        146,
+        118,
+        122,
+        142,
+        130,
+        147,
+        164,
+        150,
+        135,
+        153,
+        143,
+        130,
+        137,
+        144
+      ]
+    },
+    "classes": [
+      "airplane",
+      "baseball_diamond",
+      "beach",
+      "chaparral",
+      "dense_residential",
+      "forest",
+      "freeway",
+      "golf_course",
+      "harbor",
+      "intersection",
+      "medium_residential",
+      "mobile_home_park",
+      "overpass",
+      "parking_lot",
+      "river",
+      "runway",
+      "sparse_residential",
+      "storage_tank",
+      "tennis_court"
+    ],
+    "source_data": [
+      "blanchon/UC_Merced",
+      "b79f9bfb55cd7731306d583c3e072c8c010bac61",
+      "train"
+    ],
+    "target_data": [
+      "timm/resisc45",
+      "fe12fc5f1b7606543b0355eda392f1ddc54625c6",
+      "test"
+    ],
+    "scale": 108.58139038085938,
+    "dim": 1152,
+    "shared_seconds": 126.29714159993455,
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "peak_reserved_mib": 2656.0
+  },
+  "results": {
+    "bare": {
+      "fit_ms": 0.0071999384090304375,
+      "predict_ms": 0.3825000021606684,
+      "accuracy_pct": 79.57878901842798,
+      "adapter_minus_accuracy_pct": {
+        "estimate": 7.10793531402783,
+        "ci95": [
+          2.0601168553462226,
+          13.537839614755315
+        ]
+      },
+      "nll": 0.6247455631948208,
+      "adapter_minus_nll": {
+        "estimate": -0.2388085712342473,
+        "ci95": [
+          -0.4271919558343814,
+          -0.09100884178305431
+        ]
+      }
+    },
+    "temperature": {
+      "T": 0.7832266859990009,
+      "fit_ms": 4.2906999588012695,
+      "predict_ms": 0.39870000910013914,
+      "accuracy_pct": 79.57878901842798,
+      "adapter_minus_accuracy_pct": {
+        "estimate": 7.10793531402783,
+        "ci95": [
+          2.0601168553462226,
+          13.537839614755315
+        ]
+      },
+      "nll": 0.599880020712644,
+      "adapter_minus_nll": {
+        "estimate": -0.21394302875207036,
+        "ci95": [
+          -0.43781170037664824,
+          -0.04426775389994834
+        ]
+      }
+    },
+    "prototype": {
+      "fit_ms": 3.113500075414777,
+      "predict_ms": 7.284999941475689,
+      "accuracy_pct": 83.11395261376457,
+      "adapter_minus_accuracy_pct": {
+        "estimate": 3.572771718691237,
+        "ci95": [
+          -3.948523199008432,
+          11.32173949137306
+        ]
+      },
+      "nll": 0.615857146316605,
+      "adapter_minus_nll": {
+        "estimate": -0.2299201543560316,
+        "ci95": [
+          -0.7007959944011222,
+          0.12680692236666175
+        ]
+      }
+    },
+    "logistic": {
+      "iterations": 34,
+      "fit_ms": 444.56289999652654,
+      "predict_ms": 6.202799966558814,
+      "accuracy_pct": 87.28845430613012,
+      "adapter_minus_accuracy_pct": {
+        "estimate": -0.6017299736743137,
+        "ci95": [
+          -6.842099692602205,
+          4.894088277572584
+        ]
+      },
+      "nll": 1.0214924671198564,
+      "adapter_minus_nll": {
+        "estimate": -0.635555475159283,
+        "ci95": [
+          -0.7751798661112059,
+          -0.46232326618067016
+        ]
+      }
+    },
+    "additive": {
+      "iterations": 37,
+      "fit_ms": 494.6849000407383,
+      "predict_ms": 5.729899974539876,
+      "accuracy_pct": 86.27303497555472,
+      "adapter_minus_accuracy_pct": {
+        "estimate": 0.41368935690109065,
+        "ci95": [
+          -1.575408627016041,
+          2.7256077744397853
+        ]
+      },
+      "nll": 0.4403183613078453,
+      "adapter_minus_nll": {
+        "estimate": -0.05438136934727188,
+        "ci95": [
+          -0.10106824277262104,
+          -0.01628012525703193
+        ]
+      }
+    },
+    "adapter": {
+      "expert_weights": {
+        "frozen_base": 0.00032776505370903623,
+        "global_fast": 0.0005542881397462917,
+        "global_med": 0.0005500252743033042,
+        "local_raw_sharp_fast": 0.10681231817526331,
+        "local_raw_broad_med": 0.25974308743506996,
+        "local_hier_sharp_fast": 0.09905918629123059,
+        "local_hier_mid_med": 0.3069288554275494,
+        "local_hier_broad_slow": 0.20851356584301495,
+        "escape_fast": 0.006204052716532454,
+        "escape_med": 0.011306855643580607
+      },
+      "fit_ms": 3294.0493000205606,
+      "predict_ms": 1408.697700011544,
+      "accuracy_pct": 86.68672433245581,
+      "nll": 0.38593699196057357
+    }
+  }
+}
