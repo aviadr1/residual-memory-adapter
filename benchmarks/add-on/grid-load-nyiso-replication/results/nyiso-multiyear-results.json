@@ -1,0 +1,1794 @@
+{
+  "protocol": {
+    "primary_years": [
+      2022,
+      2023,
+      2024
+    ],
+    "extended_years": [
+      2025,
+      2026
+    ],
+    "arms": [
+      "operator",
+      "bias_7d",
+      "frozen_tree",
+      "monthly_tree",
+      "linear_13",
+      "monthly_tree_plus_13",
+      "monthly_tree_with_13_features",
+      "frozen_tree_plus_13"
+    ],
+    "bootstrap": {
+      "draws": 10000,
+      "block_days": 7,
+      "seed": 42
+    },
+    "cpu_limit_ratio": 0.5,
+    "noninferiority_margin_pct": -0.5
+  },
+  "protocol_sha256": "60f497668378cd8cdccc8cd01644f3ba17e8ff19a5908fd8c98169f19118c01f",
+  "sources_sha256": "d1d400383f423f30f51fc96dc46059b1a6363dfa777c571b485cc248c4197900",
+  "environment": {
+    "python": "3.12.12",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "lightgbm": "4.7.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel"
+  },
+  "delay_0": {
+    "cpu_components": {
+      "2021": {
+        "frozen_tree": 1.546875,
+        "monthly_tree": 14.390625
+      },
+      "2022": {
+        "frozen_tree": 1.34375,
+        "monthly_tree": 13.671875,
+        "monthly_tree_with_13_features": 33.125,
+        "linear_13": 3.4375,
+        "addon_on_frozen_tree": 2.40625,
+        "addon_on_monthly_tree": 1.921875
+      },
+      "2023": {
+        "frozen_tree": 1.328125,
+        "monthly_tree": 13.890625,
+        "monthly_tree_with_13_features": 26.265625,
+        "linear_13": 3.15625,
+        "addon_on_frozen_tree": 1.78125,
+        "addon_on_monthly_tree": 1.734375
+      },
+      "2024": {
+        "frozen_tree": 1.140625,
+        "monthly_tree": 14.921875,
+        "monthly_tree_with_13_features": 38.484375,
+        "linear_13": 5.109375,
+        "addon_on_frozen_tree": 2.78125,
+        "addon_on_monthly_tree": 3.734375
+      },
+      "2025": {
+        "frozen_tree": 2.078125,
+        "monthly_tree": 22.1875,
+        "monthly_tree_with_13_features": 52.796875,
+        "linear_13": 7.296875,
+        "addon_on_frozen_tree": 4.546875,
+        "addon_on_monthly_tree": 4.375
+      },
+      "2026": {
+        "frozen_tree": 2.296875,
+        "monthly_tree": 26.203125,
+        "monthly_tree_with_13_features": 50.0625,
+        "linear_13": 7.265625,
+        "addon_on_frozen_tree": 4.5,
+        "addon_on_monthly_tree": 4.25
+      }
+    },
+    "years": {
+      "2022": {
+        "days": 365,
+        "zone_hours": 96360,
+        "mae_mw": {
+          "operator": 56.39827134391864,
+          "bias_7d": 44.05671258986325,
+          "frozen_tree": 42.93919417971598,
+          "monthly_tree": 41.903875830204605,
+          "linear_13": 41.830678142535746,
+          "monthly_tree_plus_13": 41.39680061568317,
+          "monthly_tree_with_13_features": 41.31481546278275,
+          "frozen_tree_plus_13": 41.895215861564836
+        },
+        "peak_bias_mw": {
+          "operator": -37.37753599003736,
+          "bias_7d": -1.3176014624958146,
+          "frozen_tree": 1.0508509704557338,
+          "monthly_tree": 1.0736927695989313,
+          "linear_13": 0.3567351436571904,
+          "monthly_tree_plus_13": 1.8449369572190484,
+          "monthly_tree_with_13_features": 2.2400731380326575,
+          "frozen_tree_plus_13": 2.2732463658489013
+        },
+        "contrasts": {
+          "linear_13": {
+            "operator": {
+              "gain_pct": 25.82985764324086,
+              "ci95_pct": [
+                23.04403517327989,
+                28.661757157403585
+              ]
+            },
+            "bias_7d": {
+              "gain_pct": 5.052656715561843,
+              "ci95_pct": [
+                3.0985007899815327,
+                6.979679938230475
+              ]
+            },
+            "frozen_tree": {
+              "gain_pct": 2.581594877027027,
+              "ci95_pct": [
+                0.8223163527836195,
+                4.3315836841442605
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 0.1746799937205279,
+              "ci95_pct": [
+                -1.2080068991709825,
+                1.5457030004217511
+              ]
+            }
+          },
+          "frozen_tree_plus_13": {
+            "frozen_tree": {
+              "gain_pct": 2.431294620438662,
+              "ci95_pct": [
+                1.6234736115214072,
+                3.2778794847301236
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 0.020666271241498446,
+              "ci95_pct": [
+                -0.6194468101416095,
+                0.661612211234232
+              ]
+            },
+            "linear_13": {
+              "gain_pct": -0.15428322440573794,
+              "ci95_pct": [
+                -1.441171268957932,
+                1.1161057800002432
+              ]
+            }
+          },
+          "monthly_tree_plus_13": {
+            "monthly_tree": {
+              "gain_pct": 1.21009144017159,
+              "ci95_pct": [
+                0.7177584061356876,
+                1.7088127634477392
+              ]
+            },
+            "monthly_tree_with_13_features": {
+              "gain_pct": -0.19844008010703185,
+              "ci95_pct": [
+                -1.0719351980920144,
+                0.6127003237314166
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 1.0372232679904503,
+              "ci95_pct": [
+                -0.11852045527428462,
+                2.1943639108115534
+              ]
+            }
+          },
+          "monthly_tree_with_13_features": {
+            "monthly_tree": {
+              "gain_pct": 1.40574196479758,
+              "ci95_pct": [
+                0.47498294948904923,
+                2.332711385881302
+              ]
+            }
+          },
+          "monthly_tree": {
+            "frozen_tree": {
+              "gain_pct": 2.4111266391683928,
+              "ci95_pct": [
+                1.6243706624435195,
+                3.2712165081039632
+              ]
+            }
+          }
+        },
+        "cpu_seconds": {
+          "frozen_tree": 1.34375,
+          "monthly_tree": 13.671875,
+          "linear_13": 3.4375,
+          "monthly_tree_with_13_features": 33.125,
+          "monthly_tree_plus_13": 29.984375,
+          "frozen_tree_plus_13": 5.296875
+        }
+      },
+      "2023": {
+        "days": 365,
+        "zone_hours": 96360,
+        "mae_mw": {
+          "operator": 52.19470683374845,
+          "bias_7d": 44.564786409470955,
+          "frozen_tree": 42.22883617660503,
+          "monthly_tree": 41.71673781723148,
+          "linear_13": 41.64400556108672,
+          "monthly_tree_plus_13": 41.72813851132,
+          "monthly_tree_with_13_features": 41.237251759604256,
+          "frozen_tree_plus_13": 41.90522372752367
+        },
+        "peak_bias_mw": {
+          "operator": -30.317548617683688,
+          "bias_7d": -1.080319033320005,
+          "frozen_tree": 6.50298257445947,
+          "monthly_tree": 6.357949926846074,
+          "linear_13": 0.8434772050288579,
+          "monthly_tree_plus_13": 4.0041712437977095,
+          "monthly_tree_with_13_features": 3.803379936744851,
+          "frozen_tree_plus_13": 3.709916021992802
+        },
+        "contrasts": {
+          "linear_13": {
+            "operator": {
+              "gain_pct": 20.214121148851394,
+              "ci95_pct": [
+                17.125833424337312,
+                23.40561725595811
+              ]
+            },
+            "bias_7d": {
+              "gain_pct": 6.554010652149122,
+              "ci95_pct": [
+                4.52745160916952,
+                8.561307072575342
+              ]
+            },
+            "frozen_tree": {
+              "gain_pct": 1.384908201288071,
+              "ci95_pct": [
+                -0.3469343559899523,
+                2.978907003405059
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 0.1743478995491321,
+              "ci95_pct": [
+                -1.4320281572017606,
+                1.6274082002580756
+              ]
+            }
+          },
+          "frozen_tree_plus_13": {
+            "frozen_tree": {
+              "gain_pct": 0.7663304944706018,
+              "ci95_pct": [
+                -0.302219890969736,
+                1.7897363008462757
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": -0.4518232252914256,
+              "ci95_pct": [
+                -1.4608458178745931,
+                0.4914211447140029
+              ]
+            },
+            "linear_13": {
+              "gain_pct": -0.6272647477528759,
+              "ci95_pct": [
+                -1.7469146898054344,
+                0.5100577313099953
+              ]
+            }
+          },
+          "monthly_tree_plus_13": {
+            "monthly_tree": {
+              "gain_pct": -0.02732882455589447,
+              "ci95_pct": [
+                -0.9182486088912839,
+                0.8155303653785498
+              ]
+            },
+            "monthly_tree_with_13_features": {
+              "gain_pct": -1.1903963789279715,
+              "ci95_pct": [
+                -2.1745633699663123,
+                -0.25870167275396216
+              ]
+            },
+            "linear_13": {
+              "gain_pct": -0.20202895734864335,
+              "ci95_pct": [
+                -1.3207379800094066,
+                0.9560287280924816
+              ]
+            }
+          },
+          "monthly_tree_with_13_features": {
+            "monthly_tree": {
+              "gain_pct": 1.1493853132235388,
+              "ci95_pct": [
+                0.20445342742857253,
+                2.0533675965806384
+              ]
+            }
+          },
+          "monthly_tree": {
+            "frozen_tree": {
+              "gain_pct": 1.212674574387751,
+              "ci95_pct": [
+                0.7805765721529101,
+                1.6696327682492447
+              ]
+            }
+          }
+        },
+        "cpu_seconds": {
+          "frozen_tree": 1.328125,
+          "monthly_tree": 13.890625,
+          "linear_13": 3.15625,
+          "monthly_tree_with_13_features": 26.265625,
+          "monthly_tree_plus_13": 29.296875,
+          "frozen_tree_plus_13": 4.453125
+        }
+      },
+      "2024": {
+        "days": 366,
+        "zone_hours": 96624,
+        "mae_mw": {
+          "operator": 56.393488146837235,
+          "bias_7d": 45.771574438178334,
+          "frozen_tree": 42.89920897730485,
+          "monthly_tree": 42.59395884596097,
+          "linear_13": 42.61710266993188,
+          "monthly_tree_plus_13": 42.011993746890255,
+          "monthly_tree_with_13_features": 42.27480721601466,
+          "frozen_tree_plus_13": 42.11721195777339
+        },
+        "peak_bias_mw": {
+          "operator": -43.26173537009438,
+          "bias_7d": -3.8602126108649015,
+          "frozen_tree": -7.7343771180658285,
+          "monthly_tree": -6.669985087878151,
+          "linear_13": -3.893486777897532,
+          "monthly_tree_plus_13": -3.6415394479703562,
+          "monthly_tree_with_13_features": -4.048635444743607,
+          "frozen_tree_plus_13": -3.463975268056883
+        },
+        "contrasts": {
+          "linear_13": {
+            "operator": {
+              "gain_pct": 24.42903592172634,
+              "ci95_pct": [
+                21.25753607387979,
+                27.641651132249777
+              ]
+            },
+            "bias_7d": {
+              "gain_pct": 6.891770289674126,
+              "ci95_pct": [
+                4.78414290834334,
+                9.11691319659738
+              ]
+            },
+            "frozen_tree": {
+              "gain_pct": 0.6576025854514334,
+              "ci95_pct": [
+                -0.4903070167949336,
+                1.8634456881528052
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": -0.05433593072343701,
+              "ci95_pct": [
+                -0.9767805897390391,
+                0.9374959338647987
+              ]
+            }
+          },
+          "frozen_tree_plus_13": {
+            "frozen_tree": {
+              "gain_pct": 1.822870486831496,
+              "ci95_pct": [
+                0.7978676254467026,
+                3.013975829616101
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 1.119282877442107,
+              "ci95_pct": [
+                0.23279973333617504,
+                2.0792728369953775
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 1.1729814577732478,
+              "ci95_pct": [
+                0.3915254049255282,
+                1.9920846056726857
+              ]
+            }
+          },
+          "monthly_tree_plus_13": {
+            "monthly_tree": {
+              "gain_pct": 1.3663090138565481,
+              "ci95_pct": [
+                0.6363621604889991,
+                2.2009842664455954
+              ]
+            },
+            "monthly_tree_with_13_features": {
+              "gain_pct": 0.6216786933680996,
+              "ci95_pct": [
+                -0.2536985042804135,
+                1.55323692046359
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 1.4198734431295712,
+              "ci95_pct": [
+                0.7598316497407662,
+                2.1109454428543657
+              ]
+            }
+          },
+          "monthly_tree_with_13_features": {
+            "monthly_tree": {
+              "gain_pct": 0.7492884873662731,
+              "ci95_pct": [
+                0.19336120473330054,
+                1.3065548821078565
+              ]
+            }
+          },
+          "monthly_tree": {
+            "frozen_tree": {
+              "gain_pct": 0.7115518878340388,
+              "ci95_pct": [
+                0.2668245917186893,
+                1.1851969199722918
+              ]
+            }
+          }
+        },
+        "cpu_seconds": {
+          "frozen_tree": 1.140625,
+          "monthly_tree": 14.921875,
+          "linear_13": 5.109375,
+          "monthly_tree_with_13_features": 38.484375,
+          "monthly_tree_plus_13": 32.546875,
+          "frozen_tree_plus_13": 5.25
+        }
+      },
+      "2025": {
+        "days": 365,
+        "zone_hours": 96360,
+        "mae_mw": {
+          "operator": 59.423525028019924,
+          "bias_7d": 47.96336184348903,
+          "frozen_tree": 47.13703280555412,
+          "monthly_tree": 46.38816906753808,
+          "linear_13": 46.08712287247125,
+          "monthly_tree_plus_13": 45.42965978964511,
+          "monthly_tree_with_13_features": 46.09370077752652,
+          "frozen_tree_plus_13": 45.55189903190376
+        },
+        "peak_bias_mw": {
+          "operator": -39.83757163138232,
+          "bias_7d": -5.488429434001025,
+          "frozen_tree": 2.9453780368577287,
+          "monthly_tree": 1.7872410624263066,
+          "linear_13": 0.06479851526392796,
+          "monthly_tree_plus_13": 2.5632247167634867,
+          "monthly_tree_with_13_features": 2.719843953167671,
+          "frozen_tree_plus_13": 2.9853663232211596
+        },
+        "contrasts": {
+          "linear_13": {
+            "operator": {
+              "gain_pct": 22.44296707282204,
+              "ci95_pct": [
+                17.908627689151473,
+                26.940052359187373
+              ]
+            },
+            "bias_7d": {
+              "gain_pct": 3.9118170597386537,
+              "ci95_pct": [
+                2.2970826535017626,
+                5.565311659992428
+              ]
+            },
+            "frozen_tree": {
+              "gain_pct": 2.2273568584893266,
+              "ci95_pct": [
+                0.4347190439416898,
+                4.116622028679903
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 0.6489719277959161,
+              "ci95_pct": [
+                -1.012120998348087,
+                2.368386089866829
+              ]
+            }
+          },
+          "frozen_tree_plus_13": {
+            "frozen_tree": {
+              "gain_pct": 3.3628204392695427,
+              "ci95_pct": [
+                2.164152239649139,
+                4.6818265220024005
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 1.8027657750767645,
+              "ci95_pct": [
+                0.7405392043161529,
+                2.989076963799886
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 1.1613305565819743,
+              "ci95_pct": [
+                -0.026705541688376022,
+                2.3782661201103723
+              ]
+            }
+          },
+          "monthly_tree_plus_13": {
+            "monthly_tree": {
+              "gain_pct": 2.0662796078401935,
+              "ci95_pct": [
+                1.1032914948984986,
+                3.1443698731294694
+              ]
+            },
+            "monthly_tree_with_13_features": {
+              "gain_pct": 1.440632834161959,
+              "ci95_pct": [
+                0.4765980058687688,
+                2.5475784857925943
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 1.4265656909098534,
+              "ci95_pct": [
+                0.25386345357891116,
+                2.660888487409303
+              ]
+            }
+          },
+          "monthly_tree_with_13_features": {
+            "monthly_tree": {
+              "gain_pct": 0.6347917926720292,
+              "ci95_pct": [
+                0.024777270902701667,
+                1.2880046922356472
+              ]
+            }
+          },
+          "monthly_tree": {
+            "frozen_tree": {
+              "gain_pct": 1.5886951160146046,
+              "ci95_pct": [
+                0.9741740707614785,
+                2.285170583749916
+              ]
+            }
+          }
+        },
+        "cpu_seconds": {
+          "frozen_tree": 2.078125,
+          "monthly_tree": 22.1875,
+          "linear_13": 7.296875,
+          "monthly_tree_with_13_features": 52.796875,
+          "monthly_tree_plus_13": 41.484375,
+          "frozen_tree_plus_13": 7.765625
+        }
+      },
+      "2026": {
+        "days": 334,
+        "zone_hours": 88176,
+        "mae_mw": {
+          "operator": 60.24055011227545,
+          "bias_7d": 52.950952739297705,
+          "frozen_tree": 50.253809395865005,
+          "monthly_tree": 49.995655942662985,
+          "linear_13": 49.56084133228978,
+          "monthly_tree_plus_13": 49.4231382677916,
+          "monthly_tree_with_13_features": 49.652260828203865,
+          "frozen_tree_plus_13": 49.62410453457969
+        },
+        "peak_bias_mw": {
+          "operator": -32.531290582471414,
+          "bias_7d": -3.3046797583460386,
+          "frozen_tree": 8.615719246676726,
+          "monthly_tree": 7.630565403701005,
+          "linear_13": -1.4121841571802602,
+          "monthly_tree_plus_13": 3.840851158563714,
+          "monthly_tree_with_13_features": 5.4866729969998635,
+          "frozen_tree_plus_13": 3.2853173404266194
+        },
+        "contrasts": {
+          "linear_13": {
+            "operator": {
+              "gain_pct": 17.7284383361058,
+              "ci95_pct": [
+                14.611555680078084,
+                21.080694356805097
+              ]
+            },
+            "bias_7d": {
+              "gain_pct": 6.402361490451414,
+              "ci95_pct": [
+                5.052589515092377,
+                7.792604644752123
+              ]
+            },
+            "frozen_tree": {
+              "gain_pct": 1.378936386924412,
+              "ci95_pct": [
+                -0.18600663583227206,
+                3.0142640622357186
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 0.8697047816951686,
+              "ci95_pct": [
+                -0.70979210368248,
+                2.5166109003996664
+              ]
+            }
+          },
+          "frozen_tree_plus_13": {
+            "frozen_tree": {
+              "gain_pct": 1.253049010324625,
+              "ci95_pct": [
+                0.2999515173284503,
+                2.255885957092638
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 0.7431673834010777,
+              "ci95_pct": [
+                -0.2758178387475879,
+                1.8121850699369062
+              ]
+            },
+            "linear_13": {
+              "gain_pct": -0.12764755518526183,
+              "ci95_pct": [
+                -1.33164671555602,
+                1.0215023219699033
+              ]
+            }
+          },
+          "monthly_tree_plus_13": {
+            "monthly_tree": {
+              "gain_pct": 1.145134840370876,
+              "ci95_pct": [
+                0.340116052701504,
+                1.9944904010186404
+              ]
+            },
+            "monthly_tree_with_13_features": {
+              "gain_pct": 0.46145443649590057,
+              "ci95_pct": [
+                -0.24629082698096438,
+                1.2261905321327569
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 0.27784650299805813,
+              "ci95_pct": [
+                -0.9593352655568299,
+                1.4502466855275613
+              ]
+            }
+          },
+          "monthly_tree_with_13_features": {
+            "monthly_tree": {
+              "gain_pct": 0.6868499032254727,
+              "ci95_pct": [
+                0.04025389701685395,
+                1.3389502152618964
+              ]
+            }
+          },
+          "monthly_tree": {
+            "frozen_tree": {
+              "gain_pct": 0.5136992723645317,
+              "ci95_pct": [
+                0.22549082953829458,
+                0.8180820871938853
+              ]
+            }
+          }
+        },
+        "cpu_seconds": {
+          "frozen_tree": 2.296875,
+          "monthly_tree": 26.203125,
+          "linear_13": 7.265625,
+          "monthly_tree_with_13_features": 50.0625,
+          "monthly_tree_plus_13": 52.640625,
+          "frozen_tree_plus_13": 8.875
+        }
+      }
+    },
+    "pooled_2022_2024": {
+      "days": 1096,
+      "zone_hours": 289344,
+      "mae_mw": {
+        "operator": 54.99676432170703,
+        "bias_7d": 44.79857972548381,
+        "frozen_tree": 42.68927150159739,
+        "monthly_tree": 42.072000838445156,
+        "linear_13": 42.03113059216905,
+        "monthly_tree_plus_13": 41.71258439116605,
+        "monthly_tree_with_13_features": 41.609565672657496,
+        "frozen_tree_plus_13": 41.972682505987564
+      },
+      "peak_bias_mw": {
+        "operator": -36.991333054080954,
+        "bias_7d": -2.0876631355377078,
+        "frozen_tree": -0.06718319463325179,
+        "monthly_tree": 0.24756846901370788,
+        "linear_13": -0.9004914721168704,
+        "monthly_tree_plus_13": 0.7318622768375601,
+        "monthly_tree_with_13_features": 0.6606385032095168,
+        "frozen_tree_plus_13": 0.8358023024209876
+      },
+      "contrasts": {
+        "linear_13": {
+          "operator": {
+            "gain_pct": 23.575266453303854,
+            "ci95_pct": [
+              21.764638624793072,
+              25.391929830514158
+            ]
+          },
+          "bias_7d": {
+            "gain_pct": 6.1775376591693405,
+            "ci95_pct": [
+              4.986620819567664,
+              7.39690518623603
+            ]
+          },
+          "frozen_tree": {
+            "gain_pct": 1.541700962040815,
+            "ci95_pct": [
+              0.6327953903085176,
+              2.4591793175156855
+            ]
+          },
+          "monthly_tree": {
+            "gain_pct": 0.09714357639668547,
+            "ci95_pct": [
+              -0.6695717647718002,
+              0.8727239980665635
+            ]
+          }
+        },
+        "frozen_tree_plus_13": {
+          "frozen_tree": {
+            "gain_pct": 1.6786161262625665,
+            "ci95_pct": [
+              1.108938768147093,
+              2.257795239337017
+            ]
+          },
+          "monthly_tree": {
+            "gain_pct": 0.2360675282332525,
+            "ci95_pct": [
+              -0.2706525726209535,
+              0.740269438985855
+            ]
+          },
+          "linear_13": {
+            "gain_pct": 0.13905903876012538,
+            "ci95_pct": [
+              -0.5091931354033508,
+              0.7719409760710262
+            ]
+          }
+        },
+        "monthly_tree_plus_13": {
+          "monthly_tree": {
+            "gain_pct": 0.8542889335338533,
+            "ci95_pct": [
+              0.42137960211667325,
+              1.2906720010814838
+            ]
+          },
+          "monthly_tree_with_13_features": {
+            "gain_pct": -0.24758421974167,
+            "ci95_pct": [
+              -0.7950134669352293,
+              0.2799530880027895
+            ]
+          },
+          "linear_13": {
+            "gain_pct": 0.7578815904189629,
+            "ci95_pct": [
+              0.13874978426411666,
+              1.3573363389310689
+            ]
+          }
+        },
+        "monthly_tree_with_13_features": {
+          "monthly_tree": {
+            "gain_pct": 1.0991518268013811,
+            "ci95_pct": [
+              0.6159916360585286,
+              1.5946223190609852
+            ]
+          }
+        },
+        "monthly_tree": {
+          "frozen_tree": {
+            "gain_pct": 1.4459620448878718,
+            "ci95_pct": [
+              1.0912618674298502,
+              1.8177787067199467
+            ]
+          }
+        }
+      },
+      "cpu_seconds": {
+        "frozen_tree": 3.8125,
+        "monthly_tree": 42.484375,
+        "linear_13": 11.703125,
+        "monthly_tree_with_13_features": 97.875,
+        "monthly_tree_plus_13": 64.265625,
+        "frozen_tree_plus_13": 12.328125
+      }
+    },
+    "fallback_dates": [
+      "2019-08-09",
+      "2020-12-01",
+      "2021-01-02",
+      "2021-01-18",
+      "2021-03-15",
+      "2021-12-01",
+      "2022-05-11",
+      "2023-03-20",
+      "2023-09-23",
+      "2023-12-27",
+      "2024-03-25",
+      "2024-04-27",
+      "2025-02-06",
+      "2025-05-08",
+      "2026-02-12",
+      "2026-03-12",
+      "2026-07-18",
+      "2026-10-12"
+    ]
+  },
+  "delay_1": {
+    "cpu_components": {
+      "2021": {
+        "frozen_tree": 2.40625,
+        "monthly_tree": 24.59375
+      },
+      "2022": {
+        "frozen_tree": 2.140625,
+        "monthly_tree": 24.90625,
+        "monthly_tree_with_13_features": 56.265625,
+        "linear_13": 7.578125,
+        "addon_on_frozen_tree": 4.28125,
+        "addon_on_monthly_tree": 4.0
+      },
+      "2023": {
+        "frozen_tree": 2.578125,
+        "monthly_tree": 29.734375,
+        "monthly_tree_with_13_features": 65.5,
+        "linear_13": 8.296875,
+        "addon_on_frozen_tree": 5.53125,
+        "addon_on_monthly_tree": 4.46875
+      },
+      "2024": {
+        "frozen_tree": 2.65625,
+        "monthly_tree": 30.03125,
+        "monthly_tree_with_13_features": 62.234375,
+        "linear_13": 8.203125,
+        "addon_on_frozen_tree": 5.375,
+        "addon_on_monthly_tree": 5.125
+      },
+      "2025": {
+        "frozen_tree": 2.671875,
+        "monthly_tree": 27.484375,
+        "monthly_tree_with_13_features": 60.25,
+        "linear_13": 7.984375,
+        "addon_on_frozen_tree": 4.84375,
+        "addon_on_monthly_tree": 5.171875
+      },
+      "2026": {
+        "frozen_tree": 2.5,
+        "monthly_tree": 23.8125,
+        "monthly_tree_with_13_features": 48.71875,
+        "linear_13": 8.125,
+        "addon_on_frozen_tree": 5.6875,
+        "addon_on_monthly_tree": 5.4375
+      }
+    },
+    "years": {
+      "2022": {
+        "days": 365,
+        "zone_hours": 96360,
+        "mae_mw": {
+          "operator": 56.39827134391864,
+          "bias_7d": 44.22640780714337,
+          "frozen_tree": 43.01925861389092,
+          "monthly_tree": 42.06743525264183,
+          "linear_13": 41.912970088308036,
+          "monthly_tree_plus_13": 41.476363407384554,
+          "monthly_tree_with_13_features": 41.42386610979672,
+          "frozen_tree_plus_13": 41.86273972577259
+        },
+        "peak_bias_mw": {
+          "operator": -37.37753599003736,
+          "bias_7d": -1.3199917104726082,
+          "frozen_tree": 0.6986290950933981,
+          "monthly_tree": 1.0208725229655344,
+          "linear_13": 0.38387136715532477,
+          "monthly_tree_plus_13": 1.8157515102374617,
+          "monthly_tree_with_13_features": 1.7331713955587438,
+          "frozen_tree_plus_13": 1.9608320394077683
+        },
+        "contrasts": {
+          "linear_13": {
+            "operator": {
+              "gain_pct": 25.68394546577275,
+              "ci95_pct": [
+                22.89102316422004,
+                28.51574549755243
+              ]
+            },
+            "bias_7d": {
+              "gain_pct": 5.230896727863277,
+              "ci95_pct": [
+                3.2521310882240364,
+                7.224689015830342
+              ]
+            },
+            "frozen_tree": {
+              "gain_pct": 2.571612252810096,
+              "ci95_pct": [
+                0.8711850892087608,
+                4.285286591500346
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 0.3671846486626329,
+              "ci95_pct": [
+                -1.027916899667271,
+                1.7054135553412866
+              ]
+            }
+          },
+          "frozen_tree_plus_13": {
+            "frozen_tree": {
+              "gain_pct": 2.6883747544289127,
+              "ci95_pct": [
+                1.8828093277312656,
+                3.530135752410655
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 0.48658903410656595,
+              "ci95_pct": [
+                -0.2014456347022214,
+                1.118406593826276
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 0.11984443581453119,
+              "ci95_pct": [
+                -1.0833655788119272,
+                1.317902114054765
+              ]
+            }
+          },
+          "monthly_tree_plus_13": {
+            "monthly_tree": {
+              "gain_pct": 1.405057954466471,
+              "ci95_pct": [
+                0.893419257406404,
+                1.9287417855824904
+              ]
+            },
+            "monthly_tree_with_13_features": {
+              "gain_pct": -0.1267320086654644,
+              "ci95_pct": [
+                -0.7974225036227245,
+                0.5562488121296973
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 1.0416982619069426,
+              "ci95_pct": [
+                -0.025836830939489065,
+                2.1452094215323334
+              ]
+            }
+          },
+          "monthly_tree_with_13_features": {
+            "monthly_tree": {
+              "gain_pct": 1.5298511520373537,
+              "ci95_pct": [
+                0.6450831404665361,
+                2.3945340830695283
+              ]
+            }
+          },
+          "monthly_tree": {
+            "frozen_tree": {
+              "gain_pct": 2.2125517545338313,
+              "ci95_pct": [
+                1.4651030921271797,
+                3.011442571070982
+              ]
+            }
+          }
+        },
+        "cpu_seconds": {
+          "frozen_tree": 2.140625,
+          "monthly_tree": 24.90625,
+          "linear_13": 7.578125,
+          "monthly_tree_with_13_features": 56.265625,
+          "monthly_tree_plus_13": 53.5,
+          "frozen_tree_plus_13": 8.828125
+        }
+      },
+      "2023": {
+        "days": 365,
+        "zone_hours": 96360,
+        "mae_mw": {
+          "operator": 52.19470683374845,
+          "bias_7d": 45.33365726819029,
+          "frozen_tree": 42.06647082153981,
+          "monthly_tree": 41.745037686617195,
+          "linear_13": 41.84121904549481,
+          "monthly_tree_plus_13": 41.74307435656684,
+          "monthly_tree_with_13_features": 41.278958022889384,
+          "frozen_tree_plus_13": 41.93526967393399
+        },
+        "peak_bias_mw": {
+          "operator": -30.317548617683688,
+          "bias_7d": -1.0384796726636474,
+          "frozen_tree": 6.945235030936588,
+          "monthly_tree": 6.809196675662307,
+          "linear_13": 0.8566606873435014,
+          "monthly_tree_plus_13": 4.222904468018247,
+          "monthly_tree_with_13_features": 4.194674531821791,
+          "frozen_tree_plus_13": 3.8823120772212025
+        },
+        "contrasts": {
+          "linear_13": {
+            "operator": {
+              "gain_pct": 19.836279225078822,
+              "ci95_pct": [
+                16.75341015681664,
+                23.028689517446967
+              ]
+            },
+            "bias_7d": {
+              "gain_pct": 7.703852795362376,
+              "ci95_pct": [
+                5.686764697227315,
+                9.742280745656757
+              ]
+            },
+            "frozen_tree": {
+              "gain_pct": 0.5354663028438789,
+              "ci95_pct": [
+                -1.2611995402597724,
+                2.159856466706596
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": -0.23040189734562233,
+              "ci95_pct": [
+                -1.9011046680119281,
+                1.289145467678792
+              ]
+            }
+          },
+          "frozen_tree_plus_13": {
+            "frozen_tree": {
+              "gain_pct": 0.31189007550079806,
+              "ci95_pct": [
+                -0.8315471019966736,
+                1.396624546928935
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": -0.455699642062557,
+              "ci95_pct": [
+                -1.5333835573061598,
+                0.5669500446210596
+              ]
+            },
+            "linear_13": {
+              "gain_pct": -0.22477984768300985,
+              "ci95_pct": [
+                -1.2779818202978825,
+                0.8873191381116653
+              ]
+            }
+          },
+          "monthly_tree_plus_13": {
+            "monthly_tree": {
+              "gain_pct": 0.004703145952578147,
+              "ci95_pct": [
+                -0.9553461573761901,
+                0.9187076632373361
+              ]
+            },
+            "monthly_tree_with_13_features": {
+              "gain_pct": -1.124341204107182,
+              "ci95_pct": [
+                -2.0045938917456567,
+                -0.31402500989346216
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 0.2345646020046832,
+              "ci95_pct": [
+                -0.9367945497179508,
+                1.4218602917806211
+              ]
+            }
+          },
+          "monthly_tree_with_13_features": {
+            "monthly_tree": {
+              "gain_pct": 1.1164911796863186,
+              "ci95_pct": [
+                0.17872189866603716,
+                1.9775273650760024
+              ]
+            }
+          },
+          "monthly_tree": {
+            "frozen_tree": {
+              "gain_pct": 0.7641076815933623,
+              "ci95_pct": [
+                0.4286396542727461,
+                1.085768861163145
+              ]
+            }
+          }
+        },
+        "cpu_seconds": {
+          "frozen_tree": 2.578125,
+          "monthly_tree": 29.734375,
+          "linear_13": 8.296875,
+          "monthly_tree_with_13_features": 65.5,
+          "monthly_tree_plus_13": 59.109375,
+          "frozen_tree_plus_13": 10.25
+        }
+      },
+      "2024": {
+        "days": 366,
+        "zone_hours": 96624,
+        "mae_mw": {
+          "operator": 56.393488146837235,
+          "bias_7d": 46.2606653199044,
+          "frozen_tree": 42.990263170081974,
+          "monthly_tree": 42.75755440634243,
+          "linear_13": 42.71145271755957,
+          "monthly_tree_plus_13": 42.121772322162506,
+          "monthly_tree_with_13_features": 42.45867707799132,
+          "frozen_tree_plus_13": 42.08160283470244
+        },
+        "peak_bias_mw": {
+          "operator": -43.26173537009438,
+          "bias_7d": -3.9762762811289356,
+          "frozen_tree": -7.153636732903683,
+          "monthly_tree": -6.619692281772393,
+          "linear_13": -4.205015857314885,
+          "monthly_tree_plus_13": -3.748296583899622,
+          "monthly_tree_with_13_features": -4.287263141473139,
+          "frozen_tree_plus_13": -3.6267376410279395
+        },
+        "contrasts": {
+          "linear_13": {
+            "operator": {
+              "gain_pct": 24.261729286282872,
+              "ci95_pct": [
+                21.11996584748539,
+                27.431007634885116
+              ]
+            },
+            "bias_7d": {
+              "gain_pct": 7.672203972426928,
+              "ci95_pct": [
+                5.34692960273139,
+                10.217600448687993
+              ]
+            },
+            "frozen_tree": {
+              "gain_pct": 0.6485432559911297,
+              "ci95_pct": [
+                -0.667260826773553,
+                2.019272511260268
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 0.10782115446720253,
+              "ci95_pct": [
+                -1.0368865866357568,
+                1.269280217617538
+              ]
+            }
+          },
+          "frozen_tree_plus_13": {
+            "frozen_tree": {
+              "gain_pct": 2.1136421793572446,
+              "ci95_pct": [
+                1.2385657656868894,
+                3.1084562266990106
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 1.5808939052410431,
+              "ci95_pct": [
+                0.8254556690652892,
+                2.4098933686556485
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 1.4746627491744935,
+              "ci95_pct": [
+                0.6236086927821588,
+                2.419093920123355
+              ]
+            }
+          },
+          "monthly_tree_plus_13": {
+            "monthly_tree": {
+              "gain_pct": 1.4869467933966152,
+              "ci95_pct": [
+                0.7844577063060707,
+                2.281708210229514
+              ]
+            },
+            "monthly_tree_with_13_features": {
+              "gain_pct": 0.7934885847007411,
+              "ci95_pct": [
+                -0.005239516737154929,
+                1.6179480397547465
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 1.380614233134314,
+              "ci95_pct": [
+                0.5896948638262062,
+                2.2486139359475126
+              ]
+            }
+          },
+          "monthly_tree_with_13_features": {
+            "monthly_tree": {
+              "gain_pct": 0.6990047314464176,
+              "ci95_pct": [
+                0.10245250166110526,
+                1.2978622205667218
+              ]
+            }
+          },
+          "monthly_tree": {
+            "frozen_tree": {
+              "gain_pct": 0.5413057436259083,
+              "ci95_pct": [
+                0.15357009448065728,
+                0.9460078883913714
+              ]
+            }
+          }
+        },
+        "cpu_seconds": {
+          "frozen_tree": 2.65625,
+          "monthly_tree": 30.03125,
+          "linear_13": 8.203125,
+          "monthly_tree_with_13_features": 62.234375,
+          "monthly_tree_plus_13": 64.890625,
+          "frozen_tree_plus_13": 10.609375
+        }
+      },
+      "2025": {
+        "days": 365,
+        "zone_hours": 96360,
+        "mae_mw": {
+          "operator": 59.423525028019924,
+          "bias_7d": 48.29966643016295,
+          "frozen_tree": 47.31358318637466,
+          "monthly_tree": 46.70341420446092,
+          "linear_13": 46.2720232613152,
+          "monthly_tree_plus_13": 45.61488720899694,
+          "monthly_tree_with_13_features": 46.399173286364515,
+          "frozen_tree_plus_13": 45.60930827232563
+        },
+        "peak_bias_mw": {
+          "operator": -39.83757163138232,
+          "bias_7d": -5.486430130157743,
+          "frozen_tree": 2.6639975012582138,
+          "monthly_tree": 1.8720052384835586,
+          "linear_13": 0.15750728206672035,
+          "monthly_tree_plus_13": 2.7422479635812067,
+          "monthly_tree_with_13_features": 2.571328255625369,
+          "frozen_tree_plus_13": 3.1000318596442282
+        },
+        "contrasts": {
+          "linear_13": {
+            "operator": {
+              "gain_pct": 22.13181018881564,
+              "ci95_pct": [
+                17.518948062115363,
+                26.697691707982028
+              ]
+            },
+            "bias_7d": {
+              "gain_pct": 4.198047975713348,
+              "ci95_pct": [
+                2.3735715862988997,
+                6.036688668762798
+              ]
+            },
+            "frozen_tree": {
+              "gain_pct": 2.2013972625083422,
+              "ci95_pct": [
+                0.2578059089000923,
+                4.2401551481018895
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 0.923681813190691,
+              "ci95_pct": [
+                -0.8731373133649538,
+                2.777417877276017
+              ]
+            }
+          },
+          "frozen_tree_plus_13": {
+            "frozen_tree": {
+              "gain_pct": 3.602083797660516,
+              "ci95_pct": [
+                2.3372529929304804,
+                5.003032780519575
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 2.342667984283653,
+              "ci95_pct": [
+                1.2082937260200992,
+                3.5866840170938974
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 1.4322152831895307,
+              "ci95_pct": [
+                0.14567278467757713,
+                2.7627286360270804
+              ]
+            }
+          },
+          "monthly_tree_plus_13": {
+            "monthly_tree": {
+              "gain_pct": 2.330722526405804,
+              "ci95_pct": [
+                1.2630889216741144,
+                3.5334756534277734
+              ]
+            },
+            "monthly_tree_with_13_features": {
+              "gain_pct": 1.6903018347485421,
+              "ci95_pct": [
+                0.4014589750262429,
+                3.116837915001622
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 1.420158458615839,
+              "ci95_pct": [
+                0.20012641207083626,
+                2.6908519479053887
+              ]
+            }
+          },
+          "monthly_tree_with_13_features": {
+            "monthly_tree": {
+              "gain_pct": 0.6514318562760302,
+              "ci95_pct": [
+                -0.18282794910575217,
+                1.4813666393910567
+              ]
+            }
+          },
+          "monthly_tree": {
+            "frozen_tree": {
+              "gain_pct": 1.2896275040302885,
+              "ci95_pct": [
+                0.7579972246417305,
+                1.8783476260595113
+              ]
+            }
+          }
+        },
+        "cpu_seconds": {
+          "frozen_tree": 2.671875,
+          "monthly_tree": 27.484375,
+          "linear_13": 7.984375,
+          "monthly_tree_with_13_features": 60.25,
+          "monthly_tree_plus_13": 62.6875,
+          "frozen_tree_plus_13": 10.171875
+        }
+      },
+      "2026": {
+        "days": 334,
+        "zone_hours": 88176,
+        "mae_mw": {
+          "operator": 60.24055011227545,
+          "bias_7d": 53.07187185291155,
+          "frozen_tree": 50.20570265670218,
+          "monthly_tree": 50.160813457636465,
+          "linear_13": 49.611467514667616,
+          "monthly_tree_plus_13": 49.53527917194479,
+          "monthly_tree_with_13_features": 49.63092232464566,
+          "frozen_tree_plus_13": 49.480238649264464
+        },
+        "peak_bias_mw": {
+          "operator": -32.531290582471414,
+          "bias_7d": -3.20867776532285,
+          "frozen_tree": 8.777084468768871,
+          "monthly_tree": 8.042360180927751,
+          "linear_13": -1.5554590390363578,
+          "monthly_tree_plus_13": 4.001688946866248,
+          "monthly_tree_with_13_features": 5.9794797666138715,
+          "frozen_tree_plus_13": 3.412254390976288
+        },
+        "contrasts": {
+          "linear_13": {
+            "operator": {
+              "gain_pct": 17.64439829616016,
+              "ci95_pct": [
+                14.604670978941115,
+                20.929085531902018
+              ]
+            },
+            "bias_7d": {
+              "gain_pct": 6.5202228928997075,
+              "ci95_pct": [
+                5.037904971922688,
+                8.01529437825791
+              ]
+            },
+            "frozen_tree": {
+              "gain_pct": 1.1836008871299764,
+              "ci95_pct": [
+                -0.5821751767358291,
+                3.009997818850982
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 1.0951695259742933,
+              "ci95_pct": [
+                -0.6381303534693427,
+                2.925021917588629
+              ]
+            }
+          },
+          "frozen_tree_plus_13": {
+            "frozen_tree": {
+              "gain_pct": 1.444983276896472,
+              "ci95_pct": [
+                0.36211853352418893,
+                2.5687017593513133
+              ]
+            },
+            "monthly_tree": {
+              "gain_pct": 1.356785828337459,
+              "ci95_pct": [
+                0.29618487652409936,
+                2.464191643282062
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 0.26451316999311913,
+              "ci95_pct": [
+                -0.9291641925314098,
+                1.3802106551428448
+              ]
+            }
+          },
+          "monthly_tree_plus_13": {
+            "monthly_tree": {
+              "gain_pct": 1.2470576981770343,
+              "ci95_pct": [
+                0.3379598587798041,
+                2.1912605084815735
+              ]
+            },
+            "monthly_tree_with_13_features": {
+              "gain_pct": 0.19270879568841215,
+              "ci95_pct": [
+                -0.7318369412051517,
+                1.1332929405958818
+              ]
+            },
+            "linear_13": {
+              "gain_pct": 0.15357002431001243,
+              "ci95_pct": [
+                -1.176730164864707,
+                1.3940759507930585
+              ]
+            }
+          },
+          "monthly_tree_with_13_features": {
+            "monthly_tree": {
+              "gain_pct": 1.0563846486228323,
+              "ci95_pct": [
+                0.22201961762636835,
+                1.8951054886222218
+              ]
+            }
+          },
+          "monthly_tree": {
+            "frozen_tree": {
+              "gain_pct": 0.08941055834366107,
+              "ci95_pct": [
+                -0.22961759692225966,
+                0.4105880180566667
+              ]
+            }
+          }
+        },
+        "cpu_seconds": {
+          "frozen_tree": 2.5,
+          "monthly_tree": 23.8125,
+          "linear_13": 8.125,
+          "monthly_tree_with_13_features": 48.71875,
+          "monthly_tree_plus_13": 56.734375,
+          "frozen_tree_plus_13": 10.859375
+        }
+      }
+    },
+    "pooled_2022_2024": {
+      "days": 1096,
+      "zone_hours": 289344,
+      "mae_mw": {
+        "operator": 54.99676432170703,
+        "bias_7d": 45.27447742662573,
+        "frozen_tree": 42.69226967534874,
+        "monthly_tree": 42.19052694849532,
+        "linear_13": 42.15572146757742,
+        "monthly_tree_plus_13": 41.780714830067275,
+        "monthly_tree_with_13_features": 41.72117392242267,
+        "frozen_tree_plus_13": 41.9599818142281
+      },
+      "peak_bias_mw": {
+        "operator": -36.991333054080954,
+        "bias_7d": -2.1132839176440905,
+        "frozen_tree": 0.15673299430492424,
+        "monthly_tree": 0.3970509875642938,
+        "linear_13": -0.9910963539098331,
+        "monthly_tree_plus_13": 0.7593365714927673,
+        "monthly_tree_with_13_features": 0.5424502314915383,
+        "frozen_tree_plus_13": 0.7348190017822522
+      },
+      "contrasts": {
+        "linear_13": {
+          "operator": {
+            "gain_pct": 23.34872426133131,
+            "ci95_pct": [
+              21.55038398054082,
+              25.160987414761127
+            ]
+          },
+          "bias_7d": {
+            "gain_pct": 6.888552085670641,
+            "ci95_pct": [
+              5.637193717653353,
+              8.223188351365774
+            ]
+          },
+          "frozen_tree": {
+            "gain_pct": 1.256780704917948,
+            "ci95_pct": [
+              0.3270010376866542,
+              2.187465324976233
+            ]
+          },
+          "monthly_tree": {
+            "gain_pct": 0.0824959616180787,
+            "ci95_pct": [
+              -0.7307997033811264,
+              0.8791754069288992
+            ]
+          }
+        },
+        "frozen_tree_plus_13": {
+          "frozen_tree": {
+            "gain_pct": 1.7152703913127287,
+            "ci95_pct": [
+              1.1464354570322997,
+              2.2821685024544363
+            ]
+          },
+          "monthly_tree": {
+            "gain_pct": 0.5464381484228897,
+            "ci95_pct": [
+              0.03178495955189404,
+              1.0497239205843638
+            ]
+          },
+          "linear_13": {
+            "gain_pct": 0.46432523637358614,
+            "ci95_pct": [
+              -0.15735154934330642,
+              1.0952240783400968
+            ]
+          }
+        },
+        "monthly_tree_plus_13": {
+          "monthly_tree": {
+            "gain_pct": 0.9713368096310515,
+            "ci95_pct": [
+              0.5233655838670803,
+              1.417813256020543
+            ]
+          },
+          "monthly_tree_with_13_features": {
+            "gain_pct": -0.14271148687070578,
+            "ci95_pct": [
+              -0.6062064465639733,
+              0.3159669778493428
+            ]
+          },
+          "linear_13": {
+            "gain_pct": 0.889574711225305,
+            "ci95_pct": [
+              0.29057205255895974,
+              1.5009570655157982
+            ]
+          }
+        },
+        "monthly_tree_with_13_features": {
+          "monthly_tree": {
+            "gain_pct": 1.112460687314043,
+            "ci95_pct": [
+              0.6378399589157511,
+              1.589124312999094
+            ]
+          }
+        },
+        "monthly_tree": {
+          "frozen_tree": {
+            "gain_pct": 1.1752542806201194,
+            "ci95_pct": [
+              0.8567906478112622,
+              1.5121467040126644
+            ]
+          }
+        }
+      },
+      "cpu_seconds": {
+        "frozen_tree": 7.375,
+        "monthly_tree": 84.671875,
+        "linear_13": 24.078125,
+        "monthly_tree_with_13_features": 184.0,
+        "monthly_tree_plus_13": 122.859375,
+        "frozen_tree_plus_13": 24.96875
+      }
+    },
+    "fallback_dates": [
+      "2019-08-09",
+      "2020-12-01",
+      "2021-01-02",
+      "2021-01-18",
+      "2021-03-15",
+      "2021-12-01",
+      "2022-05-11",
+      "2023-03-20",
+      "2023-09-23",
+      "2023-12-27",
+      "2024-03-25",
+      "2024-04-27",
+      "2025-02-06",
+      "2025-05-08",
+      "2026-02-12",
+      "2026-03-12",
+      "2026-07-18",
+      "2026-10-12"
+    ]
+  },
+  "verdicts": {
+    "delay_0": {
+      "claim_1": {
+        "candidate": "linear_13",
+        "status": "not_proved",
+        "statement": "13-weight CPU win NOT proved.",
+        "cpu_ratio": 0.2754689223979404,
+        "cpu_ok": true,
+        "noninferior_to_monthly_tree": false,
+        "superior_to_monthly_tree": false,
+        "beats_frozen_tree": true,
+        "consistent_across_years": true,
+        "frozen_tree_cheaper_at_similar_accuracy": false
+      },
+      "claim_1_tree_variant": {
+        "candidate": "frozen_tree_plus_13",
+        "status": "passed",
+        "statement": "Frozen tree plus 13 weights CPU win passed the preregistered test on 2022-2024.",
+        "cpu_ratio": 0.2901802133137183,
+        "cpu_ok": true,
+        "noninferior_to_monthly_tree": true,
+        "superior_to_monthly_tree": false,
+        "beats_frozen_tree": true,
+        "consistent_across_years": true,
+        "frozen_tree_cheaper_at_similar_accuracy": false
+      },
+      "claim_2": {
+        "candidate": "monthly_tree_plus_13",
+        "status": "not_proved",
+        "statement": "Add-on win on top of monthly trees NOT proved.",
+        "beats_monthly_tree": true,
+        "consistent_across_years": false,
+        "beats_feature_control": false,
+        "feature_control_beats_monthly_tree": true
+      }
+    },
+    "delay_1": {
+      "claim_1": {
+        "candidate": "linear_13",
+        "status": "not_proved",
+        "statement": "13-weight CPU win NOT proved.",
+        "cpu_ratio": 0.284369809928031,
+        "cpu_ok": true,
+        "noninferior_to_monthly_tree": false,
+        "superior_to_monthly_tree": false,
+        "beats_frozen_tree": true,
+        "consistent_across_years": true,
+        "frozen_tree_cheaper_at_similar_accuracy": false
+      },
+      "claim_1_tree_variant": {
+        "candidate": "frozen_tree_plus_13",
+        "status": "passed",
+        "statement": "Frozen tree plus 13 weights CPU win passed the preregistered test on 2022-2024.",
+        "cpu_ratio": 0.29488835578520023,
+        "cpu_ok": true,
+        "noninferior_to_monthly_tree": true,
+        "superior_to_monthly_tree": true,
+        "beats_frozen_tree": true,
+        "consistent_across_years": true,
+        "frozen_tree_cheaper_at_similar_accuracy": false
+      },
+      "claim_2": {
+        "candidate": "monthly_tree_plus_13",
+        "status": "passed",
+        "statement": "Add-on win on top of monthly trees passed the preregistered test on 2022-2024.",
+        "beats_monthly_tree": true,
+        "consistent_across_years": true,
+        "beats_feature_control": false,
+        "feature_control_beats_monthly_tree": true
+      }
+    },
+    "robust_to_delay": {
+      "claim_1": true,
+      "claim_1_tree_variant": true,
+      "claim_2": false
+    }
+  }
+}
