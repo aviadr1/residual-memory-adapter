@@ -116,3 +116,32 @@ The [CatBoost replay](catboost_replay.py) uses the same [driver](omhc.py).
 Its [daily scores](results/catboost-losses.csv.gz) and [paired comparisons](results/catboost-results.json)
 are saved separately. See the [library example](../../../docs/forecast-adapters.md)
 for how to attach the adjustment to a forecasting model.
+
+## Does it beat a model given the same counts?
+
+**Label:** `beats_strong_base`. Exploratory, because these orders were examined before.
+
+Given the same six waiting counts, the regional correction still lowered RMSE over the original 304 days by 3.24% (95% interval 0.53% to 5.48%), with lower RMSE in nine of ten months. The read-out does not support the stated mechanism: the correction shrank the bias in all ten months, but its gain was no larger in the months where the counts-only model was most biased (rank correlation 0.10; 3.16% in the most-biased third against 3.13% in the rest). The counts alone did not reliably beat the plain monthly model (RMSE gain 2.17%, interval -2.53% to 6.33%).
+
+<!-- strong-base:start -->
+| Arm | RMSE | MAE | Bias | RMSE, August | MAE, August | Bias, August | CPU s per unit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| frozen | 6.941 | 5.212 | -0.988 | 4.945 | 3.512 | +1.211 | 0.48 |
+| arm0_frozen_regional | 6.560 | 5.082 | +0.206 | 4.948 | 3.448 | +0.854 | 1.11 |
+| arm1_plain | 6.831 | 5.137 | -0.883 | 5.000 | 3.645 | +1.504 | 3.49 |
+| arm4_regional | 6.496 | 4.979 | -0.031 | 4.750 | 3.306 | +0.827 | 7.32 |
+| arm5_strong | 6.683 | 5.199 | +0.177 | 5.372 | 3.949 | +1.639 | 4.57 |
+| arm6_strong_regional | 6.467 | 5.004 | +0.282 | 5.338 | 3.942 | +1.576 | 8.21 |
+
+| Candidate vs control | RMSE gain, % | RMSE 95% interval | MAE gain, % | MAE 95% interval | Months lower RMSE | August RMSE gain, % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| arm4_regional vs arm1_plain | 4.91 | [0.30, 8.70] | 3.08 | [-1.28, 7.63] | 8 of 10 | 5.00 |
+| arm5_strong vs arm1_plain | 2.17 | [-2.53, 6.33] | -1.20 | [-6.18, 3.22] | 5 of 10 | -7.44 |
+| arm6_strong_regional vs arm5_strong | 3.24 | [0.53, 5.48] | 3.73 | [-0.46, 8.71] | 9 of 10 | 0.64 |
+| arm4_regional vs arm5_strong | 2.81 | [0.06, 5.34] | 4.22 | [-0.55, 9.86] | 8 of 10 | 11.59 |
+| arm6_strong_regional vs arm4_regional | 0.44 | [-0.40, 1.17] | -0.51 | [-1.88, 0.72] | 6 of 10 | -12.38 |
+| arm0_frozen_regional vs arm1_plain | 3.96 | [-1.34, 8.15] | 1.08 | [-4.33, 6.36] | 7 of 10 | 1.04 |
+| arm0_frozen_regional vs arm5_strong | 1.84 | [-1.18, 4.53] | 2.25 | [-2.77, 8.05] | 7 of 10 | 7.90 |
+<!-- strong-base:end -->
+
+Service-request streams from New York and Chicago are a separate task: see [the 311 replication](../service-requests-311/README.md).
