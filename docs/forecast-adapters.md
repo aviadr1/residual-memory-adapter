@@ -46,13 +46,13 @@ preceding 31 days covers the daily risk set. For a global adjustment
 omit regions and use the default region count.
 
 At a refit, rebuild the adapter with predictions from the new model.
-The [Olist driver](../benchmarks/heldout/regression/bold/omhc.py)
+The [Olist driver](../benchmarks/add-on/delivery-pending-orders/omhc.py)
 replays the previous 30 midnight updates before processing the current
 one. That reconstruction uses historical exposure under the new model
 and never changes old forecasts. At each update you can cache predictions
 for outstanding orders until the next refit. Missing receipts, incomplete
 order snapshots or changed reporting practices can mimic slowdowns.
-The measured results are [exploratory](../benchmarks/heldout/regression/bold/report.md).
+The measured results are [exploratory](../benchmarks/add-on/delivery-pending-orders/README.md).
 
 ## Sequential forecasts with completed blocks
 
@@ -91,5 +91,5 @@ The raw correction is limited to twice the historical RMS error.
 A scalar weight minimizes discounted squared error along the raw
 correction direction, using only earlier out-of-sample corrections.
 This shrinks unreliable changes toward zero. It cannot guarantee lower
-error. See the [Chronos-3 replay](../benchmarks/heldout/regression/chronos.md)
+error. See the [Chronos-3 replay](../benchmarks/add-on/grid-load-chronos/README.md)
 for results including cases where the original forecast did better.

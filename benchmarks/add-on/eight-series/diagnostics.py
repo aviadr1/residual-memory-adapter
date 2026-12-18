@@ -8,7 +8,7 @@ from report import HERE, ARMS, paired_interval
 
 
 def series():
-    losses = pd.read_csv(HERE / "losses.csv.gz")
+    losses = pd.read_csv(HERE / "results/losses.csv.gz")
     controls = sorted(ARMS - {"full", "small"})
     results = {}
     for name, rows in losses.groupby("stream"):
@@ -29,8 +29,8 @@ def series():
 
 
 def delivery():
-    original = pd.read_csv(HERE / "olist-losses.csv.gz")
-    extra = pd.read_csv(HERE / "bold/omhc-losses.csv.gz")
+    original = pd.read_csv(HERE.parent / "delivery-olist/results/olist-losses.csv.gz")
+    extra = pd.read_csv(HERE.parent / "delivery-pending-orders/results/omhc-losses.csv.gz")
     extra = extra[(extra.date < "2018-08-01") & (extra.arm == "omhc_monthly")]
     combined = pd.concat([original, extra], ignore_index=True)
     totals = combined.groupby([combined.date.str[:7], "arm"])[["sse", "bias", "n"]].sum()

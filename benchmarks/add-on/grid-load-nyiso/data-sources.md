@@ -11,7 +11,7 @@ delay. The base forecast itself may change over time.
 
 ## Checked sample
 
-Run `python benchmarks/heldout/regression/probe_nyiso.py` with Python 3.10+
+Run `python benchmarks/add-on/grid-load-nyiso/probe_nyiso.py` with Python 3.10+
 from the repository root. It downloads two public ZIPs in memory, about
 220 KB combined. The January 2025 [forecast archive](https://mis.nyiso.com/public/csv/isolf/20250101isolf_csv.zip)
 contains one CSV per target start date with a timestamp, 11 zone columns
@@ -33,7 +33,7 @@ times are proxies for availability and cannot establish first publication.
 
 ## Replay design
 
-See the [2025 results and 2026 follow-up](nyiso.md).
+See the [2025 results and 2026 follow-up](README.md).
 
 1. Reserve 2024 for fitting, January 2025 for verification and February
    through December 2025 for one chronological evaluation. Freeze a
@@ -58,5 +58,5 @@ See the [2025 results and 2026 follow-up](nyiso.md).
    peak hours. Resample paired contiguous weeks with every zone together.
    This is one grid. The statewide total overlaps the zone measurements.
 
-The [TabReD experiments](tabred.md) use public, checksum-verified
+The [TabReD experiments](../order-duration-tabred/README.md) use public, checksum-verified
 individual downloads. Their 24-hour feedback delay is simulated.

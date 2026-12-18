@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import sys
 from urllib.request import urlopen
 from zipfile import ZipFile
 
@@ -15,11 +16,13 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-from forecast import BANKS
 from residual_memory_adapter import ResidualMemoryAdapter
-from report import paired_interval
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "common"))
+
+from replay import BANKS, paired_interval  # noqa: E402
+
 DAY = timedelta(days=1)
 BEGIN = datetime(2024, 12, 1)
 TEST = datetime(2025, 2, 1)

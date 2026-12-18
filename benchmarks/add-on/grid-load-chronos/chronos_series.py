@@ -2,14 +2,20 @@
 import argparse
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
 from chronos_replay import replay
-from forecast import HERE, SEEDS, SOURCES, design, fit, load
-from report import ARMS
+
+# The eight series, their features and their saved losses belong to a sibling study.
+EIGHT = Path(__file__).resolve().parents[1] / "eight-series"
+sys.path.insert(0, str(EIGHT))
+
+from forecast import SEEDS, SOURCES, design, fit, load  # noqa: E402
+from report import ARMS  # noqa: E402
 
 
 def prepare(cache):
@@ -26,7 +32,7 @@ def prepare(cache):
 
 
 def evaluate(cache):
-    old = pd.read_csv(HERE / "losses.csv.gz")
+    old = pd.read_csv(EIGHT / "results/losses.csv.gz")
     records = []
     with np.load(cache / "series-base.npz") as forecasts:
         for name, spec in SOURCES.items():
@@ -54,7 +60,7 @@ def evaluate(cache):
 
 
 def report(losses):
-    old = pd.read_csv(HERE / "losses.csv.gz")
+    old = pd.read_csv(EIGHT / "results/losses.csv.gz")
     frame = old.merge(losses, on=["stream", "seed", "origin"], validate="1:1")
     if len(frame) != len(old) or len(frame) != len(losses):
         raise ValueError("Incomplete pairs")

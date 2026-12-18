@@ -1,10 +1,10 @@
 # Do local experts help after retraining and recalibration?
 
-For operational comparisons, see the [checkout replay](olist.md),
-[pending-order correction](bold/report.md), [NYISO operator comparison](nyiso.md)
-and [TabReD duration benchmarks](tabred.md). The pending-order and
+For operational comparisons, see the [checkout replay](../delivery-olist/README.md),
+[pending-order correction](../delivery-pending-orders/README.md), [NYISO operator comparison](../grid-load-nyiso/README.md)
+and [TabReD duration benchmarks](../order-duration-tabred/README.md). The pending-order and
 NYISO 2026 corrections are experimental alternatives to the default mixer.
-See [Chronos-3 and EIA](chronos.md) for prediction-only adaptation of
+See [Chronos-3 and EIA](../grid-load-chronos/README.md) for prediction-only adaptation of
 a pretrained forecaster and archived grid forecasts.
 
 On eight new series, full RMA had lower RMSE than the matched global mixer
@@ -22,7 +22,7 @@ the median gain against the matched global mixer was +1.54%, falling to
 −0.67% for batches six through ten. Partial final cycles contribute their
 available batches. Even the arm called `frozen_base` refits every ten
 batches. This comparison cannot establish that RMA replaces retraining.
-These [post-run diagnostics](diagnostics.json) use the original losses.
+These [post-run diagnostics](results/diagnostics.json) use the original losses.
 
 This is a transfer test of the existing adapter on univariate forecasting
 tasks. The [earlier review](../../../review/peer-review-tabular.md) used
@@ -34,8 +34,8 @@ median cannot be attributed to any single one of those differences.
 Each row gives RMSE in the original target units. Positive gain means
 lower RMSE for full RMA relative to the global mixer. The brackets give
 paired 95% moving-block intervals. Seeds share observations and count as
-one stream. [All ten arms, dates and seed results](results.json) and
-[per-batch squared errors](losses.csv.gz) are included.
+one stream. [All ten arms, dates and seed results](results/results.json) and
+[per-batch squared errors](results/losses.csv.gz) are included.
 
 | Target | Batches | Global | Full | Small | Ridge | Gain % [95% interval] |
 | :-- | --: | --: | --: | --: | --: | --: |
@@ -67,8 +67,8 @@ and summarize the new run. Use one worker on memory-constrained machines.
 
 ```sh
 python -m pip install -e ".[dev]"
-cd benchmarks/heldout/regression
-python report.py losses.csv.gz
+cd benchmarks/add-on/eight-series
+python report.py results/losses.csv.gz
 python diagnostics.py
 python forecast.py --jobs 4 --out rerun.csv
 python report.py rerun.csv
@@ -92,7 +92,7 @@ Expected batch counts were added to the manifest after the run for replay checks
   the mixture weights. The small bank uses only tree neighbors, while
   the full bank additionally retrieves feature-space neighbors. This makes
   the small bank a separate implementation comparison.
-* The [MnM suite check](mnm.json) independently recomputes the sign test
+* The [MnM suite check](results/mnm.json) independently recomputes the sign test
   and concentration from the eight gains. To repeat it using
   [MnM 04e382e](https://github.com/8bitgfx/mnm/tree/04e382eb0127b67f81a6e2e14337271b378c9503),
   run `python skills/mnm/scripts/audit.py suite-check --eps 0 --deltas=...`

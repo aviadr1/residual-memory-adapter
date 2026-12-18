@@ -2,23 +2,18 @@
 
 Benchmarks are organized into **three epistemic tiers** so readers can immediately tell locked held-out audits apart from development suites and exploratory GPU experiments. All scripts and JSON artifacts from prior development phases are preserved with explicit caveats.
 
+## Add-on studies (`benchmarks/add-on/`)
+
+Studies that put an adapter on top of an already strong model: search reranking, request routing, aerial imagery, retail and insurance classification, checkout delivery, grid load and order duration. Each has its own folder with the same parts, and each row of the [results table](add-on/README.md) carries a status, because some are protocol-first and some are exploratory.
+
 ---
 
 ## Tier 1 — Held-Out Transfer Audits (`benchmarks/heldout/`)
 
-These suites report negative and null outcomes alongside wins. Earlier locked audits committed protocols before scoring. The newer transfer and regression studies include locally written protocols and exploratory follow-ups on previously scored data. Forecast replays simulate when forecasts and outcomes became available.
+These audits committed their protocols before scoring and report negative and null outcomes alongside wins.
 
 | Suite | Question Tested | Outcome Summary |
 | :--- | :--- | :--- |
-| [Scientific search](heldout/retrieval_transfer/README.md) | Can feedback improve BGE reranking? | RMA improved nDCG@10 by 0.0589 on SciFact and 0.0291 on NFCorpus over logistic reranking. It lost on SciFact queries without a previously relevant document. |
-| [Request routing](heldout/intent_transfer/README.md) | Can ten examples per intent improve Qwen and BGE classifiers? | RMA improved both class-mean and kernel classifiers on BANKING77. A cheaper local residual also improved both kernels on CLINC150 by 0.28 and 0.32 accuracy points. |
-| [Aerial imagery](heldout/vision_transfer/README.md) | Does SigLIP 2 transfer across scene collections? | RMA raised frozen accuracy from 79.58% to 86.69% and had the lowest log loss. A logistic classifier reached 87.29% at lower cost. |
-| [Retail and insurance](heldout/tabular_classification/README.md) | Can new labels improve LightGBM ranking? | RMA beat the frozen classifier and calibration controls on both tasks. Refitting and fitting extra trees achieved higher AUC at lower cost. |
-| [Checkout delivery](heldout/regression/olist.md) | How does receipt timing affect forecasts on 65,327 Olist orders? | Standard RMA failed to beat monthly refits on RMSE either as a replacement or as an add-on. An [exploratory pending-order adapter](heldout/regression/bold/report.md) reduced monthly LightGBM RMSE by 4.91% and CatBoost RMSE by 4.85% on the same orders. |
-| [Chronos-3 and EIA](heldout/regression/chronos.md) | Can we improve a frozen foundation model on 12 grid regions? | Its own errors gave little improvement. A learned blend with separately corrected forecasts reduced median RMSE by 2.14% in a post-hoc comparison. |
-| [NYISO](heldout/regression/nyiso.md) | Can recent errors improve the operator's day-ahead load forecasts? | A 13-weight correction reduced MAE by 17.73% in 2026. |
-| [TabReD](heldout/regression/tabred.md) | Can a small CatBoost approach the original ensemble results on two order-duration tasks? | The compact tree did so without the adapter. |
-| [Regression forecasts](heldout/regression/README.md) | Does local adaptation improve retrained, recalibrated forecasts on eight new series? | Four wins, median RMSE reduction −0.29%, sign p = 1.00. |
 | [`heldout/queues/`](heldout/queues/) | Can RMA find +10% more positives in fixed-capacity review queues (NYC flights, ULB card fraud, BankSim)? | **Missed target on both real datasets.** Modest `+3.9%` hits on flights; card fraud exposed a `17×` log-loss blowup under default neutral lag-tempering, motivating `lag_anchor="frozen"` (which transferred on BankSim vs. neutral RMA but did not beat frozen). |
 | [`heldout/early-signals/`](heldout/early-signals/) | (a) Can `BinaryLossBudget` retain RMA gains under a hard $\ln 2$ delayed budget? (b) Can fast peer sensors beat local RMA during outages (Beijing PM2.5, ETT)? | **(a) Pass:** batch-sized ledger kept 85.5%–98.2% of raw RMA gain on transfer streams within the $\ln 2$ cap. **(b) Failed:** same-information online ridge beat peer RMA on both sensor networks. |
 | [`heldout/acquisition/`](heldout/acquisition/) | Can value-of-information label acquisition cut cost by 10% (UCI SECOM, Occupancy)? | **Missed target on both archives.** Compulsory queries increased cost; follow-up skipping beat mandatory queries using simple direct risk rather than downstream group value. |

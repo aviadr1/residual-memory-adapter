@@ -1,6 +1,6 @@
 """Online Martingale Hazard Calibration (OMHC) for delayed delivery forecasting.
 
-Exploratory experimental track under benchmarks/heldout/regression/bold/.
+Exploratory experimental track under benchmarks/add-on/delivery-pending-orders/.
 Uses outstanding orders to estimate changes in delivery rates. This is a
 plug-in approximation. Unbiased martingale increments are not guaranteed.
 """
@@ -13,13 +13,12 @@ import numpy as np
 import pandas as pd
 from residual_memory_adapter import PendingOrderAdapter
 
-# Import shared data loader & LightGBM trainer from parent regression benchmark
-REGRESSION_DIR = Path(__file__).resolve().parent.parent
-if str(REGRESSION_DIR) not in sys.path:
-    sys.path.insert(0, str(REGRESSION_DIR))
+# The Olist loader and the shared LightGBM fit live in sibling folders.
+STUDIES = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(STUDIES / "common"), str(STUDIES / "delivery-olist")]
 
-import forecast  # noqa: E402
 import olist  # noqa: E402
+import replay  # noqa: E402
 
 DAY = olist.DAY
 N_REGIONS = 10  # First digit of Brazilian 5-digit ZIP prefix (0..9)
@@ -34,7 +33,7 @@ def zip_region(x: np.ndarray) -> np.ndarray:
 
 def run_arm(data, seed, monthly, calibrated, start=olist.START, stop=olist.STOP,
             half_life=7., prior_global=50., prior_region=60., warmup_days=30, regional=True,
-            fit_model=forecast.fit, paired=False):
+            fit_model=replay.fit, paired=False):
     """Replay one method end to end, including the same daily tree queries."""
     if paired and not calibrated:
         raise ValueError('Paired comparisons require calibration')

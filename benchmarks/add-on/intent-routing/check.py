@@ -13,6 +13,7 @@ from run import crossfit, unit
 from scipy.special import softmax
 
 HERE = Path(__file__).resolve().parent
+RESULTS = HERE / "results"
 
 
 def check(actual, saved):
@@ -25,22 +26,22 @@ def check(actual, saved):
 
 
 def verify():
-    logged = json.loads((HERE / "results.json").read_text())
-    logistic = pd.read_csv(HERE / "logistic-losses.csv.gz")
+    logged = json.loads((RESULTS / "results.json").read_text())
+    logistic = pd.read_csv(RESULTS / "logistic-losses.csv.gz")
     for model in ("qwen", "bge"):
         scores, costs = summarize.read(model)
         check(summarize.summarize(model, scores, costs), logged[model])
         actual = logistic[logistic.model == model].sort_values(["seed", "label"])
         baseline = scores[scores.arm == "logistic"].sort_values(["seed", "intent"])
         np.testing.assert_array_equal(actual.base, baseline.hits)
-    vision = json.loads((HERE.parent / "vision_transfer/results.json").read_text())
+    vision = json.loads((HERE.parent / "aerial-imagery/results/results.json").read_text())
     stats = logistic_check.summarize(logistic)
     check(stats["siglip"]["base_pct"], vision["results"]["logistic"]["accuracy_pct"])
-    check(stats, json.loads((HERE / "logistic-results.json").read_text()))
-    clinc = pd.read_csv(HERE / "transfer-losses.csv.gz")
+    check(stats, json.loads((RESULTS / "logistic-results.json").read_text()))
+    clinc = pd.read_csv(RESULTS / "transfer-losses.csv.gz")
     check(
         transfer.summarize(clinc),
-        json.loads((HERE / "transfer-results.json").read_text()),
+        json.loads((RESULTS / "transfer-results.json").read_text()),
     )
 
     rng = np.random.default_rng(44)

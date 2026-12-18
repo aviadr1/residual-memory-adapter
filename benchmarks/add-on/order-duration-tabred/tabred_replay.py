@@ -3,15 +3,19 @@ import argparse
 from collections import deque
 import json
 from pathlib import Path
+import sys
 from time import perf_counter, process_time
 
 from catboost import CatBoostRegressor
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from forecast import BANKS
 from residual_memory_adapter import ResidualMemoryAdapter
 from tabred_fit import BUDGETS, DIGESTS, SEEDS, load
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
+
+from replay import BANKS  # noqa: E402
 
 HOUR = np.timedelta64(1, "h")
 DELAY = 24 * HOUR

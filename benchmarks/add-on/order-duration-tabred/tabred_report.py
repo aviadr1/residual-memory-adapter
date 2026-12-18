@@ -2,10 +2,15 @@
 import argparse
 import json
 from pathlib import Path
+import sys
+
 import numpy as np
 
-from report import paired_interval
 from tabred_fit import BUDGETS, DIGESTS, SEEDS
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
+
+from replay import paired_interval  # noqa: E402
 
 REFERENCES = {"cooking-time": 0.480640774625488, "delivery-eta": 0.5460767157877016}
 TEST_ROWS = {"cooking-time": 41648, "delivery-eta": 36927}

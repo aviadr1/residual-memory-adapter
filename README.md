@@ -29,11 +29,11 @@ An independent technical audit reviewed all tracks and documented substantial ba
 
 - **What the evidence supports**
   - `FrozenAdaptiveMixture` (immediate feedback) and `BinaryLossBudget` (arbitrary settlement order) enforce a proved $\ln 2$ cumulative binary log-loss excess cap against the frozen model, checked in Lean 4 and CI ([`theory/README.md`](theory/README.md)).
-  - On seven **regression development streams**, the [reviewer rerun](review/peer-review-tabular.md) found median RMSE reductions of 4.9% over frozen recalibration and 3.7% over retrained recalibration. On [eight new forecasting series](benchmarks/heldout/regression/README.md), full RMA won 4/8 against a matched global mixer (median reduction −0.29%).
-  - On [65,327 Olist checkouts](benchmarks/heldout/regression/olist.md), replacing monthly refits with a frozen tree plus receipt-driven RMA increased RMSE by 3.61%. Adding RMA between refits showed no reliable RMSE improvement. A separate [exploratory pending-order adapter](benchmarks/heldout/regression/bold/report.md) reduced RMSE by 4.91% on monthly LightGBM and 4.85% on monthly CatBoost. Both runs used the same orders from one marketplace.
-  - On [12 grid regions](benchmarks/heldout/regression/chronos.md), correcting frozen Chronos-3 from its own errors gave no reliable gain. In an exploratory comparison, blending it with corrected operator forecasts improved median RMSE by 2.14% over Chronos-3 given the same operator input. See the [forecast adapter examples](docs/forecast-adapters.md).
-  - On [NYISO load forecasts](benchmarks/heldout/regression/nyiso.md), default RMA failed to improve on the frozen tree in 2025. A 13-weight correction reduced 2026 MAE by 17.73% against NYISO and used 21% of the CPU time of monthly tree refits at similar accuracy.
-  - On [TabReD Cooking Time and Delivery ETA](benchmarks/heldout/regression/tabred.md), compact CatBoost came within 1% of the original benchmark leaders. Adding static RMA increased error.
+  - On seven **regression development streams**, the [reviewer rerun](review/peer-review-tabular.md) found median RMSE reductions of 4.9% over frozen recalibration and 3.7% over retrained recalibration. On [eight new forecasting series](benchmarks/add-on/eight-series/README.md), full RMA won 4/8 against a matched global mixer (median reduction −0.29%).
+  - On [65,327 Olist checkouts](benchmarks/add-on/delivery-olist/README.md), replacing monthly refits with a frozen tree plus receipt-driven RMA increased RMSE by 3.61%. Adding RMA between refits showed no reliable RMSE improvement. A separate [exploratory pending-order adapter](benchmarks/add-on/delivery-pending-orders/README.md) reduced RMSE by 4.91% on monthly LightGBM and 4.85% on monthly CatBoost. Both runs used the same orders from one marketplace.
+  - On [12 grid regions](benchmarks/add-on/grid-load-chronos/README.md), correcting frozen Chronos-3 from its own errors gave no reliable gain. In an exploratory comparison, blending it with corrected operator forecasts improved median RMSE by 2.14% over Chronos-3 given the same operator input. See the [forecast adapter examples](docs/forecast-adapters.md).
+  - On [NYISO load forecasts](benchmarks/add-on/grid-load-nyiso/README.md), default RMA failed to improve on the frozen tree in 2025. A 13-weight correction reduced 2026 MAE by 17.73% against NYISO and used 21% of the CPU time of monthly tree refits at similar accuracy.
+  - On [TabReD Cooking Time and Delivery ETA](benchmarks/add-on/order-duration-tabred/README.md), compact CatBoost came within 1% of the original benchmark leaders. Adding static RMA increased error.
   - On NYC flights, RMA + retraining improved fixed-capacity queue recall by `+3.9%` over global recalibration (below the locked `+10%` target, but positive with a 95% block CI excluding zero).
 - **Where earlier claims overstated the evidence:**
   - On tabular **classification**, ~70% of the headline LogLoss reduction over bare frozen LightGBM is 2-parameter online Platt recalibration, and dropping all 7 tree-leaf residual experts changes 8-stream mean LogLoss by only `+1.5%` (`0.3283 -> 0.3332`).
@@ -58,6 +58,7 @@ residual-memory-adapter/
 │   └── archive/                   # Preserved v0.1–v0.6 research logs (superseded)
 ├── benchmarks/
 │   ├── README.md                  # Three-tier benchmark guide
+│   ├── add-on/                    # Adapter on top of a strong model, one folder per study
 │   ├── heldout/                   # Tier 1: Locked transfer audits (queues, early-signals, acquisition)
 │   ├── tabular/                   # Tier 2: Tabular dev & falsification suites (static, streaming, finance)
 │   └── foundation/                # Tier 3: Exploratory GPU suites (llm, vlm, tfm, decision-models)
@@ -157,12 +158,19 @@ See [`theory/README.md`](theory/README.md) and [`theory/design-bounds.md`](theor
 
 ## Empirical Summary by Tier
 
+### Add-on studies ([`benchmarks/add-on/`](benchmarks/add-on/))
+
+Each study puts an adapter on top of an already strong model. The [results table](benchmarks/add-on/README.md) lists all ten with their status.
+
+| Study | Target | Outcome | Link |
+| :--- | :--- | :--- | :--- |
+| **Checkout delivery time** (Olist) | Improve RMSE over global recalibration using only available receipts | −1.15% reduction [−2.64%, +0.27%] | [Checkout replay](benchmarks/add-on/delivery-olist/README.md) |
+| **Regression forecasts** (8 series) | ≥3% median reduction, ≥5 positive intervals and sign p < 0.05 | −0.29% median, 2 positive intervals, p = 1.00 | [Forecast replay](benchmarks/add-on/eight-series/README.md) |
+
 ### Tier 1 — Held-Out Transfer Audits ([`benchmarks/heldout/`](benchmarks/heldout/))
 
 | Audit | Target | Outcome | Link |
 | :--- | :--- | :--- | :--- |
-| **Checkout delivery time** (Olist) | Improve RMSE over global recalibration using only available receipts | −1.15% reduction [−2.64%, +0.27%] | [Checkout replay](benchmarks/heldout/regression/olist.md) |
-| **Regression forecasts** (8 series) | ≥3% median reduction, ≥5 positive intervals and sign p < 0.05 | −0.29% median, 2 positive intervals, p = 1.00 | [Forecast replay](benchmarks/heldout/regression/README.md) |
 | **Delayed binary loss budget** (Airlines, Bank Marketing, shuffled control) | Retain raw RMA gain under a hard $\ln 2$ budget at 200 outstanding tickets | **Pass:** batch-sized ledger retained `85.5%–98.2%` of raw gain while capping excess $\le \ln 2$ | [`benchmarks/heldout/early-signals/README.md`](benchmarks/heldout/early-signals/README.md) |
 | **Fixed-capacity review queues** (NYC flights, ULB card fraud, BankSim) | +10% hits over best baseline | **Missed target:** `+3.9%` on flights; card fraud exposed `17×` neutral lag-tempering blowup (`lag_anchor="frozen"` mitigated it, but missed BankSim target vs. frozen) | [`benchmarks/heldout/queues/README.md`](benchmarks/heldout/queues/README.md) |
 | **Early peer sensors during outages** (Beijing PM2.5, ETT) | Beat same-information baselines | **Failed:** peer RMA cut outage RMSE `63%`/`17%` over local RMA, but same-information ridge won both | [`benchmarks/heldout/early-signals/README.md`](benchmarks/heldout/early-signals/README.md) |

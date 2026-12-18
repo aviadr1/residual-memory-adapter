@@ -74,7 +74,7 @@ def banking(cache, model):
 def vision(path):
     import sys
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "vision_transfer"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "aerial-imagery"))
     from score import fit as vision_fit
 
     with np.load(path) as d:

@@ -8,11 +8,9 @@ import sys
 import numpy as np
 import pandas as pd
 
-BOLD_DIR = Path(__file__).resolve().parent
-REGRESSION_DIR = BOLD_DIR.parent
-for p in (str(BOLD_DIR), str(REGRESSION_DIR)):
-    if p not in sys.path:
-        sys.path.insert(0, p)
+HERE = Path(__file__).resolve().parent
+STUDIES = HERE.parent
+sys.path[:0] = [str(HERE), str(STUDIES / "common"), str(STUDIES / "delivery-olist")]
 
 import olist  # noqa: E402
 import omhc  # noqa: E402
@@ -116,7 +114,7 @@ def test_monthly_training_set_invariance(data):
 
 def test_baseline_matches_saved_olist(data):
     """Verify frozen_check and monthly_check match saved olist-losses.csv.gz exactly."""
-    saved = pd.read_csv(REGRESSION_DIR / "olist-losses.csv.gz")
+    saved = pd.read_csv(STUDIES / "delivery-olist/results/olist-losses.csv.gz")
     # Check first 5 days of Oct 2017 for seed 42 against saved monthly & frozen
     start = pd.Timestamp("2017-10-01")
     stop = pd.Timestamp("2017-10-06")

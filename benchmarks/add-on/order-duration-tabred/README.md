@@ -32,7 +32,7 @@ the final 8,192 validation labels and stay fixed throughout the test.
 
 The compact tree missed the reference by 0.49% on cooking and 0.29%
 on ETA. Full RMA widened those gaps to 1.56% and 1.43%, outside the
-[1% screening tolerance](tabred-protocol.md). Versus the compact
+[1% screening tolerance](protocol.md). Versus the compact
 global mixer its RMSE increased by 1.09% [0.63, 1.56] and 0.53%
 [0.34, 0.69] respectively.
 
@@ -85,9 +85,9 @@ SHA-256. Keep the default split even where extra archive rows exist.
 ```sh
 python tabred_fit.py ~/.cache/rma-forecast/tabred
 python tabred_replay.py ~/.cache/rma-forecast/tabred
-python tabred_report.py ~/.cache/rma-forecast/tabred --out .
+python tabred_report.py ~/.cache/rma-forecast/tabred --out results
 ```
 
-The [12 runs](tabred-runs.json) retain daily counts, squared errors and
-timings for every arm. The [summary](tabred-results.json) includes
-paired comparisons and costs. The offline tests recompute it from the runs.
+The [12 runs](results/tabred-runs.json) retain daily counts, squared errors and
+timings for every arm. The [summary](results/tabred-results.json) includes
+paired comparisons and costs. `python check.py` recomputes it from the runs.

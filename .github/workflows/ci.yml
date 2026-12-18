@@ -28,6 +28,12 @@ jobs:
           pip install -e ".[dev]"
       - name: Run pytest
         run: pytest -v
+      - name: Recompute saved study results
+        run: |
+          for check in benchmarks/add-on/*/check.py; do
+            echo "== $check"
+            python "$check"
+          done
 
   examples:
     name: examples from the built wheel (${{ matrix.os }})

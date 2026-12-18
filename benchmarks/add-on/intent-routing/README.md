@@ -30,7 +30,7 @@ times after averaging support seeds. The gain from adding RMA to class
 means was +1.45 [0.99, 1.97] for Qwen and +1.06 [0.60, 1.62] for BGE.
 On kernel ridge it was +0.64 [0.27, 1.03] and +0.50 [0.20, 0.82].
 BGE logistic regression still beat both kernel variants. See
-[all arms, costs and intervals](results.json), including label-name
+[all arms, costs and intervals](results/results.json), including label-name
 controls and log loss. Published [few-shot results](https://aclanthology.org/2023.genbench-1.14/)
 use different supports and training budgets. These comparisons establish
 no leaderboard position.
@@ -55,7 +55,7 @@ for small support sets.
 
 ## Transfer to CLINC150
 
-The [transfer protocol](transfer-protocol.md) fixed the local rule before
+The [transfer protocol](protocol-transfer.md) fixed the local rule before
 scoring this dataset. No full RMA run here. Use 1,500 labels per draw,
 4,500 in-scope test queries and 1,000 out-of-scope queries. Two training
 rows with normalized text matching the test fold were excluded.
@@ -68,17 +68,17 @@ rows with normalized text matching the test fold were excluded.
 All four intervals cleared zero. The correction also reduced log loss on
 both encoders. In-scope detection AUROC using maximum class probability
 went from 0.9370 to 0.9378 and 0.9354 to 0.9365. Voting was better for
-detection at 0.9405 and 0.9411. See [transfer scores](transfer-results.json)
-and [timings](transfer-timing.csv). The intervals omit uncertainty from
+detection at 0.9405 and 0.9411. See [transfer scores](results/transfer-results.json)
+and [timings](results/transfer-timing.csv). The intervals omit uncertainty from
 pretraining overlap, support choice and multiple comparisons. These data
 provide no production timeline or user-level grouping.
 
 ## Follow-up on stronger logistic classifiers
 
 After scoring both datasets we tested the same rule with five stratified
-folds and calibrated logistic scores. [Results](logistic-results.json)
-and [timings](logistic-timing.csv) include a separate check on
-[SigLIP 2 aerial images](../vision_transfer/README.md). Calibration alone
+folds and calibrated logistic scores. [Results](results/logistic-results.json)
+and [timings](results/logistic-timing.csv) include a separate check on
+[SigLIP 2 aerial images](../aerial-imagery/README.md). Calibration alone
 lowered the original vision logistic log loss from 1.0215 to 0.4379,
 then local correction reached 0.4285. Only the Qwen accuracy interval
 excludes zero. None of these comparisons is a fresh holdout.
@@ -100,12 +100,12 @@ run the vision extraction instructions. Use a fresh output directory
 if preserving the recorded timings.
 
 ```powershell
-$dir = "benchmarks/heldout/intent_transfer"
+$dir = "benchmarks/add-on/intent-routing"
 $cache = Join-Path $env:TEMP rma-intents
 uv venv --python 3.12 "$cache/env"
 $py = "$cache/env/Scripts/python.exe"
 uv pip install --python $py -e . numpy==2.5.5 scipy==1.18.1 scikit-learn==1.10.0 pandas==3.1.2
-& $py "$dir/verify.py"
+& $py "$dir/check.py"
 
 uv pip install --python $py torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 uv pip install --python $py transformers==5.27.1
@@ -113,9 +113,9 @@ foreach ($model in "qwen","bge") {
     & $py "$dir/encode.py" $cache $model
     & $py "$dir/encode.py" $cache $model --clinc
 }
-& $py "$dir/run.py" $cache --out $dir
-& $py "$dir/kernel_check.py" $cache --out $dir
+& $py "$dir/run.py" $cache --out "$dir/results"
+& $py "$dir/kernel_check.py" $cache --out "$dir/results"
 & $py "$dir/summarize.py"
-& $py "$dir/transfer.py" $cache --out $dir
-& $py "$dir/logistic_check.py" $cache "$env:TEMP/rma-vision-transfer/vision.npz" --out $dir
+& $py "$dir/transfer.py" $cache --out "$dir/results"
+& $py "$dir/logistic_check.py" $cache "$env:TEMP/rma-vision-transfer/vision.npz" --out "$dir/results"
 ```

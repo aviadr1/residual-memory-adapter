@@ -3,7 +3,7 @@
 After seeing the February–December 2025 scores, use January–November
 2026 as a separate evaluation on the same operator. All 22 new archives
 were downloaded and checked for timestamps before scoring. Keep the
-[original forecast clock and scoring](nyiso-protocol.md).
+[original forecast clock and scoring](protocol.md).
 
 Apply a linear combination of recent residual summaries to the
 operator forecast directly. Use zone and zone-hour means and medians

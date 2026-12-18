@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-from run_experiment import BOLD_DIR, END, LOCKED_PARAMS, forecast, olist, omhc, report
+from run_experiment import END, HERE, LOCKED_PARAMS, olist, omhc, replay
 
 
 class CatModel:
@@ -43,14 +43,14 @@ def run(data, seed):
 
 
 def summarize(frame):
-    old = pd.read_csv(BOLD_DIR / "omhc-losses.csv.gz")
+    old = pd.read_csv(HERE / "results/omhc-losses.csv.gz")
     frame = pd.concat([frame, old[old.arm.isin(["monthly", "omhc_monthly"])]])
     results = {}
     for name, original in [("original", True), ("august", False)]:
         group = frame[frame.date.lt("2018-08-01") == original]
         dates = sorted(group.date.unique())
         arms = sorted(["monthly", "omhc_monthly", "bare", "bias", "global_only", "regional"])
-        expected = pd.MultiIndex.from_product([dates, forecast.SEEDS, arms])
+        expected = pd.MultiIndex.from_product([dates, replay.SEEDS, arms])
         indexed = group.set_index(["date", "seed", "arm"]).sort_index()
         if not indexed.index.equals(expected) or not np.isfinite(indexed.values).all():
             raise ValueError("Unpaired losses")
@@ -67,7 +67,7 @@ def summarize(frame):
             row = dict(gain_pct=100 * (1 - metrics.rmse[cand] / metrics.rmse[ctrl]),
                        months_won=int((monthly[cand] < monthly[ctrl]).sum()))
             if original:
-                row["ci95_pct"] = report.paired_interval(daily[ctrl].values, daily[cand].values, block=30)
+                row["ci95_pct"] = replay.paired_interval(daily[ctrl].values, daily[cand].values, block=30)
             contrasts[f"{cand}_vs_{ctrl}"] = row
         results[name] = dict(metrics=metrics.to_dict("index"), contrasts=contrasts)
     return results
@@ -76,14 +76,14 @@ def summarize(frame):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
-    parser.add_argument("--out", type=Path, default=BOLD_DIR)
+    parser.add_argument("--out", type=Path, default=HERE / "results")
     args = parser.parse_args()
     olist.ensure_archive(args.archive)
     data = olist.prepare(olist.source(args.archive), stop=END)
     args.out.mkdir(exist_ok=True, parents=True)
     frames = []
     with threadpool_limits(limits=1, user_api="blas"):
-        for seed in forecast.SEEDS:
+        for seed in replay.SEEDS:
             t = perf_counter()
             frames.append(run(data, seed))
             print(seed, perf_counter() - t, flush=True)

@@ -1,4 +1,4 @@
-"""Run the two frozen BEIR reranking experiments. See PROTOCOL.md."""
+"""Run the two frozen BEIR reranking experiments. See protocol.md."""
 
 import argparse
 import csv
@@ -447,7 +447,7 @@ def main():
         )
     report = {
         "protocol_sha256": hashlib.sha256(
-            (HERE / "PROTOCOL.md").read_text().encode()
+            (HERE / "protocol.md").read_text().encode()
         ).hexdigest(),
         "device": torch.cuda.get_device_name()
         if device == "cuda"

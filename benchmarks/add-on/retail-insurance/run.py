@@ -216,6 +216,6 @@ if __name__ == "__main__":
     }
     for task in TASKS:
         report[task] = evaluate(task)
-    (ROOT / "results.json").write_text(
+    (ROOT / "results/results.json").write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n"
     )

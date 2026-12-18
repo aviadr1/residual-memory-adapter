@@ -1,6 +1,6 @@
 # Checkout forecasts with delayed feedback
 
-In a follow-up experiment, [counting orders still in transit](bold/report.md)
+In a follow-up experiment, [counting orders still in transit](../delivery-pending-orders/README.md)
 reduced RMSE by 4.91% over the monthly control below. The original
 comparison and its decision criteria are preserved here.
 
@@ -40,7 +40,7 @@ The quoted date is a customer commitment and may intentionally include slack.
 
 **Primary comparison.** Adding the local bank to the global mixer under
 receipt feedback increased RMSE by **1.15%** (paired 95% interval
-for the reduction −2.64% to +0.27%). The [protocol](olist-protocol.md) required a
+for the reduction −2.64% to +0.27%). The [protocol](protocol.md) required a
 positive lower bound. Waiting for complete cohorts reduced full RMA's
 bias in magnitude, with an uncertain RMSE benefit of +1.95% [−5.92%, +7.17%].
 It changes recency and update order as well as which outcomes are visible.
@@ -100,7 +100,7 @@ fixed before fitting these controls.
 
 ## Additional MnM review checks
 
-From [the saved losses](diagnostics.json), the frozen tree alone had
+From [the saved losses](../eight-series/results/diagnostics.json), the frozen tree alone had
 1.61% higher RMSE than monthly refitting (95% interval 0.70% to 2.25%).
 Frozen receipt-driven RMA had 3.61% higher RMSE (0.87% to 5.94%).
 To see whether tracking improved despite the bias, subtract each
@@ -110,22 +110,22 @@ squared bias. This uses hindsight and cannot serve as a forecast.
 
 Compared with the monthly tree, adding receipt-driven RMA lowered
 spread in 2 of 10 months, waiting for mature labels in 3 of 10, and
-the [pending-order correction](bold/report.md) in 8 of 10. Neither
+the [pending-order correction](../delivery-pending-orders/README.md) in 8 of 10. Neither
 original adapter passed the council's exploratory six-month screen.
 This does not establish that an early shift alone explains the MAE
-result. Run `python diagnostics.py` for every arm and month.
+result. Run `python ../eight-series/diagnostics.py` for every arm and month.
 
 ## Reproduce
 
-Use the [forecast environment](README.md#replay) and run from this directory.
-The first command uses [daily aggregate losses](olist-losses.csv.gz)
-and reproduces [the report](olist-results.json) offline. The second
+Use the [forecast environment](../eight-series/README.md#replay) and run from this directory.
+The first command uses [daily aggregate losses](results/olist-losses.csv.gz)
+and reproduces [the report](results/olist-results.json) offline. The second
 downloads the archive to a local cache, verifies its SHA-256 and refits
 the models. To use an existing copy, pass `--archive /path/to/olist.zip`.
 The repository stores only aggregate errors and counts.
 
 ```sh
-python report.py --olist olist-losses.csv.gz
+python olist_report.py results/olist-losses.csv.gz
 python olist.py --jobs 3 --out rerun-olist.csv.gz
-python report.py --olist rerun-olist.csv.gz
+python olist_report.py rerun-olist.csv.gz
 ```

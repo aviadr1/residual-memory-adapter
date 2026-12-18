@@ -30,8 +30,8 @@ for all regions, retaining spatial dependence.
 | Jul–Nov | Learned blend | Chronos-3 with operator input | 12/12 | +2.14% [+1.27, +3.28] |
 | Jul–Nov | Learned blend | Corrected operator | 11/12 | +8.32% [+5.46, +10.96] |
 
-The [first protocol](chronos-protocol.md) was written before scoring
-January–June. After that test we wrote a [second protocol](chronos-transfer-protocol.md)
+The [first protocol](protocol.md) was written before scoring
+January–June. After that test we wrote a [second protocol](protocol-transfer.md)
 for July–November. The disagreement regression missed its target because
 the simpler blend did better. The two-input comparison uses 43,504
 observed hours with valid forecasts from both sources. Missing operator
@@ -73,7 +73,7 @@ runs. These are indicative costs only.
 
 ## Original eight series
 
-The [exploratory replay](chronos-series-results.json) reused the original
+The [exploratory replay](results/chronos-series-results.json) reused the original
 origins and target blocks. It matched the prior all-history LightGBM
 losses across all seeds. Chronos-3 alone beat the best original nonlocal
 control on 7/8 series. ForecastAdapter improved Chronos-3 on just 1/8,
@@ -81,7 +81,7 @@ Seattle, and improved the refitted tree on 3/8. Do not attribute the
 base model's wins to adaptation. Unlike the grid panel, these old
 series may overlap pretraining. The model sees up to 1,024 history
 values without cross-series attention. Corrections start empty at
-the first scored origin. [Per-batch losses](chronos-series-losses.csv.gz)
+the first scored origin. [Per-batch losses](results/chronos-series-losses.csv.gz)
 are included.
 
 ## Reproduce
@@ -97,18 +97,18 @@ revises these values, the recorded daily losses remain usable offline.
 
 ```sh
 c3-python chronos_inputs.py ~/.cache/rma-forecast/rma
-python chronos_replay.py ~/.cache/rma-forecast/rma
+python chronos_replay.py ~/.cache/rma-forecast/rma --out results
 c3-python chronos_inputs.py ~/.cache/rma-forecast/rma --extend
-python chronos_transfer.py ~/.cache/rma-forecast/rma
+python chronos_transfer.py ~/.cache/rma-forecast/rma --out results
 python chronos_series.py ~/.cache/rma-forecast/rma --prepare
 c3-python chronos_inputs.py ~/.cache/rma-forecast/rma --series
-python chronos_series.py ~/.cache/rma-forecast/rma
+python chronos_series.py ~/.cache/rma-forecast/rma --out results
 ```
 
-The offline tests rebuild the [first scores](chronos-results.json)
-and [later scores](chronos-transfer-results.json) from the
-[first daily losses](chronos-losses.csv.gz) and
-[later daily losses](chronos-transfer-losses.csv.gz).
+`python check.py` rebuilds the [first scores](results/chronos-results.json)
+and [later scores](results/chronos-transfer-results.json) from the
+[first daily losses](results/chronos-losses.csv.gz) and
+[later daily losses](results/chronos-transfer-losses.csv.gz).
 For related work on lightweight adaptation and online correction,
 see [Lee et al.](https://proceedings.mlr.press/v267/lee25ag.html)
 and [EPOC](https://arxiv.org/abs/2609.30929).

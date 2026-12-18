@@ -35,8 +35,8 @@ for ranking. The blend, logistic head and memory methods use in-domain feedback.
 
 Intervals resample queries with replacement 10,000 times. They condition on
 these fitted models and assume independent queries. Related claims may make
-the intervals too narrow. See [all comparisons and timings](results.json)
-and the [protocol fixed before ranking](PROTOCOL.md).
+the intervals too narrow. See [all comparisons and timings](results/results.json)
+and the [protocol fixed before ranking](protocol.md).
 
 ## What the experiment measures
 
@@ -105,7 +105,7 @@ query similarity matrix, so scoring still scales with training queries.
 
 On SciFact, RMA beat the best of these controls by 0.0178 [0.0065, 0.0295].
 On NFCorpus, the difference from the similarity-weighted correction was
-0.0026 [−0.0051, 0.0102]. In the [same replay](history.json), scoring all
+0.0026 [−0.0051, 0.0102]. In the [same replay](results/history.json), scoring all
 three lookup controls together took 0.019 s on NFCorpus and 0.003 s on
 SciFact. RMA correction took 8.63 s and 2.10 s respectively. This excludes
 shared retrieval and encoding. All original scores reproduced exactly.
@@ -145,8 +145,8 @@ uv venv --python 3.12 "$work/env"
 uv pip install --python $py torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
 uv pip install --python $py transformers==4.57.3 numpy==2.2.6 scipy==1.16.3 scikit-learn==1.7.2
 $env:OMP_NUM_THREADS = $env:OPENBLAS_NUM_THREADS = $env:MKL_NUM_THREADS = "4"
-& $py -B benchmarks/heldout/retrieval_transfer/run.py --cache "$work/cache" --output "$work/results.json"
-& $py -B benchmarks/heldout/retrieval_transfer/run.py --cache "$work/cache" --history-check --output "$work/history.json"
+& $py -B benchmarks/add-on/search-reranking/run.py --cache "$work/cache" --output "$work/results.json"
+& $py -B benchmarks/add-on/search-reranking/run.py --cache "$work/cache" --history-check --output "$work/history.json"
 ```
 
 The runner imports the checkout directly, downloads only public files and

@@ -2,7 +2,7 @@
 
 At midnight, an order placed eight days ago with no receipt tells us the
 recorded delivery time is at least eight days. A learner that updates only
-on receipts misses that information. The [Olist replay](olist.md) also
+on receipts misses that information. The [Olist replay](README.md) also
 changes the age and order of updates when it waits for mature cohorts.
 The difference in forecast bias alone cannot identify which mechanism matters.
 
@@ -55,4 +55,4 @@ partial history under this model. It cannot isolate the contribution of
 pending orders from that of recent completed orders. A fixed lognormal
 scale, changing delivery conditions and permanently missing receipts can
 all distort the fitted tail. Treat this as an exploratory comparison added
-after the [original protocol](olist-protocol.md).
+after the [original protocol](protocol.md).

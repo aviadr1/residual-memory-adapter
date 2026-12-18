@@ -3,14 +3,14 @@
 **In an exploratory replay of the same 65,327 Olist checkouts, a daily
 delivery-rate correction reduced RMSE by 4.91% for monthly LightGBM
 and 4.85% for monthly CatBoost.** We developed the correction after
-examining the [original Olist comparison](../olist.md). Both models
+examining the [original Olist comparison](../delivery-olist/README.md). Both models
 used the same simulated midnight receipt cutoff on one marketplace.
 Replication on another marketplace remains open.
 
 ## Does the gain survive changing models?
 
 We kept the order dates, features, target, label cutoffs and adapter
-settings fixed and ran [a second comparison](catboost-protocol.md)
+settings fixed and ran [a second comparison](protocol-catboost.md)
 with 500 depth-7 CatBoost trees. Each month's fit feeds all four
 CatBoost forecasts. The simple bias control averages the most recent
 seven days of newly mature errors using the original issued predictions.
@@ -42,7 +42,7 @@ arrived given the age of **every** order still in transit. A parcel
 that stayed in transit all day contributes exposure even though its
 final duration is unknown.
 
-[PendingOrderAdapter](../../../../src/residual_memory_adapter/delivery.py) estimates survival curves in
+[PendingOrderAdapter](../../../src/residual_memory_adapter/delivery.py) estimates survival curves in
 20 groups of training predictions on a half-day grid. It treats the
 30-day cap as censoring. A weekday adjustment uses training receipt
 frequencies. Each midnight, compare observed deliveries with the
@@ -99,18 +99,18 @@ refit CPU time, with uncertain relative accuracy.
 ## Reproduce
 
 Install the project with dev extras and run from this directory.
-The [archive and features](../olist.py) are shared with the first study.
+The [archive and features](../delivery-olist/olist.py) are shared with the first study.
 The checks perturb future receipts and immature labels, test identity
 at unit speed and match both original tree controls to saved losses.
 
 ```sh
 python test_leakage.py
-python run_experiment.py --out .
+python run_experiment.py
 python catboost_replay.py ~/.cache/rma-forecast/olist.zip
 ```
 
-See [daily losses](omhc-losses.csv.gz) and [scores, contrasts and timings](omhc-results.json).
+See [daily losses](results/omhc-losses.csv.gz) and [scores, contrasts and timings](results/omhc-results.json).
 The [CatBoost replay](catboost_replay.py) uses the same [driver](omhc.py).
-Its [daily scores](catboost-losses.csv.gz) and [paired comparisons](catboost-results.json)
-are saved separately. See the [library example](../../../../docs/forecast-adapters.md)
+Its [daily scores](results/catboost-losses.csv.gz) and [paired comparisons](results/catboost-results.json)
+are saved separately. See the [library example](../../../docs/forecast-adapters.md)
 for how to attach the adjustment to a forecasting model.

@@ -22,7 +22,7 @@ PRIMARY = [
 SECONDARY = ["calibrated", "local", "kernel_rma"]
 
 
-def read(model, directory=HERE):
+def read(model, directory=HERE / "results"):
     first = pd.read_csv(directory / f"{model}-losses.csv.gz")
     follow = pd.read_csv(directory / f"{model}-check.csv.gz")
     timing = pd.read_csv(directory / f"{model}-timing.csv")
@@ -103,6 +103,6 @@ if __name__ == "__main__":
             print(
                 label, round(values["gain_pp"], 3), np.round(values["gain_pp_ci95"], 3)
             )
-    (HERE / "results.json").write_text(
+    (HERE / "results/results.json").write_text(
         json.dumps(results, indent=2, allow_nan=False) + "\n"
     )

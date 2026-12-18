@@ -5,9 +5,9 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import sys
 import urllib.request
 
-import lightgbm as lgb
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import Ridge
@@ -18,14 +18,11 @@ from residual_memory_adapter import ResidualMemoryAdapter
 from residual_memory_adapter.online import DEFAULT_EXPERTS
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "common"))
+
+from replay import BANKS, SEEDS, fit  # noqa: E402
+
 SOURCES = json.loads((HERE / "sources.json").read_text())
-SEEDS = (42, 43, 44)
-BANKS = {
-    "full": DEFAULT_EXPERTS,
-    "global": tuple(e for e in DEFAULT_EXPERTS if e.kind in {"frozen", "global"}),
-    "small": tuple(e for e in DEFAULT_EXPERTS
-                   if e.name in {"frozen_base", "global_fast", "local_fast_tree"}),
-}
 
 
 def load(name, cache):
@@ -69,14 +66,6 @@ def design(series, batch):
         history = y[origin[:, None] - np.arange(1, width + 1)]
         features.extend([history.mean(axis=1), history.std(axis=1)])
     return np.column_stack(features), y[56:56+n]
-
-
-def fit(x, y, seed):
-    params = dict(objective="regression", learning_rate=0.05, num_leaves=15,
-                  feature_fraction=0.85, bagging_fraction=0.85, bagging_freq=1,
-                  seed=seed, num_threads=1, deterministic=True, force_col_wise=True,
-                  verbosity=-1)
-    return lgb.train(params, lgb.Dataset(x, label=y), num_boost_round=100)
 
 
 def predict(x, y, batch, seed):

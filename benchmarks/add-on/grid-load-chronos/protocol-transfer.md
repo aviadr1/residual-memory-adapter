@@ -1,6 +1,6 @@
 # Later-month test with the same forecast inputs
 
-Written after viewing the first [grid test](chronos-protocol.md) and
+Written after viewing the first [grid test](protocol.md) and
 before scoring July through November 2026. Retain the original 12
 authorities and score all 153 UTC days. No new base training. Warm
 up from September 2025 through June 2026 inclusive. Keep the original

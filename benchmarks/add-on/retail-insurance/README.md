@@ -58,7 +58,7 @@ Ecom has only six test days.
 
 The paired lower bounds for reductions in log loss and Brier score
 also exceed zero against each original calibration control and the
-bare tree on both tasks. [Aggregate results](results.json) include
+bare tree on both tasks. [Aggregate results](results/results.json) include
 every paired interval, individual seed metrics, expert weights, split
 audits and timing. Gains there use the favorable sign for each metric.
 

@@ -18,16 +18,13 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-BOLD_DIR = Path(__file__).resolve().parent
-REGRESSION_DIR = BOLD_DIR.parent
-for p in (str(BOLD_DIR), str(REGRESSION_DIR)):
-    if p not in sys.path:
-        sys.path.insert(0, p)
+HERE = Path(__file__).resolve().parent
+STUDIES = HERE.parent
+sys.path[:0] = [str(HERE), str(STUDIES / "common"), str(STUDIES / "delivery-olist")]
 
-import forecast  # noqa: E402
 import olist  # noqa: E402
 import omhc  # noqa: E402
-import report  # noqa: E402
+import replay  # noqa: E402
 
 
 LOCKED_PARAMS = dict(half_life=7.0, prior_global=50.0, prior_region=60.0, warmup_days=30)
@@ -44,7 +41,7 @@ END = pd.Timestamp("2018-09-01")
 def run(data):
     records, costs = [], []
     y = data[3]
-    for seed in forecast.SEEDS:
+    for seed in replay.SEEDS:
         for arm in ("frozen", "monthly", *OMHC_ARMS):
             t, cpu = time.perf_counter(), time.process_time()
             batches = list(omhc.run_arm(
@@ -61,7 +58,7 @@ def run(data):
 
 
 def summarize(frame, original=True):
-    saved = pd.read_csv(REGRESSION_DIR / "olist-losses.csv.gz")
+    saved = pd.read_csv(STUDIES / "delivery-olist/results/olist-losses.csv.gz")
     subset = frame[frame.date.lt("2018-08-01") == original]
     pairs = [("omhc_monthly", "monthly"), ("omhc_frozen", "monthly"),
              ("omhc_frozen", "frozen"), ("omhc_monthly", "omhc_monthly_global"),
@@ -78,7 +75,7 @@ def summarize(frame, original=True):
                       ("omhc_monthly", "aft_pending"), ("omhc_frozen", "receipt_refit_full")])
     indexed = subset.set_index(["date", "seed", "arm"]).sort_index()
     dates = indexed.index.unique("date")
-    expected = pd.MultiIndex.from_product([dates, forecast.SEEDS, sorted(subset.arm.unique())])
+    expected = pd.MultiIndex.from_product([dates, replay.SEEDS, sorted(subset.arm.unique())])
     if not indexed.index.equals(expected) or not np.isfinite(indexed.values).all():
         raise ValueError("Incomplete replay")
     counts = indexed.n.groupby(level="date")
@@ -95,7 +92,7 @@ def summarize(frame, original=True):
             monthly = daily.groupby(daily.index.str[:7]).sum()
             result[metric + "_gain_pct"] = 100 * (1 - metrics.loc[cand, metric] / metrics.loc[ctrl, metric])
             if original:
-                result[metric + "_ci95_pct"] = report.paired_interval(
+                result[metric + "_ci95_pct"] = replay.paired_interval(
                     daily[ctrl].values, daily[cand].values, block=30, squared=metric == "rmse")
                 result["months_lower_" + metric] = int((monthly[cand] < monthly[ctrl]).sum())
         comparisons[f"{cand}_vs_{ctrl}"] = result
@@ -106,7 +103,7 @@ def summarize(frame, original=True):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=Path.home() / ".cache/rma-forecast/olist.zip")
-    parser.add_argument("--out", type=Path, default=Path.cwd())
+    parser.add_argument("--out", type=Path, default=HERE / "results")
     args = parser.parse_args()
     olist.ensure_archive(args.archive)
     data = olist.prepare(olist.source(args.archive), stop=END)

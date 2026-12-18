@@ -8,7 +8,7 @@ Against additive logistic regression it gained **0.41 percentage points**
 the highest accuracy in the original comparison, 0.60 points above the adapter.
 No compute win.
 
-In an [exploratory follow-up](../intent_transfer/README.md#follow-up-on-stronger-logistic-classifiers)
+In an [exploratory follow-up](../intent-routing/README.md#follow-up-on-stronger-logistic-classifiers)
 we calibrated the logistic classifier using source folds and added a
 lightweight local correction. It classified 13 more images correctly,
 reaching 87.78% (+0.49 points, interval −0.04 to +1.39). Its log loss
@@ -70,6 +70,6 @@ The [runner](extract.py) pins the checkpoint and public Parquet mirrors
 [RESISC45](https://huggingface.co/datasets/timm/resisc45)). The
 [scorer](score.py) imports the local adapter, measured at
 `8400f4ec107826980820edcf4558c5a601fa2f33`. The protocol is [here](protocol.md)
-and [results.json](results.json) includes all paired intervals, class counts
+and [results.json](results/results.json) includes all paired intervals, class counts
 and final expert weights. No image files, features or model weights are
 needed in the checkout.

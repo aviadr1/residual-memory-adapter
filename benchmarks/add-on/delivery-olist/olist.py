@@ -1,8 +1,9 @@
-"""Delayed checkout-to-delivery replay. See olist-protocol.md."""
+"""Delayed checkout-to-delivery replay. See protocol.md."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import hashlib
 from pathlib import Path
+import sys
 import urllib.request
 from zipfile import ZipFile
 
@@ -13,7 +14,10 @@ from threadpoolctl import threadpool_limits
 import xgboost as xgb
 
 from residual_memory_adapter import ResidualMemoryAdapter
-from forecast import BANKS, SEEDS, fit
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
+
+from replay import BANKS, SEEDS, fit  # noqa: E402
 
 URL = "https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce"
 SHA256 = "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784"
