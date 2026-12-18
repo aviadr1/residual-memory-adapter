@@ -122,11 +122,12 @@ def diagnose_representation(
     metric: str = "cosine",
     max_cosine_samples: int = 512,
 ) -> dict[str, Any]:
-    """Diagnose a frozen representation via the Orthogonal Decision-Axis Collapse Law.
+    """Exploratory geometric diagnostic for a frozen representation ``(phi, m0)``.
 
-    Measures whether ``phi(x)`` preserves sufficient variance and effective rank *orthogonal*
-    to the frozen decision axis ``m0(x)`` to support localized Pseudo-Huber IRLS repair,
-    controlling for output dimension ``C`` via projection onto ``phi_perp = (I - P_{m0}) phi``:
+    Heuristically measures whether ``phi(x)`` preserves variance and effective rank
+    *orthogonal* to the frozen decision axis ``m0(x)`` (not a validated law; see
+    ``docs/standards-and-gaps.md`` and ``review/reviewer-reply.md``), controlling for
+    output dimension ``C`` via projection onto ``phi_perp = (I - P_{m0}) phi``:
       - ``participation_ratio``: Effective rank ``PR(phi) = (sum lambda_k)^2 / sum lambda_k^2``.
       - ``orthogonal_pr``: Effective rank ``PR(phi_perp)`` of the residual subspace orthogonal
         to ``m0`` (invariant to the raw ``C``-dimensional class-mean span).
@@ -241,7 +242,7 @@ def diagnose_representation(
         * cone_factor
     )
 
-    # 6) Regime classification per Orthogonal Decision-Axis Collapse Law
+    # 6) Heuristic regime classification (exploratory; not a validated law)
     #    Controls for output dimension C: high-C uncollapsed representations retain large
     #    adj_orthogonal_var_frac & orthogonal_pr even when raw R^2(m0->phi) is elevated.
     is_collapsed = (
@@ -930,7 +931,7 @@ class RepresentationAdapter:
     n_irls : int, default=5
         Number of vectorized Pseudo-Huber IRLS iterations (binary & multiclass).
     meta_eta : float, optional
-        SafeBayes tempering learning rate for Discounted Fixed-Share aggregation.
+        Fixed tempering learning rate for Discounted Fixed-Share aggregation.
         Defaults to ``0.45`` when linear residual experts are enabled, else ``0.15``.
     meta_forgetting : float, optional
         Per-sample exponential discounting factor in meta-weight updates.
@@ -1232,7 +1233,7 @@ class RepresentationAdapter:
         y: np.ndarray,
         update_var_ema: bool = True,
     ) -> np.ndarray:
-        """Compute per-row per-expert score matrix of shape (m, n_exp) for SafeBayes updates."""
+        """Compute per-row per-expert score matrix of shape (m, n_exp) for tempered Fixed-Share updates."""
         n_exp = len(self.experts)
         m = len(y)
         if m == 0:
@@ -1459,15 +1460,16 @@ class RepresentationAdapter:
         replay_meta: bool = True,
         exact_interleaved: bool = True,
     ) -> int:
-        """Exact O(W) selective unlearning of specific sample IDs.
+        """Selective unlearning of specific sample IDs from the adapter memory.
 
         Removes all target rows from memory, refits global recalibrators and Scale 2
         linear semantic residuals from scratch on surviving rows, and (when
-        ``replay_meta=True``) replays SafeBayes meta-weights strictly over surviving
-        rows. When ``exact_interleaved=True``, any surviving batches scored *after* an
-        evicted batch also have their causal prefix states (global recalibrators, Scale 2
-        linear residuals, and prequential ``_meta_scores``) recomputed cleanly so
-        delayed/interleaved unlearning matches a clean oracle bit-exactly (``< 1e-10``).
+        ``replay_meta=True``) replays tempered Fixed-Share meta-weights strictly over
+        surviving rows. When ``exact_interleaved=True``, any surviving batches scored
+        *after* an evicted batch have their causal prefix states recomputed cleanly at
+        ``O(B_post * W)`` worst-case replay cost. Bit-exact equivalence with a never-seen
+        reference holds only while the sliding window has not wrapped (evicted rows have
+        not displaced older surviving rows; see ``review/reviewer-reply.md`` §1).
         """
         if (
             self._alive is None
@@ -1797,7 +1799,7 @@ class RepresentationAdapter:
         expert_preds: np.ndarray | None = None,
         update_meta: bool = True,
     ) -> np.ndarray:
-        """Ingest newly observed labeled rows into memory and update SafeBayes meta-weights.
+        """Ingest newly observed labeled rows into memory and update tempered Fixed-Share weights.
 
         Returns the assigned ``sample_ids`` array (which can later be passed to ``evict``).
         """
@@ -1848,5 +1850,5 @@ class RepresentationAdapter:
         return ids
 
     def report_weights(self) -> dict[str, float]:
-        """Return a mapping of expert name -> current SafeBayes probability weight."""
+        """Return a mapping of expert name -> current tempered Fixed-Share probability weight."""
         return {spec.name: float(w) for spec, w in zip(self.experts, self.expert_weights_)}

@@ -1,142 +1,80 @@
-# Research Opportunities, ROI Triage, and Preregistered Kill-Test Plan
+# Immediate Next Steps, Research Opportunities, and ROI Triage
 
-**Status:** Active Strategic Roadmap (Post-Audit Synthesis)  
-**Scope:** Identifies which directions in `residual-memory-adapter` have genuine scientific or publication ROI, which directions should be retired, and the exact 2-week kill-test required before committing to a major paper.
-
----
-
-## 1. Honest Triage: What Failed vs. What Survives Scrutiny
-
-An independent technical audit of `main` and PRs #20–#22 established that several original theses in this repository **do not hold up** and should not be pushed toward submission:
-
-- **Retired — GBDT classification "residual memory" headline:** On the 8 classification development streams, removing all 7 residual experts (including the tree-leaf kernel) moves mean LogLoss by only `+1.5%` (`0.3283 -> 0.3332`). Roughly `70%` of the headline improvement over bare frozen LightGBM is 2-parameter online Platt recalibration, and plain sliding-window kNN recovers `79%–108%` of the remaining gain on Covertype and Insects.
-- **Retired — "Universal 7/7 dominance" across all modalities:** Contradicted by the repository's own tables (e.g., `OnlineLin_lr3e-2` and `kNN-LM` beat 2-scale U-RMA on CLIP Office-Home; `Anchored-SW TabPFN` beats U-RMA on 5/8 TFM streams; `Online LoRA + Replay` wins CLIP CIFAR-100-C pixel corruptions by `+12.1 pp`).
-- **Retired — Post-hoc "Decision-Axis Collapse Law" framing:** Rests on 7 table rows from 4 models with overlapping statistics and zero out-of-sample preregistered validation. Calling it a "law" is unsustainable.
-- **Retired — TabPFN-specific residual memory paper:** Crowded by Wang et al. (*"The Anatomy and Boundary of Adaptation under Temporal Tabular Shift"*, arXiv:2609.12136, Sept 2026) and recent context-refresh studies (arXiv:2610.05352), on a stronger industrial benchmark (TabReD).
-- **Retired — PR #20/#22 decision-model draft as currently written:** Missing runner code for its flagship Laya benchmark, relies on synthetic 85% flips and logistic-regression proxies, and omits that `NoEarlyStop` (`44.68%`) beats every adaptive early-stopping policy.
-
-**What genuinely survives scrutiny — and points to real opportunities:**
-1. **Frozen-backbone neural adaptation vs. Online LoRA** under realistic operational constraints (no oracle LR sweeps, source retention, VRAM/multi-tenant serving, delayed feedback, exact unlearning).
-2. **Neural Collapse / layer-depth trade-offs** as a *falsifiable scientific hypothesis* (not a post-hoc law) governing when frozen-feature adapters succeed or fail relative to backbone fine-tuning.
-3. **Agentic "System 1.5" decision models (routers, verifiers, guardrails)** as an operationally compelling, less-crowded systems setting — *if* rebuilt from scratch on real benchmarks where adaptation beats trivial policies.
-4. **Frozen tabular regression residuals (+1% to +16%, median ~5% RMSE over recalibration)** and a **diagnostic empirical paper** quantifying how much of frozen tabular drift adaptation is simple online recalibration.
+**Status:** Active Post-Audit Roadmap (synced with PR #29 [`review/peer-review-tabular.md`](../review/peer-review-tabular.md), [`review/reviewer-reply.md`](../review/reviewer-reply.md), and the live RTX 3090 Threat-1 audit [`review/peer-review-pr24-blackbox.md`](../review/peer-review-pr24-blackbox.md))  
+**Scope:** Replaces pre-audit hypotheses with concrete, immediately executable next steps grounded in verified evidence, separating what survived scrutiny from what is retired.
 
 ---
 
-## 2. Ranked Research Opportunities
+## 1. Honest Triage After PR #29 and the Live RTX 3090 Audit
 
-### Opportunity 1 (Highest Ceiling — Main-Track Paper Candidate): Zero-Backprop Frozen-Representation Adaptation vs. Online LoRA
+### Retired Directions (Do Not Invest Further)
+- **Retired — 11-expert Pseudo-Huber IRLS `RepresentationAdapter` ("U-RMA") as a neural method paper:** Live RTX 3090 reruns ([`review/peer-review-pr24-blackbox.md`](../review/peer-review-pr24-blackbox.md)) triggered Threat 1 across all 9 audited neural benchmarks (`CLIP` Office-Home/S20/C100-C, `ToxicBERT` internal & `BGE-33M`, `Qwen2.5-3B` CivilComments clean & 15% noise + FinTwit, `FinBERT` internal & `BGE-33M`). Once a simple convex linear sidecar `z = a * m0 + phi @ W + b` gets a learnable temperature `a`, `URMA_Default` has **0 statistically significant target-NLL wins** and loses significantly on `CLIP` (3/3), `ToxicBERT BGE-33M`, `Qwen2.5-3B` 15% label noise, `Qwen2.5-3B` FinTwit, and `FinBERT` FinTwit.
+- **Retired — PR #24 Spike B2 ("Ridge-Anchor Trap KILLED 5/5"):** Proven to be an artifact of freezing `a = 1.0` (`spike_b2_clean.py` line 134).
+- **Retired — GBDT classification "residual memory" headline:** ~70% of the headline LogLoss drop over frozen LightGBM is 2-parameter online Platt recalibration, and removing all 7 tree-leaf residual experts moves 8-stream mean LogLoss by only `+1.5%` (`0.3283 -> 0.3332`).
+- **Retired — PR #20/#22/#25 `Laya` early-stopping & "System 1.5" draft:** `NoEarlyStop` (`44.68%`) beats all adaptive early-stopping policies, PR #25 independently killed `Laya` (`N8`), and earlier trajectories lacked committed runner code.
+- **Retired — Post-hoc "Decision-Axis Collapse Law" framing:** Rested on 7 rows from 4 models (and later 2 guardrail models in PR #25); calling it a "law" is unsustainable without preregistered validation across $\sim 10$ unseen models.
+- **Retired — TabPFN-specific residual memory paper:** Crowded by Wang et al. (arXiv:2609.12136, Sept 2026) and context-refresh studies (arXiv:2610.05352) on TabReD, while `Anchored-SW` already beat U-RMA on 5/8 streams.
+- **Retired — Strawman comparisons:** Never compare against gradient-ascent unlearning (compare against checkpoint replay / SISA / S3T at equal exactness), never claim LoRA breaks multi-tenant serving (cite S-LoRA / Punica / vLLM multi-LoRA), and never headline NLL gains against a miscalibrated zero-shot model (`2.99` vs. constant base rate `0.269`).
 
-#### Why This Problem Matters
-In production LLM, VLM, and encoder deployments (quantized 4-bit/8-bit weights, vLLM/TensorRT-LLM serving, hosted APIs, multi-tenant inference), **Online LoRA / continual fine-tuning faces real structural barriers**:
-- **Optimization stability cliffs without oracle LR tuning:** In a live non-stationary stream, practitioners do not get an oracle 5-LR sweep over future data. In the repository's own CLIP logs (`benchmarks/foundation/vlm/README.md`), moving `OnlineLoRA` just 3× above `lr=1e-3` (`lr=3e-3`) collapses accuracy to `58.03%` (Office-Home), `1.44%` (CIFAR-100-C), and `3.03%` (S20).
-- **Source-domain forgetting even with replay:** On `FinBERT -> FinTwit`, reaching ~80% shifted accuracy costs `Online LoRA` `-10.9` to `-11.3 pp` on native formal news (`0.8927 -> 0.7833`), and `ER-LoRA` with a 512-sample replay buffer still loses `-9.3 pp`.
-- **Serving & governance cost:** Backpropagation requires `2x–3x` GPU VRAM (`7.0 GB` vs. `3.1 GB` on Qwen2.5-1.5B), breaks shared multi-tenant batching, and cannot cleanly unlearn poisoned/revoked batches (gradient-ascent unlearning collapsed to `2.0%` after 1,000 poisoned rows in the CLIP stress test).
-
-#### The Clean Scientific Boundary Hypothesis
-Rather than claiming universal dominance, frame a sharp, falsifiable dichotomy:
-- **Representation / perceptual shift** (where mutual information $I(\phi(X); Y)$ drops upstream, e.g., severe pixel corruptions on CIFAR-100-C or attention-level shifts): **backbone mutation (Online LoRA / TTT) is strictly necessary.**
-- **Decision-boundary / concept / calibration / slice shift** (where $\phi(X)$ preserves separability and only $P_t(Y \mid \phi(X))$ shifts): **frozen-representation convex/residual adaptation can match or Pareto-dominate realistic (causally tuned) Online LoRA** with zero backprop, bounded forgetting, multi-tenant isolation, and exact window-level unlearning.
-
-#### Two Lethal Threats That Must Be Tested Honestly First
-Before investing months in this paper, two serious failure modes must be confronted head-on:
-1. **The Anchored-Ridge Simplification Threat:** Once a frozen-anchored, recency-weighted Ridge-Logistic/Softmax residual (`m_0(x) + W phi(x)`) is given the *exact same* pre-pooler features $\phi(x)$ as RMA — which is strictly convex, LR-free, zero-backprop, fast (`~20 ms/batch`), and exact-unlearnable on a window via refitting — it may capture **95–100%** of 11-expert RMA's gains on real neural streams. Note that even on CLIP CIFAR-100 S20 (`benchmarks/foundation/vlm/README.md`), 1-step IRLS (`58.94%`) beat 5-step Pseudo-Huber IRLS (`58.66%`) overall and trailed by only `1.57 pp` on Shifted-20 test (`17.54%` vs `19.11%`).
-   - *Strategic takeaway:* **Do not defend dead complexity.** If a simple frozen-anchored convex ridge residual (or a minimal 3–4 expert variant) beats or ties the full 11-expert bank, **make simplicity the centerpiece** (e.g., an *"Embarrassingly Simple Frozen Residual vs. Online LoRA"* / boundaries paper).
-2. **The Real vs. Synthetic Localized Shift Threat:** Almost every win of localized residual memory over linear heads in the repository so far (`$` cashtag flip on FinBERT, CIFAR-100 S20 swap, OpenSWE 85% cluster flip) is **synthetic**. We do not yet have verified proof that localized nonparametric residual memory beats a fair frozen-anchored Ridge linear residual + TDA (CVPR 2024) on *real, non-synthetic* shifts.
+### What Actually Survives Scrutiny
+1. **Tabular regression residuals + online recalibration diagnostic (`peer-review-tabular.md`):** On the 7 tabular regression development streams, local residual experts add a **1%–16% (median 4.9%) RMSE reduction** over online global recalibration and a **median 3.7% RMSE reduction** over periodic all-data retraining plus recalibration — and held on Bike Sharing under weekly-delay lag features (`review/scripts/bike_lag_check.py`). Paired with `BinaryLossBudget` / `FrozenAdaptiveMixture` (Lean 4 proved $\ln 2$ excess cap) and the negative held-out audits, this is the **strongest, cleanest evidence in the repository today**.
+2. **Decoupled black-box sidecar *paradigm* `(m0, phi_ext)` using a simple convex calibrated linear head (`a * m0 + phi_ext @ W + b`):** On `Qwen2.5-3B`, fusing black-box verbalizer logits `m0` with a 33M external embedder `phi_BGE` significantly beats `Global_Recal`, `Linear_PhiOnly` (FinTwit), and causally recalibrated `RAG-ICL` at zero extra LLM prompt tokens — **and** a stateless convex linear sidecar (`a * m0 + phi @ W + b`) naturally gives true $O(W)$ exact window refit without meta-weight contamination, with `l2_reg` directly tracing the adaptation–retention Pareto frontier. *(Must still be validated on untouched real-timestamp streams against RAIL/RanPAC/OCRR/kNNGuard.)*
 
 ---
 
-### Opportunity 2 (Mechanistic & Theory-Backed Angle): Neural Collapse, Layer-Depth Selection, and Shift Diagnosis
+## 2. Immediate Next Steps (Next 2–3 Weeks, In Priority Order)
 
-#### The Reframed Hypothesis (Demoting the "Law")
-Drop the claim of a "Decision-Axis Collapse Law." Instead, investigate a well-grounded, falsifiable mechanistic question connecting **Neural Collapse** (Papyan, Han, & Donoho, PNAS 2020) to **frozen-backbone continual adaptation**:
-- Supervised classification bottlenecks (`pooler` / final layers) compress intra-class variation onto the subspace spanned by the original classifier weights, leaving little orthogonal variance to repair localized or non-monotone shifts.
-- Earlier/pre-bottleneck layers preserve higher effective rank and orthogonal variance at the cost of lower zero-shot linear separability, creating a **layer-depth trade-off** for frozen-representation adapters.
-- **High-leverage extension (Fast-Loop / Slow-Loop Handoff):** Can comparing frozen-adapter residual error across intermediate vs. final layers (or monitoring residual error saturation) *diagnose online* whether an incoming shift is a boundary shift (fixable zero-backprop) vs. a representation shift (triggering offline LoRA / retraining)?
+Do these **before** drafting or revising any paper manuscript. Every item has an explicit pass/kill gate.
 
-#### What Makes This Publishable
-- **Preregistration:** Compute geometric invariants (`PR(phi_l)`, `R^2(m0 -> phi_l)`, anisotropy) on **new, unseen backbones** (e.g., `DeBERTa-v3`, `Llama-3.2-3B`, `SigLIP`, `DINOv2`) and **register the predicted optimal tap layer before running adaptation**.
-- Compare across all frozen adapters (Anchored Ridge, kNN-LM, TDA, Minimal RMA) so the geometric finding is paradigm-general rather than specific to one heuristic.
+### Step 1 (Highest Priority — Decides the Tabular Paper): Held-Out Tabular Regression Confirmation (`peer-review-tabular.md` #1–#3)
+1. **Run $\ge 8$ untouched real-timestamp regression streams** (e.g., **TabReD** regression splits, never used in development) comparing:
+   - `Frozen GBDT`, `Constant_BaseRate`, `Global_Recal` (fast + slow), `Retrain + Global_Recal` (all-data refit + online recalibration), `3-Expert RMA` (frozen + recal + 1 residual expert), and `Full RMA` (+ `regression_mixture="gram"`).
+2. **Add per-station lag features + online ridge forecaster** on `Toulouse_Bikes` and `UK_Air_Quality_PM10` (matching `review/scripts/bike_lag_check.py`), and explain why same-information ridge won the held-out Beijing PM2.5 / ETT sensor audit.
+3. **Add paired block-bootstrap 95% CIs within every stream and a cross-stream sign/rank test** (counting each dataset once, never tripling counts across LightGBM/CatBoost/XGBoost).
+   - **Pass gate:** Paired block-bootstrap CIs exclude zero on a majority of unseen TabReD streams with median gain $\ge 3\%$ over `Retrain + Global_Recal`.
+   - **Kill gate:** Gains shrink to noise on held-out timestamps (as on the sensor audit) → publish the honest diagnostic + negative-results paper without claiming a general regression win.
 
----
+### Step 2 (Immediate Library Safety & Simplification — 2–3 Days)
+1. **Make `lag_anchor="frozen"` the default in `ResidualMemoryAdapter` (`online.py`)** (or remove the neutral-anchor lag-tempering heuristic that caused the `17×` LogLoss blowup on European card fraud), then rerun card fraud and BankSim to confirm zero material regressions vs. frozen.
+2. **Expose a clean, standalone `CalibratedLinearSidecar` (`z = a * m0 + phi @ W + b`)** in `src/residual_memory_adapter/` (with optional causal Hedge over `(half_life, l2_reg)` and exact stateless $O(W)$ window eviction), reflecting what actually won the RTX 3090 audit.
+3. **Test a 3-expert tabular regression configuration** (frozen, 1 recalibrator, 1 residual expert) against the 12-expert bank on held-out streams (`peer-review-tabular.md` #4) and prune dead experts if the 3-expert version matches.
+4. **Update the tabular regression benchmark suite** to replace the handicapped 4k-window `Wt-Retrain` baseline with all-data `Retrain + Global_Recal` (`peer-review-tabular.md` #7).
 
-### Opportunity 3 (Systems / Agentic Track — High Potential, Zero Current Proof): "System 1.5" Adaptation for Frozen Routers, Verifiers, and Guardrails
-
-#### Why This Niche Is Structurally Attractive
-Generic image/text benchmarks are heavily crowded by TTA, TDA, kNN-LM, and PEFT papers. By contrast, **fast frozen System-1 decision models inside agentic stacks** (LLM routers, coding-agent patch verifiers, safety guardrails, triage classifiers) operate under four simultaneous constraints where Online LoRA is genuinely awkward:
-1. **Multi-tenant / multi-repo isolation** on a single shared frozen checkpoint (cannot fine-tune a 400M–7B model separately per customer or repo).
-2. **Delayed verification** (CI / Docker test suites settle minutes later; human moderation settles hours later).
-3. **Selective bandit censoring** (escalating to System 2 censors the cheap arm's outcome; early-stopping censors later steps).
-4. **Hard worst-case loss governance** (`BinaryLossBudget` / `FrozenAdaptiveMixture` anytime-valid excess log-loss ceiling).
-
-#### Hard Prerequisites Before Pursuing
-PR #20/#22 cannot be salvaged by editing prose; this track must be **rebuilt from zero**:
-- Fully reproducible, committed runner scripts and executed notebooks for every table.
-- Real benchmarks (e.g., chronological `arena-human-preference-140k`, real multi-arm `RouterBench`, real verifier streams) where an adaptive policy **strictly beats trivial baselines** (`NoEarlyStop`, always-escalate, constant base rate) on real net decision utility.
-- Solve pessimistic-router bandit starvation cleanly (e.g., pairing `theory/RMA/Acquisition.lean` gain pricing with `BinaryLossBudget` audit-budgeted exploration) rather than relying on synthetic cluster flips.
+### Step 3 (Decides Whether a Neural Black-Box Sidecar Paper Exists — 1–2 Weeks)
+Test the **simplified** calibrated linear sidecar (`a * m0 + phi_ext @ W + b`) + `Calibrated_kNN_Sidecar` on **untouched real-timestamp streams** (zero synthetic relabeling, zero template wrapping):
+1. **Benchmarks:** `JailbreaksOverTime` (arXiv:2504.19440), `Wild-Time` (Yao et al., NeurIPS 2022), `Amazon Reviews 2023` chronological splits, and `CaMiT` (NeurIPS 2025 D&B), evaluated under **realistic label delay** (Csaba et al., NeurIPS 2024: $D \in \{0, 5, 20\}$ batches).
+2. **Fair comparators (same causal tuning rule for all):** `Constant_BaseRate`, `Global_Recal`, `Linear_PhiOnly`, `CalibratedLinearSidecar`, `CalibratedKNNSidecar`, **RAIL** (NeurIPS 2024) / **RanPAC** (NeurIPS 2023) / **OCRR** & **kNNGuard** (2026), recalibrated `RAG-ICL`, and (where weights are accessible) causally tuned **S-LoRA / ER-LoRA** + **checkpoint-replay unlearning (SISA / S3T)** at equal exactness.
+3. **Pass gate:** `CalibratedLinearSidecar` beats `Global_Recal`, `Linear_PhiOnly`, and recalibrated `RAG-ICL` with paired block-bootstrap 95% CIs excluding zero across a majority of untouched chronological streams, while matching or Pareto-dominating causally tuned LoRA on retention, latency, and exact window refit cost.
+4. **Kill gate:** On real chronological text/multimodal shifts, either `Global_Recal` / `Linear_PhiOnly` matches the sidecar, or causally tuned S-LoRA with checkpoint replay dominates cleanly → retire the neural paper track and focus on Opportunity 1 (Tabular) and Opportunity 3 (Software).
 
 ---
 
-### Opportunity 4 (Honest, Low-Risk Salvage Track — TMLR / DMLR / Workshop): "How Much of Drift Adaptation for a Frozen Tabular Model Is Online Recalibration?"
+## 3. Ranked Research Opportunities & Dispassionate ROI Matrix
 
-#### The Core Contribution
-Turn Step 1's most concrete empirical finding into a clean, practitioner-valuable diagnostic paper:
-- Across standard tabular streaming benchmarks, a **2-parameter online recalibrator** (online Platt / affine scaling; Gupta & Ramdas, ICML 2023) recovers ~70% (`51%–95%`) of the gain usually credited to complex drift adaptation.
-- On classic UCI classification streams, base-model-free recency kNN (SAM-kNN) recovers most of the rest, and `covertype` drift is largely a file-ordering artifact.
-- On **regression**, localized residual correction delivers a real `1%–16%` (median `~5%`) RMSE improvement over recalibration — which must be tested fairly against lagged-feature forecasting models and on **TabReD** (industrial timestamps).
-- **Include the negative results as first-class findings:** fraud queues (where naive lag tempering blew up 17×), sensor networks (where same-information ridge won), market direction (where a training-period constant won 8/8), and early-label acquisition (where buying labels cost more than errors avoided).
+### Opportunity 1 (Strongest Evidence Today — Recommended Primary Target): Tabular Recalibration, Regression Residuals, and Loss-Budget Diagnostic Paper
+- **Target venue:** **TMLR** or **DMLR** (venues that value empirical rigor, careful ablations, and negative results over novelty theater).
+- **Core thesis:**
+  1. ~70% of frozen tabular classification drift gains come from 2-parameter online Platt recalibration (positioned cleanly against Gupta & Ramdas, ICML 2023, and SAM-kNN, Losing et al. 2016).
+  2. Where local residual correction *genuinely* adds value: temporal regression streams with short-term structure (`+1%–16%`, median `3.7%` vs. retrained+recalibrated on dev streams — contingent on Step 1 TabReD confirmation; positioned against Local Linear Forests and MoDeVa 2.0 `residual_gnw`).
+  3. Where adaptation fails (first-class negative results): held-out fraud queues (`17×` lag-tempering trap and `lag_anchor="frozen"` fix), peer sensor networks (same-information ridge wins), financial direction (training constant wins 8/8), and value-of-information acquisition.
+  4. `FrozenAdaptiveMixture` and `BinaryLossBudget` (Lean 4 proved $\ln 2$ cumulative excess log-loss cap) as the operational safety mechanism when deployment cannot trust unconstrained adaptation.
 
----
+### Opportunity 2 (High Upside, Unconfirmed on Untouched Chronological Data): "Embarrassingly Simple" Black-Box Logit Sidecars (`a * m0 + phi_ext @ W + b`)
+- **Target venue:** **ICML / NeurIPS / ICLR / MLSys / COLM** *(only if Step 3 passes on untouched real-timestamp streams)*.
+- **Core thesis (pivoted to simplicity after Threat 1):** For black-box API / quantized / multi-tenant LLMs where hidden states and weights are inaccessible, a **15-line convex calibrated linear sidecar** combining black-box verbalizer logits `m0` with a frozen 33M external embedder `phi_ext` beats recalibrated `RAG-ICL`, `Global_Recal`, and `phi_ext`-only at zero extra prompt tokens, traces the adaptation–retention frontier via a single `l2_reg` knob, handles 15% label noise better than kNN or IRLS, and supports genuine $O(W)$ exact window eviction via stateless convex refit.
+- **Hard requirement:** Must differentiate clearly from RAIL (NeurIPS 2024), OCRR (2026), and kNNGuard (2026) on **real chronological streams with label delay**.
 
-### Opportunity 5 (Software Artifact): Lean, Honest Library Wrapper
+### Opportunity 3 (Solid Secondary Output): Lean, Honest Open-Source Library & Software Note
+- **Target venue:** **JMLR MLOSS** or **JOSS** (after Step 2 cleanup).
+- **Scope:** Clean CPU library for wrapping frozen GBDTs (`ResidualMemoryAdapter`, `FrozenAdaptiveMixture`, `BinaryLossBudget` with Lean 4 CI checks) plus the pared-down `CalibratedLinearSidecar` for `(m0, phi)` predictors, with honest documentation of exact eviction boundaries and latency.
 
-Regardless of which paper track succeeds, the Python package itself is already clean, well-tested, deterministic, and usable for LightGBM / CatBoost / XGBoost / generic `(phi, m0)` wrappers. Worthwhile engineering cleanups:
-- Simplify default expert banks (3–4 justified experts instead of 10–12) once ablations confirm what survives on held-out data.
-- Fix or remove the unstable lag-tempering variance heuristic (which caused the 17× fraud regression).
-- Align `online.py` eviction semantics clearly (or add optional causal prefix replay / document its exact scope).
-- Expose a clean standalone **Frozen-Anchored Ridge Residual** mode alongside the mixed adapter.
+### Opportunity 4 (Optional Mechanistic Follow-Up — Only If Preregistered at Scale): Representation Geometry & Layer-Depth Selection
+- Only pursue if preregistered on an immutable commit hash across **$\sim 10$ unseen pretrained backbones** (`DeBERTa-v3`, `Llama-3.2`, `SigLIP`, `DINOv2`, etc.) and shown to beat a trivial **200-label linear probe across layers** ([`review/reviewer-reply.md`](../review/reviewer-reply.md) §5).
 
----
-
-## 3. Dispassionate ROI Matrix
-
-| Path | Target Venue | Est. Acceptance Odds | Effort | Scientific / Strategic ROI |
+| Path | Target Venue | Est. Acceptance Odds | Effort | Recommendation |
 | :--- | :--- | :---: | :---: | :--- |
-| **Do Not Pursue:** Polish current GBDT or "Universal 4-Paradigm RMA" drafts | NeurIPS / ICML / KDD | `< 5%` | High | **Negative ROI.** Sunk-cost trap; contradictions are immediately visible to reviewers. |
-| **Opportunity 4:** Tabular Recalibration & Negative-Results Diagnostic Paper (on TabReD + real timestamps) | TMLR / DMLR / Workshop | `65%–75%` | Low–Med (2–3 wks) | **Positive, modest ROI.** Honest, useful, low risk; not a headline flagship paper. |
-| **Opportunity 1 + 2:** Frozen-Representation Convex/Residual Adaptation vs. Online LoRA + Preregistered Layer-Depth Analysis | NeurIPS / ICML / ICLR / MLSys | `35%–50%` *(if Kill-Test passes)* | Med–High (4–8 wks + GPU) | **Highest ROI — best shot at a major paper.** Succeeds only if we let the *simplest* winning method win and run fair, multi-seed, non-synthetic benchmarks. |
-| **Opportunity 3:** System 1.5 Decision Models (Bandit + Delay + Multi-Tenant Routers/Verifiers) | MLSys / COLM | `30%–45%` *(after full rebuild)* | High (6–10 wks) | **High upside, currently unverified.** High risk until a real task beats trivial baselines reproducibly. |
-| **Opportunity 5:** Pared-down Software Note / Package | JMLR MLOSS / JOSS | `70%+` | Low (1–2 wks) | **Solid secondary output** once claims match code exactly. |
-
----
-
-## 4. The 2-Week Preregistered Go/No-Go Kill-Test Protocol
-
-**Rule:** Do **not** draft a new paper until these three focused experiments run with committed scripts, complete logs, 3+ seeds, and block-bootstrap confidence intervals.
-
-### Kill-Test 1 — Anchored-Ridge & TDA vs. Causal & Oracle Online LoRA (Days 1–5)
-- **Datasets (all real, non-synthetic shifts):**
-  1. `FinBERT -> FinTwit` (natural domain shift) + `Auditor` source retention
-  2. `ToxicBERT -> CivilComments` (real moderation policy switch) + standard-policy retention
-  3. `Qwen2.5-1.5B` or `Llama-3.2-3B` on a chronological shift (e.g., `FinTwit` + `arena-human-preference-140k` or WildTime/TemporalWiki)
-  4. `CLIP ViT-B-32` on `Office-Home` + a second real vision shift (`DomainNet` / `FMoW` or `CLEAR`)
-- **Strict fairness constraints:**
-  - All frozen-feature methods receive **identical pre-pooler $\phi(x)$** (no `pooler` vs `cls` handicap).
-  - Run `Online LoRA` and `ER-LoRA` under **both**: (a) full untruncated oracle LR sweep (upper bound, extending past where loss is still falling), and (b) **realistic causal online LR selection** (no hindsight peeking).
-  - Include **all missing strong frozen baselines**: `Online Platt/Temp`, **`Frozen-Anchored Recency Ridge-Softmax` (standalone)**, `kNN-LM`, **`TDA` (CVPR 2024)**, and **`Minimal 3-Scale` (4 experts: Frozen, Global, Anchored Ridge, 1 Local Residual)**.
-  - Measure: target NLL & Acc/AUROC, source retention, peak VRAM, wall-clock ms/batch, delayed feedback (`D = 0, 5, 20` with LoRA at its *best* LR, not a crippled LR), and post-poisoning unlearning.
-- **Decision Gates:**
-  - **GO (Method + Analysis Paper):** `Minimal 3-Scale` beats standalone `Anchored Ridge` by a statistically significant margin on real shifts *and* Pareto-dominates realistic `Online LoRA` on retention/stability/VRAM/unlearning.
-  - **PIVOT TO SIMPLICITY (High-Impact Analysis / Simple-Baseline Paper):** Standalone `Frozen-Anchored Ridge` ties or beats `Minimal 3-Scale` *and* matches/Pareto-dominates realistic `Online LoRA` across concept-shift benchmarks. Retire the 11-expert RMA framing and publish the cleaner, stronger result.
-  - **KILL Opportunity 1:** Causally tuned `Online LoRA / ER-LoRA` (with simple regularization/replay) cleanly beats all frozen-feature methods on accuracy, retention, and stability without collapsing. Fall back to Opportunity 4 (Tabular Recalibration paper) or Opportunity 5 (software note).
-
-### Kill-Test 2 — Preregistered Layer-Depth & Shift-Type Diagnostic (Days 6–8)
-- Select 3 **new** pretrained backbones not previously inspected (`DeBERTa-v3`, `Llama-3.2-3B`, `SigLIP` or `DINOv2`).
-- Compute geometric statistics (`PR(phi_l)`, `R^2(m0 -> phi_l)`, pairwise cosine spread) across layers $l \in \{L/2, \dots, L-1, \text{pooler}\}$ on unlabeled/source data and **commit the predicted best layer ranking before running any adaptation script**.
-- Evaluate adaptation gain by layer across all frozen baselines and test whether layer-wise residual error predicts when backbone LoRA beats frozen adaptation.
-- **Decision Gate:** Only include the representation-geometry analysis as a main contribution if the preregistered ranking correlates positively with actual adaptation gains across unseen backbones (Spearman $\rho > 0.6$, reported honestly either way).
-
-### Kill-Test 3 — Exact Unlearning Scaling & Stateless Alternative Audit (Days 9–10)
-- Benchmark `RepresentationAdapter.evict(exact_interleaved=True)` at `W = 5,000` when poisoned rows sit at **batch 1** (worst-case $O(B_{\text{post}} \cdot W)$ prefix replay) across binary, multiclass ($C=65$), and 3-scale modes.
-- Compare latency and exactness directly against **stateless convex window refit** (Anchored Ridge alone, which has zero meta-weight history contamination and true $O(W)$ exact eviction).
-- **Decision Gate:** Report true worst-case complexity and wall-clock latency; never claim "$O(W)$ bit-exact interleaved unlearning" for a prefix-replaying stateful mixer.
+| **Do Not Pursue:** PR #24 / v0.5–v0.6 U-RMA draft, Spike B2, `Laya`, or "Universal 4-Paradigm" drafts | NeurIPS / ICML / ICLR | `< 5%` | High | **Stop.** Contradicted by live RTX 3090 audit and PR #29. |
+| **Opportunity 1:** Tabular Recalibration, Regression Residuals & Loss-Budget Diagnostic Paper *(after Step 1 TabReD confirmation)* | TMLR / DMLR | `65%–80%` | Med (2–3 wks) | **Primary immediate track.** Strongest existing evidence; lowest risk. |
+| **Opportunity 2:** Simple Black-Box Logit Sidecar (`a * m0 + phi_ext @ W + b`) *(only if Step 3 passes on untouched chronological streams)* | NeurIPS / ICML / MLSys / COLM | `35%–55%` *(if Step 3 passes)* | Med–High (4–6 wks) | **Pivot to simplicity.** Drop 11-expert U-RMA framing; run Step 3 kill-test first. |
+| **Opportunity 3:** Pared-down Library + Lean-Verified Budget Wrapper | JMLR MLOSS / JOSS | `70%+` | Low (1–2 wks) | **Execute Step 2 now** regardless of paper track. |
+| **Opportunity 4:** Preregistered Layer-Depth Diagnostic ($\sim 10$ unseen models) | Workshop / Track | `25%–40%` | Med | **Defer** unless it beats a 200-label probe. |

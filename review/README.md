@@ -12,8 +12,9 @@ Read in this order.
 | [`author-response.md`](author-response.md) | The author's rebuttal and proposed way forward. | — |
 | [`reviewer-reply.md`](reviewer-reply.md) | The reviewer's reply: an assessment of the proposed "frozen adaptation against online LoRA" paper, with a literature check. | `main` at `22c0eb3` |
 | [`peer-review-tabular.md`](peer-review-tabular.md) | A forward-looking peer review of the tabular core: what is promising, and what needs more work, ranked. | `main` at `d24d492` |
+| [`peer-review-pr24-blackbox.md`](peer-review-pr24-blackbox.md) | Peer review and live RTX 3090 rerun audit of PR #24's black-box sidecar, Spike B2, and Scrutiny Gauntlets, cross-checked against PR #29. | `main` at `8400f4e` |
 
-The documents are dated snapshots. Later ones correct earlier ones where the repository changed or a new run changed the assessment, and say so. The most important such change: `peer-review-tabular.md` finds the regression result stronger than the first report suggested.
+The documents are dated snapshots. Later ones correct earlier ones where the repository changed or a new run changed the assessment, and say so. The two most important updates: `peer-review-tabular.md` finds the tabular regression result stronger than the first report suggested, while `peer-review-pr24-blackbox.md` runs live GPU Threat-1 kill-tests showing that PR #24's Spike B2 claim was an artifact of freezing a unit anchor slope and that a simple calibrated linear sidecar (`a * m0 + phi @ W + b`) ties or beats 11-expert `RepresentationAdapter` across all 9 audited neural benchmarks.
 
 ## Reviewer reruns
 
@@ -29,17 +30,22 @@ Each script states its protocol and which settings were fixed before running. Ou
 | [`scripts/covertype_order_check.py`](scripts/covertype_order_check.py) | Is the covertype "drift" the file's row order? | `covertype_order.txt` |
 | [`scripts/evict_check.py`](scripts/evict_check.py) | Tabular adapter: does eviction restore a never-poisoned model's predictions? | `evict_check.txt` |
 | [`scripts/evict_universal_check.py`](scripts/evict_universal_check.py) | Representation adapter: the same, after the replay fix, with its cost. | `evict_universal_ABCD.txt`, `evict_universal_E.txt` |
+| [`scripts/spike_b2_fair_linear_audit.py`](scripts/spike_b2_fair_linear_audit.py) | PR #24 Spike B2 (CLIP + ToxicBERT): does adding a learnable temperature `a` overturn "Ridge-Anchor Trap KILLED 5/5"? | `spike_b2_fair_linear_results.json` |
+| [`scripts/blackbox_sidecar_killtest.py`](scripts/blackbox_sidecar_killtest.py) | PR #24 Gauntlet 2 (`Qwen2.5-3B` + `FinBERT`): does 11-expert U-RMA beat a calibrated linear or kNN sidecar on identical `(m0, phi)` inputs? | `blackbox_sidecar_killtest_results.json` |
 
-To rerun one, install the package with the LightGBM and streaming extras. Most scripts take an output path as their first argument, and the multi-stream ones take stream names after it. The two eviction scripts print to the terminal.
+To rerun a tabular check, install the package with the LightGBM and streaming extras. To rerun the two GPU audits (`spike_b2_fair_linear_audit.py`, `blackbox_sidecar_killtest.py`), install PyTorch with CUDA plus `transformers`, `datasets`, `scipy`, and `scikit-learn`. Most scripts take an output path as their first argument, and the multi-stream ones take stream names (or `--suite qwen|finbert`) after it.
 
 ```sh
 pip install -e ".[lgbm,streaming]"
 python review/scripts/bike_lag_check.py /tmp/bike_lag_results.json
 python review/scripts/regression_retrain_recal_check.py /tmp/regression.json bike_sharing_demand uk_air_quality_pm10
+python review/scripts/spike_b2_fair_linear_audit.py /tmp/spike_b2_fair.json
+python review/scripts/blackbox_sidecar_killtest.py --suite qwen --out /tmp/bb.json
+python review/scripts/blackbox_sidecar_killtest.py --suite finbert --out /tmp/bb.json
 ```
 
-The recorded outputs were produced on the tabular adapter at `c0ccd4c` and the representation adapter at `ae08271`. The tabular adapter's code at `d24d492` differs from `c0ccd4c` only in a docstring, and a spot check at `d24d492` (two regression streams and both eviction scripts) gave identical numbers. Every run is one seed.
+The tabular outputs were produced at `c0ccd4c` (spot-checked identical at `d24d492`), the eviction checks at `ae08271`, and the two GPU sidecar audits at `8400f4e` on a local RTX 3090 with paired block-bootstrap 95% CIs ($B=2000$).
 
 ## Limits
 
-Each document ends with its own limits section. In short: the GPU experiments were audited by reading and not rerun, literature dated after mid-2026 was checked by web search only, and all reruns use a single seed.
+Each document ends with its own limits section. In short: the tabular reruns are single-seed without within-stream bootstrap CIs; the two GPU reruns add paired block-bootstrap 95% CIs ($B=2000$) on PR #24's development datasets (`CLIP`, `ToxicBERT`, `Qwen2.5-3B`, `FinBERT`) but do not rerun `Online LoRA` / `S-LoRA` or untouched real-timestamp streams; and literature dated after mid-2026 was checked by web search only.

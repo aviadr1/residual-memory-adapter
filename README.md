@@ -31,14 +31,17 @@ An independent technical audit reviewed all tracks and documented substantial ba
 
 - **What the evidence supports**
   - `FrozenAdaptiveMixture` (immediate feedback) and `BinaryLossBudget` (arbitrary settlement order) enforce a proved $\ln 2$ cumulative binary log-loss excess cap against the frozen model, checked in Lean 4 and CI ([`theory/README.md`](theory/README.md)).
-  - On seven **regression development streams**, the [reviewer rerun](review/peer-review-tabular.md) found median RMSE reductions of 4.9% over frozen recalibration and 3.7% over retrained recalibration. On [eight new forecasting series](benchmarks/add-on/eight-series/README.md), full RMA won 4/8 against a matched global mixer (median reduction −0.29%).
+  - On [eight new forecasting series](benchmarks/add-on/eight-series/README.md), full RMA won 4/8 against a matched global mixer (median reduction −0.29%).
   - On [65,327 Olist checkouts](benchmarks/add-on/delivery-olist/README.md), replacing monthly refits with a frozen tree plus receipt-driven RMA increased RMSE by 3.61%. Adding RMA between refits showed no reliable RMSE improvement. A separate [exploratory pending-order adapter](benchmarks/add-on/delivery-pending-orders/README.md) reduced RMSE by 4.91% on monthly LightGBM and 4.85% on monthly CatBoost. Both runs used the same orders from one marketplace.
   - On [12 grid regions](benchmarks/add-on/grid-load-chronos/README.md), blending Chronos-3 with corrected operator forecasts improved median RMSE by 2.14% over Chronos-3 given the same input. The [second panel](paper/add-on-adaptation/draft.md#5-follow-up-tests) missed its replication target with 8 wins in 12 regions and an interval spanning zero. See the [forecast adapter examples](docs/forecast-adapters.md).
   - On [NYISO load forecasts](benchmarks/add-on/grid-load-nyiso/README.md), default RMA failed to improve on the frozen tree in 2025. A 13-weight correction reduced 2026 MAE by 17.73% against NYISO and used 21% of the CPU time of monthly tree refits. Its accuracy difference from the refits was inconclusive.
   - On [TabReD Cooking Time and Delivery ETA](benchmarks/add-on/order-duration-tabred/README.md), compact CatBoost came within 1% of the original benchmark leaders. Adding static RMA increased error.
   - On NYC flights, RMA + retraining improved fixed-capacity queue recall by `+3.9%` over global recalibration (below the locked `+10%` target, but positive with a 95% block CI excluding zero).
+- **Results on development data**
+  - On seven [regression development streams](review/peer-review-tabular.md), local residual experts reduced RMSE by 1.1% to 15.8% against frozen models with online recalibration (median 4.9%). The median reduction against periodic retraining plus recalibration was 3.7%.
 - **Where earlier claims overstated the evidence:**
   - On tabular **classification**, ~70% of the headline LogLoss reduction over bare frozen LightGBM is 2-parameter online Platt recalibration, and dropping all 7 tree-leaf residual experts changes 8-stream mean LogLoss by only `+1.5%` (`0.3283 -> 0.3332`).
+  - On foundation-model **black-box sidecars** (`CLIP`, `ToxicBERT`, `Qwen2.5-3B`, `FinBERT`), live RTX 3090 reruns with paired block-bootstrap 95% CIs ([`review/peer-review-pr24-blackbox.md`](review/peer-review-pr24-blackbox.md)) showed PR #24's Spike B2 claim was an artifact of freezing a unit slope (`1.0 * m0`): adding a learnable temperature (`a * m0 + phi @ W + b`) ties or beats 11-expert `RepresentationAdapter` on target NLL across all 9 audited neural benchmarks (while confirming that the `(m0, phi_ext)` sidecar paradigm itself beats recalibration, `phi`-only, and recalibrated `RAG-ICL` on development streams).
   - Most **held-out transfer audits** (European card fraud, BankSim, Beijing PM2.5 / ETT sensor outages, 8 market direction streams, UCI SECOM / Occupancy acquisition) were null or negative; default lag tempering caused a `17×` LogLoss regression on card fraud (`0.144` vs `0.0085`), later mitigated by opt-in `lag_anchor="frozen"`.
   - All manuscripts in [`paper/`](paper/) are **working drafts and not ready for submission**.
 
@@ -52,24 +55,25 @@ residual-memory-adapter/
 ├── tests/                         # Unit, wheel-example, held-out replay, and CI theory tests
 ├── examples/                      # Runnable LightGBM and CatBoost quickstarts
 ├── theory/                        # Lean 4 proofs + CI axiom & doc-wiring verification
+├── review/                        # Independent technical reviews, reviewer scripts & recorded reruns
 ├── docs/
 │   ├── README.md                  # Documentation index & epistemic map
 │   ├── standards-and-gaps.md      # Independent audit ledger & 10 mandatory standards
 │   ├── opportunities.md           # Post-audit research opportunities & kill-test plan
-│   ├── gram-regression.md         # Verified 5-stream regression-mixture technical note
+│   ├── gram-regression.md         # 5-stream Gram regression-mixture technical note
 │   └── archive/                   # Preserved v0.1–v0.6 research logs (superseded)
 ├── benchmarks/
 │   ├── README.md                  # Three-tier benchmark guide
 │   ├── add-on/                    # Adapter on top of a strong model, one folder per study
 │   ├── heldout/                   # Tier 1: Locked transfer audits (queues, early-signals, acquisition)
 │   ├── tabular/                   # Tier 2: Tabular dev & falsification suites (static, streaming, finance)
-│   └── foundation/                # Tier 3: Exploratory GPU suites (llm, vlm, tfm, decision-models)
+│   └── foundation/                # Tier 3: Exploratory GPU suites (llm, vlm, tfm, decision-models, scrutiny)
 ├── paper/                         # Working manuscript drafts by track (none submission-ready)
 ├── notebooks/                     # Colab walkthrough & decision-model notebook
 └── assets/                        # Brand graphics and benchmark figures
 ```
 
-See [`docs/README.md`](docs/README.md) for the complete map by verification tier.
+See [`docs/README.md`](docs/README.md) and [`review/README.md`](review/README.md) for the complete map by verification tier.
 
 ---
 
@@ -183,7 +187,7 @@ Each study puts an adapter on top of an already strong model. The [results table
 
 These streams were used during adapter design and are **development data**, not held-out tests. Key takeaways after the independent audit:
 
-- **Regression (7 development streams):** The [reviewer](review/peer-review-tabular.md) found that the bike-sharing gain persisted with lag features under weekly feedback. Air quality and Toulouse still need station-specific lags. The shuffled elevators control gives the adapter 4,000 extra labels. The optional [Gram mixer](docs/gram-regression.md) reduced mean RMSE by 0.82% and 1.31% at two seeds on five streams reserved only for evaluating that mixer.
+- **Regression (7 development streams):** The [reviewer](review/peer-review-tabular.md) found that the bike-sharing gain persisted with [lag features under weekly feedback](review/scripts/bike_lag_check.py). Air quality and Toulouse still need station-specific lags. The shuffled elevators control gives the adapter 4,000 extra labels. The optional [Gram mixer](docs/gram-regression.md) reduced mean RMSE by 0.82% and 1.31% at two seeds on five streams reserved only for evaluating that mixer.
 - **Classification (9 streams):** Bare frozen LightGBM loses to recent label frequency on 4/6 drifting streams; ~70% of the headline drop vs. frozen is 2-parameter online recalibration, and on `covertype` (UCI file-order artifact) and `insects`, plain 1,000-row sliding-window kNN recovers 79%–108% of the remaining gain. River `AMF` beats RMA on `covertype` (`0.2267` vs `0.2322`) and `SRP` beats it on `insects_gradual` (`0.3789` vs `0.3853`).
 - **Finance dev suite (7 streams):** Single-seed without CIs or HAR/EWMA baselines; River `AMF` beats frozen on `equity_tail_risk_alert` and River `ARF` (`0.2703`) beats both frozen (`0.3512`) and RMA (`0.3222`) on `fred_credit_spread_macro`.
 
@@ -224,14 +228,14 @@ Full tables, retrain-matrix analysis, static 8-dataset holdout (`3 wins, 5 ties,
 
 ### Tier 3 — Exploratory Foundation-Model Suites ([`benchmarks/foundation/`](benchmarks/foundation/))
 
-Single-seed GPU/Colab explorations of `RepresentationAdapter` across [`llm/`](benchmarks/foundation/llm/), [`vlm/`](benchmarks/foundation/vlm/), [`tfm/`](benchmarks/foundation/tfm/), and [`decision-models/`](benchmarks/foundation/decision-models/). All raw scripts and JSON outputs are preserved with audit banners; none meet the multi-seed, equal-feature, and reproducibility gates in [`docs/standards-and-gaps.md`](docs/standards-and-gaps.md) yet.
+Single-seed GPU/Colab explorations of `RepresentationAdapter` across [`llm/`](benchmarks/foundation/llm/), [`vlm/`](benchmarks/foundation/vlm/), [`tfm/`](benchmarks/foundation/tfm/), [`decision-models/`](benchmarks/foundation/decision-models/), [`scrutiny/`](benchmarks/foundation/scrutiny/), and [`socratic-killtest/`](benchmarks/foundation/socratic-killtest/). All raw scripts and JSON outputs are preserved with audit banners; none meet the equal-feature, fair-comparator, and uncertainty gates in [`docs/standards-and-gaps.md`](docs/standards-and-gaps.md) yet.
 
 ---
 
 ## Known Limits
 
 - **No universal zero-harm without a budget wrapper:** Use `FrozenAdaptiveMixture` (immediate feedback) or `BinaryLossBudget` (delayed tickets) when a worst-case binary log-loss bound against the frozen model is required.
-- **Unlearning scope:** `evict(ids)` never modifies the frozen base model. In `ResidualMemoryAdapter` (`online.py`), `evict(ids)` removes rows from the memory buffer exactly but does not undo prior mixture-weight or drift-EMA updates. In `RepresentationAdapter` (`universal.py`), `evict(..., exact_interleaved=True)` replays surviving post-eviction batch prefixes at $O(B_{\text{post}} \cdot W)$ worst-case cost.
+- **Unlearning scope:** `evict(ids)` never modifies the frozen base model. In `ResidualMemoryAdapter` (`online.py`), `evict(ids)` removes rows from the memory buffer exactly but does not undo prior mixture-weight or drift-EMA updates (`0.403` max probability drift under interleaved poisoning; [`review/results/evict_check.txt`](review/results/evict_check.txt)). In `RepresentationAdapter` (`universal.py`), `evict(..., exact_interleaved=True)` replays surviving post-eviction batch prefixes at $O(B_{\text{post}} \cdot W)$ worst-case cost (`12.1 s` / `76×` normal batch time at $W=5000$) and is bit-exact **only before the sliding window wraps** (`0.032` max probability drift after wrap; [`review/results/evict_universal_ABCD.txt`](review/results/evict_universal_ABCD.txt), [`review/results/evict_universal_E.txt`](review/results/evict_universal_E.txt)).
 - **Calm streams:** Periodic retraining on all data beats a never-retrained frozen base on stationary streams; retrain the base and call `rebase()`.
 - **Latency:** `ResidualMemoryAdapter` adds ~0.24–0.60 ms/row on one CPU core vs. ~0.001 ms/row for a bare GBDT.
 

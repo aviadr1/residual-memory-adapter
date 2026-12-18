@@ -276,9 +276,9 @@ class ResidualMemoryAdapter:
     n_irls : int, default=5
         Number of vectorized exact local IRLS iterations (binary task).
     meta_eta : float, default=0.15
-        SafeBayes tempering / generalized-Bayes learning rate for multi-horizon aggregation.
-        Tempers log-likelihood updates to prevent posterior overconfidence and whipsawing on
-        temporally autocorrelated streams (Grünwald & van Ommen, 2017).
+        Fixed tempering learning rate for Discounted Fixed-Share multi-horizon aggregation.
+        Tempers log-likelihood updates (fixed ``eta < 1``, not data-driven SafeBayes) to
+        dampen posterior overconfidence and whipsawing on temporally autocorrelated streams.
     meta_forgetting : float, default=0.996
         Per-sample exponential discounting factor in Tempered Fixed-Share BMA/Hedge.
         Controls how rapidly the expert mixture adapts to regime switches (~250-row memory).
@@ -757,9 +757,9 @@ class ResidualMemoryAdapter:
     def _update_meta_weights(self, expert_preds: np.ndarray, y: np.ndarray) -> None:
         """Strictly causal prequential update of multi-horizon expert weights.
 
-        Uses SafeBayes-tempered Discounted Fixed-Share BMA (binary) / Hedge (regression).
-        Tempering (`meta_eta < 1`) prevents posterior overconfidence and whipsawing under
-        temporally autocorrelated streams while preserving rapid switching under abrupt drift.
+        Uses tempered Discounted Fixed-Share (binary) / Hedge (regression) updates.
+        Fixed tempering (`meta_eta < 1`) dampens posterior overconfidence and whipsawing
+        under temporally autocorrelated streams while preserving rapid switching under drift.
         """
         n_exp, m = expert_preds.shape
         if m == 0:
