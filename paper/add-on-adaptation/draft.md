@@ -5,8 +5,8 @@
 > [!WARNING]
 > **Working draft. Not ready for submission.** It does not meet three of the ten gates in
 > [`docs/standards-and-gaps.md`](../../docs/standards-and-gaps.md#3-raised-scientific--engineering-standards-mandatory-going-forward)
-> and only partly meets five more. [Section 7](#7-limits) lists each one. Every positive result
-> here rests on one dataset or one system, and most were found after an earlier comparison failed.
+> and only partly meets five more. [Section 7](#7-limits) lists each one. The follow-ups narrow the claims to
+> specific models and datasets. The strongest cost result covers one grid.
 
 *Repository:* `aviadr1/residual-memory-adapter`. *Studies, protocols and saved results:*
 [`benchmarks/add-on/`](../../benchmarks/add-on/README.md). *Library:*
@@ -22,12 +22,12 @@ Adapters that learn from deployment feedback are usually reported against a froz
 model. We ask a harder question. When the base model is already strong and kept up to
 date, such as gradient-boosted trees refitted every month, a pretrained forecasting
 model or a modern encoder with a trained head, does a correction fitted from feedback
-still add accuracy, and what does it cost? We report ten studies across forecasting,
+still add accuracy, and what does it cost? We report thirteen studies across forecasting,
 search, text, image and tabular tasks. Each is scored against the reference named in
 its protocol, and where another arm scored higher we report that arm beside it. Null
 and negative results get the same space as positive ones.
 
-In the forecasting and tabular studies the package's default adapter, a bank of kernel
+In the original forecasting and tabular studies the package's default adapter, a bank of kernel
 memories mixed online (RMA), did not improve a strong base. It had lower error than a matched global mixer on
 4 of 8 forecasting series, with a median RMSE change of −0.29%. It
 had higher RMSE than the bare tree on both TabReD tasks, made no measurable difference
@@ -57,6 +57,13 @@ beat every cheaper lookup we tried. Measured against the strong base itself, the
 evidence is weaker. A 13-weight correction of NYISO's forecast used 20.5%
 of the CPU time of monthly tree refits, the interval on the accuracy difference
 includes zero, and a frozen tree was cheaper still.
+
+A separate test on three previously unscored NYISO years identified a useful
+cost tradeoff. A yearly tree with thirteen residual weights used 71.0%
+less model CPU time than monthly refits and met a half-percent accuracy margin.
+This was a prespecified secondary candidate on one grid. Against the most
+accurate monthly model it used 87.4% less CPU and had
+0.87% higher error. We chose that comparison after scoring.
 
 No study was registered outside this repository. We state the pattern as a hypothesis,
 made after the results, and distinguish completed follow-ups from open tests.
@@ -312,7 +319,7 @@ on the pair embeddings, which could.
 The MiniLM cross-encoder scored 0.3616 and
 0.7040, below the logistic head on both. It is a small, older
 reranker and was not trained on these judgments. These scores say nothing about a
-current reranker. That comparison remains open in this draft.
+current reranker. Section 5 tests a calibrated BGE cross-encoder separately.
 
 **A few labelled examples.** On BANKING77 the default adapter added
 1.45 and 1.06 accuracy points to class-mean
@@ -462,20 +469,69 @@ draws with each encoder. Accuracy changed by 0.00 points for Qwen and
 replacement must preserve in-scope gains while limiting changes on unfamiliar
 requests.
 
-**Open comparisons.** Three questions remain outside the reported evidence.
-Does the pending-order correction beat a tree that sees the same backlog on
-Olist and on NYC and Chicago service requests? Does memory improve a modern
-cross-encoder on NFCorpus, SciFact and FiQA without hurting queries with no
-shared positive? Do the NYISO correction's gains and costs hold across years
-against a frozen tree and a refit with the same inputs?
+### Three follow-ups to the original studies
+
+**Matching monthly refits on less CPU.** The [NYISO replication](../../benchmarks/add-on/grid-load-nyiso-replication/README.md)
+uses 2022–2024 for decisions and keeps previously examined 2025–2026 separate.
+The target was to spend at most half the model CPU time and rule out a loss of
+more than half a percent in MAE against the monthly tree, while improving on the
+yearly tree. The study also required consistency across years.
+
+| NYISO correction | MAE (MW) | CPU seconds |
+| --- | ---: | ---: |
+| Plain monthly tree | 42.072 | 42.48 |
+| Yearly tree plus thirteen weights | 41.973 | 12.33 |
+| Monthly tree trained with the memory features | 41.610 | 97.88 |
+
+The primary standalone correction gained 0.10% (95% interval
+−0.67 to 0.87), missing the margin. The secondary yearly hybrid gained
+0.24% (−0.27 to 0.74). It passed the
+efficiency rule, with no adjustment for testing two candidates. The interval still
+allows a small accuracy loss. The independent implementation verified accuracy.
+Timing came from the main run alone and excludes shared data preparation.
+The post-hoc comparison with the best monthly tree puts the hybrid's excess
+MAE at 0.87% (0.28 to 1.49). It cannot claim the same accuracy
+tolerance against that model.
+
+Adding the correction to monthly refits gained 0.85%
+(0.42 to 1.29) overall, but lost slightly in 2023 and
+missed the requirement to improve every year.
+
+**Giving trees the backlog.** We added six waiting counts to monthly LightGBM
+and compared the same model with and without the regional correction.
+Positive values mean lower RMSE with the correction.
+
+| Stream | RMSE reduction (%) | 95% interval |
+| --- | ---: | ---: |
+| [Olist, exploratory](../../benchmarks/add-on/delivery-pending-orders/README.md) | 3.24 | 0.53 to 5.48 |
+| Chicago sanitation | 0.89 | 0.27 to 1.56 |
+| NYC environmental protection | 0.53 | −0.74 to 2.15 |
+| NYC housing | −0.70 | −1.32 to −0.10 |
+
+Only Chicago passed both stream tests in the [municipal study](../../benchmarks/add-on/service-requests-311/README.md).
+The regional adapter over a plain monthly tree averaged 1.00% gain.
+Neither cross-stream criterion passed. Counts alone improved on the plain model in
+all three streams. In Chicago a simple rolling bias correction on the plain tree
+came close to the regional method. Administrative closure differs from delivery,
+and the city results do not establish transfer to another retail marketplace.
+
+**A calibrated cross-encoder.** The [reranker study](../../benchmarks/add-on/search-reranking-sota/README.md)
+kept the same thirty candidates per query. Fast document memory improved
+BGE-reranker-v2-m3 by 0.0321 nDCG@10 on NFCorpus
+(0.0200 to 0.0442) and 0.0475 on SciFact (0.0305 to 0.0666).
+Both test sets had been inspected before. All NFCorpus queries shared a relevant
+document with training. On SciFact the gain was 0.0863 on the 165 such
+queries and zero on the other 135. The hybrid changed that latter score by
+−0.0092 (−0.0203 to −0.0005). The fast method did not clearly beat
+kNN on either collection. Validation switched it off for FiQA, the fresh collection.
+Mixed cache timing conventions prevent a pipeline speed claim.
 
 ## 6. Two practical aims
 
 The project set out to do two things. The evidence for each is uneven.
 
 **Adding to a strong model.** The most promising cases are pending orders on
-one marketplace and memory for repeat documents against a logistic reranking
-head. Neither establishes a general improvement over current best methods.
+Olist and Chicago, and repeat-document memory on a calibrated cross-encoder. Neither establishes a general improvement over current best methods.
 The original Chronos-3 blend gain failed its replication criterion. The local
 residual on CLINC150 followed a rule fixed before that dataset was scored and added
 about a third of an accuracy point, with both intervals above zero. In the
@@ -490,30 +546,30 @@ before scoring and require the interval to rule out worse losses. Count the
 whole prediction and update path. Two candidates are the frozen tree with pending orders
 on Olist and the thirteen weights on NYISO, at 27% and
 20.5% of the refit's CPU time, each with an accuracy interval that
-includes zero. Neither comparison established a prespecified accuracy margin.
+includes zero. Neither original comparison established a prespecified accuracy margin.
+The yearly hybrid in Section 5 subsequently cleared that bar against plain monthly refits.
 The large speedups in routing measure only the correction step against our
 own default adapter.
 
 ## 7. Limits
 
-* **One dataset per positive result.** Olist is one marketplace over ten months.
-  The grid results are one interconnected system in one year. NFCorpus and SciFact are
+* **Limited replication.** Olist is one marketplace over ten months.
+  The NYISO years share one grid and operator. NFCorpus and SciFact are
   two small collections.
 * **Comparisons chosen late.** The pending-order correction, the blend, the lookups
   and the local residual were all written after the default adapter had been scored on
   the same data. The intervals do not account for this.
 * **Short blocks.** The Olist intervals use about ten blocks. TabReD has one test
   week. The retail offers test has six days.
-* **Single fits.** The search, aerial, NYISO and Chronos results come from one run
-  each.
+* **Single fits.** Aerial and Chronos results use single runs. Search reuses cached GPU scores. NYISO CPU timing was measured once per delay.
 * **Release times are approximate.** The NYISO and EIA archives do not record what was
   visible at the time a forecast was issued. We assumed it.
 * **One anomalous region.** TVA's base RMSE is 1,101 in January to June and
   42,930 in July to November in the saved results, which points to a few bad
   readings. We report medians across regions, which one region cannot move far, and
   have not audited the readings.
-* **Weak outside baselines in search.** MiniLM is not a current reranker, and no
-  trained head on the pair embeddings was run.
+* **Search generalization.** The modern reranker uses two previously examined
+  collections and one fresh collection where the correction stayed off.
 * **Costs are indicative.** One machine, shared, with some timers covering different
   work in different arms.
 
@@ -521,7 +577,7 @@ Against the ten gates:
 
 | Gate | Standing | Why |
 | :--- | :--- | :--- |
-| 1. Competitive reference | Partly | Forecast and tabular studies use refitted or corrected bases with a recalibration or bias control, but the rolling-bias control on Olist was run only with CatBoost. The search, routing and aerial studies have no online ridge residual anchored on the frozen model, which the gate asks for, and search lacks a current reranker. |
+| 1. Competitive reference | Partly | Forecast and tabular studies use refitted or corrected bases with a recalibration or bias control, but the rolling-bias control on Olist was run only with CatBoost. The search, routing and aerial studies have no online ridge residual anchored on the frozen model, which the gate asks for, and the new cross-encoder comparison reuses two collections. |
 | 2. Equal features | Partly | Arms in a study read the same features or embeddings, except in search, where the head reads scores and ranks and the memory reads pair embeddings. The kNN control reads the same memory. |
 | 3. Causal and oracle tuning | Partly | Settings are chosen on training or validation data. No oracle sweeps of the comparators were run. |
 | 4. Real shift | Met | No shift is injected. Forecast and tabular data follow real timestamps. The search and routing studies have no shift and test feedback from few labels. |
@@ -605,6 +661,9 @@ paths into the JSON file. [`claims.py`](claims.py) holds the full list.
 | `se.nfcorpus.rma_minus_logistic` | 0.0291 | [search-reranking/results.json](../../benchmarks/add-on/search-reranking/results/results.json) | `nfcorpus.rma_minus.logistic.mean` |
 | `se.scifact.rma_minus_logistic` | 0.0589 | [search-reranking/results.json](../../benchmarks/add-on/search-reranking/results/results.json) | `scifact.rma_minus.logistic.mean` |
 | `ny26.cpu.share` | 20.5 | [grid-load-nyiso/nyiso-2026-results.json](../../benchmarks/add-on/grid-load-nyiso/results/nyiso-2026-results.json) | `cpu_seconds.memory` as a percentage of `cpu_seconds.monthly` |
+| `multi.saving` | 71.0 | [grid-load-nyiso-replication/stronger-comparison.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/stronger-comparison.json) | `saving_vs_monthly_pct` |
+| `multi.best_saving` | 87.4 | [grid-load-nyiso-replication/stronger-comparison.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/stronger-comparison.json) | `cpu_saving_pct` |
+| `multi.cost` | 0.87 | [grid-load-nyiso-replication/stronger-comparison.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/stronger-comparison.json) | `main.excess_mae_pct` |
 | `ei.sign_p` | 1.00 | [eight-series/results.json](../../benchmarks/add-on/eight-series/results/results.json) | `overall.sign_p` |
 | `tr.cook.vs_bare` | −1.06 | [order-duration-tabred/tabred-results.json](../../benchmarks/add-on/order-duration-tabred/results/tabred-results.json) | `cooking-time.compact.contrasts.static_full_vs_bare.gain_pct` |
 | `tr.cook.vs_bare.ci` | −2.96 to 0.57 | [order-duration-tabred/tabred-results.json](../../benchmarks/add-on/order-duration-tabred/results/tabred-results.json) | `cooking-time.compact.contrasts.static_full_vs_bare.ci95_pct` |
@@ -818,5 +877,34 @@ paths into the JSON file. [`claims.py`](claims.py) holds the full list.
 | `rep.operator.ci` | −38.014 to −9.695 | [grid-load-chronos/chronos-replication-results.json](../../benchmarks/add-on/grid-load-chronos/results/chronos-replication-results.json) | `scores.vs_chronos_cov.operator_adapted.ci95_pct` |
 | `gate.qwen` | 0.00 | [intent-routing/packaged-results.json](../../benchmarks/add-on/intent-routing/results/packaged-results.json) | `qwen.gated_vs.base.gain_pp` |
 | `gate.bge` | 0.00 | [intent-routing/packaged-results.json](../../benchmarks/add-on/intent-routing/results/packaged-results.json) | `bge.gated_vs.base.gain_pp` |
+| `multi.mae.monthly_tree` | 42.072 | [grid-load-nyiso-replication/nyiso-multiyear-results.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/nyiso-multiyear-results.json) | `delay_0.pooled_2022_2024.mae_mw.monthly_tree` |
+| `multi.cpu.monthly_tree` | 42.48 | [grid-load-nyiso-replication/nyiso-multiyear-results.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/nyiso-multiyear-results.json) | `delay_0.pooled_2022_2024.cpu_seconds.monthly_tree` |
+| `multi.mae.frozen_tree_plus_13` | 41.973 | [grid-load-nyiso-replication/nyiso-multiyear-results.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/nyiso-multiyear-results.json) | `delay_0.pooled_2022_2024.mae_mw.frozen_tree_plus_13` |
+| `multi.cpu.frozen_tree_plus_13` | 12.33 | [grid-load-nyiso-replication/nyiso-multiyear-results.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/nyiso-multiyear-results.json) | `delay_0.pooled_2022_2024.cpu_seconds.frozen_tree_plus_13` |
+| `multi.mae.monthly_tree_with_13_features` | 41.610 | [grid-load-nyiso-replication/nyiso-multiyear-results.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/nyiso-multiyear-results.json) | `delay_0.pooled_2022_2024.mae_mw.monthly_tree_with_13_features` |
+| `multi.cpu.monthly_tree_with_13_features` | 97.88 | [grid-load-nyiso-replication/nyiso-multiyear-results.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/nyiso-multiyear-results.json) | `delay_0.pooled_2022_2024.cpu_seconds.monthly_tree_with_13_features` |
+| `multi.linear_13` | 0.10 | [grid-load-nyiso-replication/nyiso-multiyear-results.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/nyiso-multiyear-results.json) | `delay_0.pooled_2022_2024.contrasts.linear_13.monthly_tree.gain_pct` |
+| `multi.linear_13.ci` | −0.67 to 0.87 | [grid-load-nyiso-replication/nyiso-multiyear-results.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/nyiso-multiyear-results.json) | `delay_0.pooled_2022_2024.contrasts.linear_13.monthly_tree.ci95_pct` |
+| `multi.frozen_tree_plus_13` | 0.24 | [grid-load-nyiso-replication/nyiso-multiyear-results.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/nyiso-multiyear-results.json) | `delay_0.pooled_2022_2024.contrasts.frozen_tree_plus_13.monthly_tree.gain_pct` |
+| `multi.frozen_tree_plus_13.ci` | −0.27 to 0.74 | [grid-load-nyiso-replication/nyiso-multiyear-results.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/nyiso-multiyear-results.json) | `delay_0.pooled_2022_2024.contrasts.frozen_tree_plus_13.monthly_tree.ci95_pct` |
+| `multi.cost.ci` | 0.28 to 1.49 | [grid-load-nyiso-replication/stronger-comparison.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/stronger-comparison.json) | `main.ci95_pct` |
+| `multi.monthly_tree_plus_13` | 0.85 | [grid-load-nyiso-replication/nyiso-multiyear-results.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/nyiso-multiyear-results.json) | `delay_0.pooled_2022_2024.contrasts.monthly_tree_plus_13.monthly_tree.gain_pct` |
+| `multi.monthly_tree_plus_13.ci` | 0.42 to 1.29 | [grid-load-nyiso-replication/nyiso-multiyear-results.json](../../benchmarks/add-on/grid-load-nyiso-replication/results/nyiso-multiyear-results.json) | `delay_0.pooled_2022_2024.contrasts.monthly_tree_plus_13.monthly_tree.ci95_pct` |
+| `pending.olist` | 3.24 | [delivery-pending-orders/olist-strong-base-results.json](../../benchmarks/add-on/delivery-pending-orders/results/olist-strong-base-results.json) | `original.contrasts.arm6_strong_regional_vs_arm5_strong.rmse_gain_pct` |
+| `pending.olist.ci` | 0.53 to 5.48 | [delivery-pending-orders/olist-strong-base-results.json](../../benchmarks/add-on/delivery-pending-orders/results/olist-strong-base-results.json) | `original.contrasts.arm6_strong_regional_vs_arm5_strong.rmse_ci95_pct` |
+| `pending.chicago_sanitation` | 0.89 | [service-requests-311/civic-results.json](../../benchmarks/add-on/service-requests-311/results/civic-results.json) | `streams.chicago_sanitation.contrasts.arm6_strong_regional_vs_arm5_strong.rmse_gain_pct` |
+| `pending.chicago_sanitation.ci` | 0.27 to 1.56 | [service-requests-311/civic-results.json](../../benchmarks/add-on/service-requests-311/results/civic-results.json) | `streams.chicago_sanitation.contrasts.arm6_strong_regional_vs_arm5_strong.rmse_ci95_pct` |
+| `pending.nyc_dep` | 0.53 | [service-requests-311/civic-results.json](../../benchmarks/add-on/service-requests-311/results/civic-results.json) | `streams.nyc_dep.contrasts.arm6_strong_regional_vs_arm5_strong.rmse_gain_pct` |
+| `pending.nyc_dep.ci` | −0.74 to 2.15 | [service-requests-311/civic-results.json](../../benchmarks/add-on/service-requests-311/results/civic-results.json) | `streams.nyc_dep.contrasts.arm6_strong_regional_vs_arm5_strong.rmse_ci95_pct` |
+| `pending.nyc_hpd` | −0.70 | [service-requests-311/civic-results.json](../../benchmarks/add-on/service-requests-311/results/civic-results.json) | `streams.nyc_hpd.contrasts.arm6_strong_regional_vs_arm5_strong.rmse_gain_pct` |
+| `pending.nyc_hpd.ci` | −1.32 to −0.10 | [service-requests-311/civic-results.json](../../benchmarks/add-on/service-requests-311/results/civic-results.json) | `streams.nyc_hpd.contrasts.arm6_strong_regional_vs_arm5_strong.rmse_ci95_pct` |
+| `pending.mean` | 1.00 | [service-requests-311/civic-results.json](../../benchmarks/add-on/service-requests-311/results/civic-results.json) | `verdict.mean_gain_pct` |
+| `rerank.nfcorpus` | 0.0321 | [search-reranking-sota/results.json](../../benchmarks/add-on/search-reranking-sota/results/results.json) | `datasets.nfcorpus.paired.sota_cal_fast__minus__sota_cal.all.mean` |
+| `rerank.nfcorpus.ci` | 0.0200 to 0.0442 | [search-reranking-sota/results.json](../../benchmarks/add-on/search-reranking-sota/results/results.json) | `datasets.nfcorpus.paired.sota_cal_fast__minus__sota_cal.all.lo`, `datasets.nfcorpus.paired.sota_cal_fast__minus__sota_cal.all.hi` |
+| `rerank.scifact` | 0.0475 | [search-reranking-sota/results.json](../../benchmarks/add-on/search-reranking-sota/results/results.json) | `datasets.scifact.paired.sota_cal_fast__minus__sota_cal.all.mean` |
+| `rerank.scifact.ci` | 0.0305 to 0.0666 | [search-reranking-sota/results.json](../../benchmarks/add-on/search-reranking-sota/results/results.json) | `datasets.scifact.paired.sota_cal_fast__minus__sota_cal.all.lo`, `datasets.scifact.paired.sota_cal_fast__minus__sota_cal.all.hi` |
+| `rerank.seen` | 0.0863 | [search-reranking-sota/results.json](../../benchmarks/add-on/search-reranking-sota/results/results.json) | `datasets.scifact.paired.sota_cal_fast__minus__sota_cal.seen.mean` |
+| `rerank.hybrid` | −0.0092 | [search-reranking-sota/results.json](../../benchmarks/add-on/search-reranking-sota/results/results.json) | `datasets.scifact.paired.sota_cal_hybrid__minus__sota_cal.unseen.mean` |
+| `rerank.hybrid.ci` | −0.0203 to −0.0005 | [search-reranking-sota/results.json](../../benchmarks/add-on/search-reranking-sota/results/results.json) | `datasets.scifact.paired.sota_cal_hybrid__minus__sota_cal.unseen.lo`, `datasets.scifact.paired.sota_cal_hybrid__minus__sota_cal.unseen.hi` |
 | `ch1.tva` | 1,101 | [grid-load-chronos/chronos-results.json](../../benchmarks/add-on/grid-load-chronos/results/chronos-results.json) | `scores.chronos.regions.TVA.rmse.base` |
 | `ch2.tva` | 42,930 | [grid-load-chronos/chronos-transfer-results.json](../../benchmarks/add-on/grid-load-chronos/results/chronos-transfer-results.json) | `scores.chronos.regions.TVA.rmse.base` |

@@ -2,7 +2,7 @@
 
 **Status:** working draft, not ready for submission. The draft's own [limits section](draft.md#7-limits) lists where it stands against the ten gates in [`docs/standards-and-gaps.md`](../../docs/standards-and-gaps.md).
 
-Read [`draft.md`](draft.md). It reports the ten studies under [`benchmarks/add-on/`](../../benchmarks/add-on/README.md).
+Read [`draft.md`](draft.md). It reports the thirteen studies under [`benchmarks/add-on/`](../../benchmarks/add-on/README.md).
 The [practical guide](../../docs/when-to-use-rma.md) explains what to try first for each task and which comparisons could change the recommendation.
 
 | File | What it is |
@@ -22,7 +22,7 @@ When a study's results change, run `build.py` again. If `check.py` then fails on
 
 ## Follow-up sources
 
-[Section 5](draft.md#5-follow-up-tests) uses two additional summary files.
+[Section 5](draft.md#5-follow-up-tests) also uses two earlier summary files.
 We checked each against the saved losses in its source checkout and copied
 the JSON unchanged. These are local research commits. The links below point
 to the included files so readers need no access to those branches.

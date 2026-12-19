@@ -1,0 +1,77 @@
+{
+  "losses_sha256": "7cc0c9b3d08e1ce65ca1829ca180f43f9a1b4006f31d42fefee0cf2c259c97e4",
+  "checks": {
+    "filings": {
+      "agree": true,
+      "n_filings_audit": 883643,
+      "n_filings_loaded": 883643,
+      "sum_y_audit": 3152615.74755787,
+      "sum_y_loaded": 3152615.74755787,
+      "abs_diff_sum_y": 0.0
+    },
+    "features": {
+      "agree": true,
+      "shape_audit": [
+        883643,
+        13
+      ],
+      "shape_loaded": [
+        883643,
+        13
+      ],
+      "max_abs_diff": 0.0,
+      "regions_exact": true
+    },
+    "waiting_counts": {
+      "agree": true,
+      "streams": {
+        "nyc_hpd": {
+          "agree": true,
+          "sampled_rows": 300,
+          "max_abs_diff": 0.0
+        },
+        "nyc_dep": {
+          "agree": true,
+          "sampled_rows": 300,
+          "max_abs_diff": 0.0
+        },
+        "chicago_sanitation": {
+          "agree": true,
+          "sampled_rows": 300,
+          "max_abs_diff": 0.0
+        }
+      }
+    },
+    "replay": {
+      "agree": true,
+      "arms": {
+        "arm1_plain": {
+          "agree": true,
+          "days": 90,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        "arm4_regional": {
+          "agree": true,
+          "days": 90,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      }
+    },
+    "metrics": {
+      "agree": true,
+      "max_abs_diff": 0.0
+    },
+    "intervals": {
+      "agree": true,
+      "max_abs_diff": 0.0
+    },
+    "verdict": {
+      "agree": true,
+      "outcome": "weaker_than_olist",
+      "olist_label": "beats_strong_base"
+    }
+  },
+  "agree": true
+}

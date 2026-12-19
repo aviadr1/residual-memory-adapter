@@ -1,0 +1,97 @@
+{
+  "mode": "deep",
+  "results_sha256": "755a9f046f11b002a4b4c475b6438645530e2ea6f28136ea8e15ed889b6756a7",
+  "checks": [
+    {
+      "name": "schema",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hashes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pins",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "counts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "splits_no_leak",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ndcg_recompute",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aggregates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bootstrap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "verdicts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inactive_is_identical",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unseen_doc_zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cache_archives",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cache_splits_qrels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cache_in_memory",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cache_fast_recompute",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "ok": true
+}

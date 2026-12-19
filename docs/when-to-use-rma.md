@@ -15,10 +15,11 @@ RMA can generally match one. The strongest cases involve different tools.
 
 | Situation | First choice | What the evidence supports |
 | --- | --- | --- |
+| Monthly retraining is expensive and the operator forecast has recurring errors | Fit a yearly tree and update its residual features daily. Compare it with a refit that sees those features. | On [NYISO, 2022–2024](../benchmarks/add-on/grid-load-nyiso-replication/README.md), a secondary candidate used 71% less model CPU than monthly refits and met a 0.5% error tolerance. The most accurate monthly alternative used memory features. Against it, the yearly hybrid saved 87% CPU with 0.87% higher error. |
 | A frozen binary classifier must stay within a cumulative log-loss budget | Wrap the proposed correction in `FrozenAdaptiveMixture` for immediate labels or `BinaryLossBudget` for delayed labels. | With a budget of ln 2 nats, the [delayed replay](../benchmarks/heldout/early-signals/README.md) retained 85.5% of the unguarded gain on airlines and 98.2% on bank marketing. |
-| Search over a stable collection with repeated judgments | Compare a per-document lookup with memory of query–document pairs. | On [SciFact](../benchmarks/add-on/search-reranking/README.md), pair memory raised nDCG@10 from 0.7608 to 0.8197 over logistic reranking and beat the lookup at 0.8019. On NFCorpus, a simple neighbor vote matched it. |
+| Search over a stable collection with repeated judgments | Compare a per-document lookup with memory of query–document pairs. | On [SciFact](../benchmarks/add-on/search-reranking/README.md), pair memory raised nDCG@10 from 0.7608 to 0.8197 over logistic reranking and beat the lookup at 0.8019. On NFCorpus, a simple neighbor vote matched it. [Fast document memory](../benchmarks/add-on/search-reranking-sota/README.md) also improved a calibrated BGE cross-encoder on both collections. Neither gain separated clearly from kNN. |
 | A frozen text encoder and only ten examples per intent | Fit a logistic or kernel classifier, then test the lightweight local correction using out-of-fold errors. | On [CLINC150](../benchmarks/add-on/intent-routing/README.md), it added 0.28 accuracy points with Qwen and 0.32 with BGE over calibrated kernel ridge. On BANKING77, BGE logistic alone beat the full kernel-plus-RMA combination. |
-| Delivery estimates drift between refits and open orders are observable | Keep monthly refits. Test `PendingOrderAdapter` against supplying the tree with the same live backlog features. | On [Olist](../benchmarks/add-on/delivery-pending-orders/README.md), RMSE fell 4.91% for LightGBM and 4.85% for CatBoost. Both used the same orders. The result is exploratory. |
+| Delivery estimates drift between refits and open orders are observable | Give monthly refits the live counts first. Test `PendingOrderAdapter` on top. | On [Olist](../benchmarks/add-on/delivery-pending-orders/README.md), RMSE fell 4.91% for LightGBM and 4.85% for CatBoost. With six waiting counts already in the tree, the exploratory Olist gain was 3.24%. [Chicago sanitation](../benchmarks/add-on/service-requests-311/README.md) gained 0.89%. NYC housing lost 0.70%. |
 | A regression model cannot be updated during a shift | Replay recent residuals against a rolling bias correction, respecting label delays. | The [seven development streams](../review/peer-review-tabular.md) showed median RMSE reductions of 4.9% over frozen recalibration and 3.7% over retrained recalibration. On [eight new forecasting series](../benchmarks/add-on/eight-series/README.md), RMA won four against a matched global mixer and the median was −0.29%. |
 
 The [formal result](../theory/README.md) concerns **cumulative binary log
@@ -35,7 +36,7 @@ bound in exact arithmetic. The observed percentages above are empirical.
   compact CatBoost achieved the savings on its own. Static RMA raised RMSE.
 * **Most search targets are new.** On the 135 SciFact queries with no
   relevant document previously judged positive, nDCG@10 fell from 0.7810
-  to 0.7601. That split requires test judgments. A production system
+  to 0.7601 with pair memory over a logistic head. With calibrated BGE, fast memory held this subgroup flat and the hybrid hurt it. That split requires test judgments. A production system
   cannot use it to decide which queries should receive a correction.
 * **Top-1 image accuracy or latency matters most.** On [aerial images](../benchmarks/add-on/aerial-imagery/README.md),
   a logistic head reached 87.29% versus 86.69% for RMA and was much faster.
@@ -55,26 +56,22 @@ These are research priorities. The [study index](../benchmarks/add-on/README.md)
 and [follow-up results](../paper/add-on-adaptation/draft.md#5-follow-up-tests)
 separate completed comparisons from open questions.
 
-1. **Find out whether the waiting-time information or the adapter earns
-   the gain.** Give the monthly tree the same counts and ages of open jobs
-   available at each prediction. Compare it with the adapter on Olist and
-   on city service requests. If those features recover the gain, recommend
-   them for retrainable models and test the adapter separately for frozen ones.
-2. **Spend search time only where memory helps.** Start with a cheap
-   document lookup. Test whether query similarity, the number of past
-   judgments and their age predict when a full pair search helps. Select
-   thresholds on validation data. Compare against a modern cross-encoder
-   on identical candidates and report the no-shared-positive subset separately.
+1. **Detect a change in clearance rates before outcomes mature.** The
+   monthly switch based on past wins still lost on both NYC streams.
+   Test a current measure of observed versus expected closures on another
+   operator, against the counts model with a rolling bias correction.
+2. **Test search on a fresh collection with repeat documents.** Keep the
+   calibrated cross-encoder, kNN and lookup controls. Split chronologically,
+   check new-document queries separately, and regenerate all timing inputs
+   with the same runner before comparing speed.
 3. **Make the routing correction selective without turning it off.**
    The exploratory confidence rule selected zero strength for both encoders
    on every support draw. Test gradual shrinkage against always-on and
    always-off controls on a fresh intent dataset. Require an in-scope
    accuracy gain and check out-of-scope detection and log loss separately.
-4. **Measure a cheaper replacement fairly.** The [NYISO correction](../benchmarks/add-on/grid-load-nyiso/README.md)
-   used about one fifth of a monthly refit's CPU time, but a frozen tree
-   cost less still. Compare all three across years. For each application,
-   set the largest acceptable accuracy loss and the minimum cost saving
-   before scoring. Require the confidence interval to rule out that loss.
+4. **Repeat the yearly hybrid on another grid.** Make it the primary
+   candidate and include a yearly tree trained on the same memory inputs.
+   Set the accuracy margin against the strongest monthly alternative first.
    Count feature collection, encoding, fitting, updates, serving and memory.
    On BANKING77 the lightweight step was 67× to 122× faster than our own
    full correction. Those ratios exclude encoding and the underlying

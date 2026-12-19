@@ -33,8 +33,15 @@ def zip_region(x: np.ndarray) -> np.ndarray:
 
 def run_arm(data, seed, monthly, calibrated, start=olist.START, stop=olist.STOP,
             half_life=7., prior_global=50., prior_region=60., warmup_days=30, regional=True,
-            fit_model=replay.fit, paired=False):
-    """Replay one method end to end, including the same daily tree queries."""
+            fit_model=replay.fit, paired=False, *,
+            regions=None, n_regions=N_REGIONS, frozen_end="2017-08-01", lag_days=0):
+    """Replay one method end to end, including the same daily tree queries.
+
+    With lag_days=L every closing time the forecaster learns from is L days old.
+    """
+    if isinstance(lag_days, bool) or not isinstance(lag_days, (int, np.integer)) or lag_days < 0:
+        raise ValueError('lag_days must be an integer >= 0')
+    lag = lag_days * DAY
     if paired and not calibrated:
         raise ValueError('Paired comparisons require calibration')
     x, bought, receipt, y, _ = data
@@ -42,7 +49,7 @@ def run_arm(data, seed, monthly, calibrated, start=olist.START, stop=olist.STOP,
     if calibrated:
         b = bought.to_numpy(dtype="datetime64[ns]")
         r = receipt.to_numpy(dtype="datetime64[ns]")
-        regions = zip_region(x)
+        regions = zip_region(x) if regions is None else np.asarray(regions)
         cache = np.full(len(y), np.nan)
 
     def update(d):
@@ -55,21 +62,21 @@ def run_arm(data, seed, monthly, calibrated, start=olist.START, stop=olist.STOP,
     for day in pd.date_range(start, stop, inclusive="left"):
         s, e = bought.searchsorted([day, day + DAY])
         if day == start or (monthly and day.day == 1):
-            end = bought.searchsorted(day - 30 * DAY if monthly else "2017-08-01")
+            end = bought.searchsorted(day - 30 * DAY - lag if monthly else frozen_end)
             model = fit_model(x[:end], y[:end], seed)
             if calibrated:
                 adapter = PendingOrderAdapter(
-                    predict(slice(0, end)), y[:end], r[:end], n_regions=N_REGIONS,
+                    predict(slice(0, end)), y[:end], r[:end], n_regions=n_regions,
                     half_life=half_life, prior_global=prior_global, prior_region=prior_region)
                 # Reconstruct exposure under this model, using past orders only.
-                first = day - warmup_days * DAY
+                first = day - lag - warmup_days * DAY
                 past = slice(bought.searchsorted(first - 31 * DAY), s)
                 cache[past] = predict(past)
-                for d in pd.date_range(first, day, inclusive="left"):
+                for d in pd.date_range(first, day - lag, inclusive="left"):
                     update(d)
 
         if calibrated:
-            update(day)
+            update(day - lag)
         if s == e:
             continue
         rows = slice(s, e)
