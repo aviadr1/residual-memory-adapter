@@ -84,3 +84,6 @@ jobs:
       - name: Run the CatBoost example
         working-directory: examples
         run: '"$PY" catboost_quickstart.py'
+      - name: Run the UniversalAdapter example
+        working-directory: examples
+        run: '"$PY" universal_adapter_quickstart.py'

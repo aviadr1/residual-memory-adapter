@@ -1,0 +1,231 @@
+{
+  "study": "cached_sota_reranking_cpu_unification",
+  "datasets": {
+    "nfcorpus": {
+      "n_train_queries": 2582,
+      "n_test_queries": 323,
+      "n_seen_pos_queries": 323,
+      "n_unseen_pos_queries": 0,
+      "ndcg_at_10": {
+        "overall": {
+          "minilm": 0.3616093447744901,
+          "bge_logistic": 0.37976577208962503,
+          "bge_logistic_plus_universal": 0.41295166573085734,
+          "bge_reranker_v2_m3": 0.3558773500475918,
+          "sota_calibrated": 0.3824255675260075,
+          "sota_calibrated_plus_universal": 0.4168601692789507
+        },
+        "seen_pos": {
+          "minilm": 0.3616093447744901,
+          "bge_logistic": 0.37976577208962503,
+          "bge_logistic_plus_universal": 0.41295166573085734,
+          "bge_reranker_v2_m3": 0.3558773500475918,
+          "sota_calibrated": 0.3824255675260075,
+          "sota_calibrated_plus_universal": 0.4168601692789507
+        },
+        "unseen_pos": null
+      },
+      "contrasts": {
+        "sota_plus_u_vs_sota_cal": {
+          "mean_diff": 0.03443460175294322,
+          "ci95": [
+            0.022133204695778032,
+            0.04656124182735406
+          ]
+        },
+        "bge_plus_u_vs_bge_logistic": {
+          "mean_diff": 0.03318589364123227,
+          "ci95": [
+            0.02164029358943618,
+            0.04478317530457829
+          ]
+        },
+        "bge_plus_u_vs_minilm": {
+          "mean_diff": 0.05134232095636719,
+          "ci95": [
+            0.03632306571380897,
+            0.06676959227409283
+          ]
+        },
+        "unseen_sota_plus_u_vs_sota_cal": null
+      },
+      "learned_weights": {
+        "bge_logistic_plus_universal": {
+          "entity_mean": 0.37762943453471226,
+          "entity_sim": 5.437945913617374,
+          "global_fast": 0.0,
+          "similarity": 1.6040502846823896
+        },
+        "sota_calibrated_plus_universal": {
+          "entity_mean": 0.43489406167564376,
+          "entity_sim": 5.2456731636147556,
+          "global_fast": 0.0,
+          "similarity": 1.3334749639506247
+        }
+      },
+      "cpu_timings_sec": {
+        "universal_on_bge_fit": 15.591984299999979,
+        "universal_on_bge_pred": 2.3212315000000103,
+        "universal_on_sota_fit": 17.613974400000018,
+        "universal_on_sota_pred": 2.015128500000003
+      }
+    },
+    "scifact": {
+      "n_train_queries": 643,
+      "n_test_queries": 300,
+      "n_seen_pos_queries": 165,
+      "n_unseen_pos_queries": 135,
+      "ndcg_at_10": {
+        "overall": {
+          "minilm": 0.703961399871215,
+          "bge_logistic": 0.7607938133218679,
+          "bge_logistic_plus_universal": 0.8311696983646416,
+          "bge_reranker_v2_m3": 0.742731985171923,
+          "sota_calibrated": 0.7701612305197826,
+          "sota_calibrated_plus_universal": 0.8370117228930171
+        },
+        "seen_pos": {
+          "minilm": 0.6766150346332117,
+          "bge_logistic": 0.7442613157208591,
+          "bge_logistic_plus_universal": 0.8781022402242822,
+          "bge_reranker_v2_m3": 0.7259118056526346,
+          "sota_calibrated": 0.7566925215264083,
+          "sota_calibrated_plus_universal": 0.8835108435773275
+        },
+        "unseen_pos": {
+          "minilm": 0.7373847351621081,
+          "bge_logistic": 0.7810001992786565,
+          "bge_logistic_plus_universal": 0.7738077027584143,
+          "bge_reranker_v2_m3": 0.7632899823621644,
+          "sota_calibrated": 0.7866229859561291,
+          "sota_calibrated_plus_universal": 0.78017946427886
+        }
+      },
+      "contrasts": {
+        "sota_plus_u_vs_sota_cal": {
+          "mean_diff": 0.06685049237323445,
+          "ci95": [
+            0.04455246930515639,
+            0.09151380496495566
+          ]
+        },
+        "bge_plus_u_vs_bge_logistic": {
+          "mean_diff": 0.07037588504277363,
+          "ci95": [
+            0.047978283962814734,
+            0.09443536669510014
+          ]
+        },
+        "bge_plus_u_vs_minilm": {
+          "mean_diff": 0.12720829849342655,
+          "ci95": [
+            0.09610388627780997,
+            0.1592381262089841
+          ]
+        },
+        "unseen_sota_plus_u_vs_sota_cal": {
+          "mean_diff": -0.006443521677269162,
+          "ci95": [
+            -0.017321918851665015,
+            0.0016430294092012522
+          ]
+        }
+      },
+      "learned_weights": {
+        "bge_logistic_plus_universal": {
+          "entity_mean": 0.7680825369980404,
+          "entity_sim": 10.0,
+          "global_fast": 0.0,
+          "similarity": 0.0
+        },
+        "sota_calibrated_plus_universal": {
+          "entity_mean": 0.7818680161753521,
+          "entity_sim": 10.0,
+          "global_fast": 0.0,
+          "similarity": 0.0
+        }
+      },
+      "cpu_timings_sec": {
+        "universal_on_bge_fit": 3.4068131999999878,
+        "universal_on_bge_pred": 2.0315272999999934,
+        "universal_on_sota_fit": 5.548435199999972,
+        "universal_on_sota_pred": 2.3489963000000103
+      }
+    },
+    "fiqa": {
+      "n_train_queries": 5500,
+      "n_test_queries": 648,
+      "n_seen_pos_queries": 0,
+      "n_unseen_pos_queries": 648,
+      "ndcg_at_10": {
+        "overall": {
+          "minilm": 0.39043883582980754,
+          "bge_logistic": 0.4166297230741224,
+          "bge_logistic_plus_universal": 0.4166297230741224,
+          "bge_reranker_v2_m3": 0.4392015911333585,
+          "sota_calibrated": 0.4536814160899871,
+          "sota_calibrated_plus_universal": 0.4536814160899871
+        },
+        "seen_pos": null,
+        "unseen_pos": {
+          "minilm": 0.39043883582980754,
+          "bge_logistic": 0.4166297230741224,
+          "bge_logistic_plus_universal": 0.4166297230741224,
+          "bge_reranker_v2_m3": 0.4392015911333585,
+          "sota_calibrated": 0.4536814160899871,
+          "sota_calibrated_plus_universal": 0.4536814160899871
+        }
+      },
+      "contrasts": {
+        "sota_plus_u_vs_sota_cal": {
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "bge_plus_u_vs_bge_logistic": {
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "bge_plus_u_vs_minilm": {
+          "mean_diff": 0.02619088724431479,
+          "ci95": [
+            0.01129309510809155,
+            0.04177738816917854
+          ]
+        },
+        "unseen_sota_plus_u_vs_sota_cal": {
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "learned_weights": {
+        "bge_logistic_plus_universal": {
+          "entity_mean": 0.0,
+          "entity_sim": 0.0,
+          "global_fast": 0.0,
+          "similarity": 0.6775640207069288
+        },
+        "sota_calibrated_plus_universal": {
+          "entity_mean": 0.0,
+          "entity_sim": 0.0,
+          "global_fast": 0.0,
+          "similarity": 0.6699524330378579
+        }
+      },
+      "cpu_timings_sec": {
+        "universal_on_bge_fit": 44.619188699999995,
+        "universal_on_bge_pred": 4.7800062000000025,
+        "universal_on_sota_fit": 43.552920400000005,
+        "universal_on_sota_pred": 4.564451399999996
+      }
+    }
+  }
+}

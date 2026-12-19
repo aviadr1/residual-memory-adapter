@@ -8,6 +8,7 @@ See [When to use RMA](../../docs/when-to-use-rma.md) for recommendations, altern
 
 | Study | Question | Result | Status |
 | :--- | :--- | :--- | :--- |
+| [Universal adapter](universal-adapter/README.md) | Can one frozen 5-channel adapter discover the right memory across unseen domains with zero tuning? | Beat monthly LightGBM on EU grids by +4.35% MAE at 66.5% less CPU; zero-harm/inconclusive on SF 311 (+0.18%) and HWU64 (+0.00 pp on logistic); beat calibrated BGE-reranker-v2-m3 on cached NFCorpus/SciFact while abstaining on FiQA. | Local protocol on EU grids, SF 311, HWU64; CPU unification on cached search |
 | [NYISO across years](grid-load-nyiso-replication/README.md) | Can a yearly tree plus 13 weights match monthly refits at half the CPU? | The yearly hybrid passed on 2022–2024, using 29% of the model CPU. Standalone weights missed the margin. | Local protocol, secondary candidate. Best-model comparison exploratory |
 | [Municipal closures](service-requests-311/README.md) | Does the pending-order adapter help when a monthly tree sees backlog counts? | Chicago improved, NYC housing worsened and NYC environmental requests were inconclusive. Both cross-stream criteria failed. | Local protocol, exploratory switch |
 | [Calibrated cross-encoder](search-reranking-sota/README.md) | Can memory improve BGE-reranker-v2-m3? | Gains on two previously inspected collections with document reuse. Inactive on FiQA. Pipeline speed unresolved. | Exploratory on NFCorpus and SciFact, local protocol on FiQA |
