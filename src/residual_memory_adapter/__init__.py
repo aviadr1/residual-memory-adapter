@@ -7,6 +7,7 @@ base as one of the candidate experts, and supports instant rollback
 (``disable()``) and selective removal of buffered rows (``evict(ids)``).
 
 Main classes:
+    UniversalAdapter        self-selecting 5-channel residual adapter (global, temporal, entity, similarity, pending)
     PendingOrderAdapter     adjust checkout ETAs using deliveries and open orders
     ForecastAdapter         prediction-only correction of ordered forecast blocks
     ResidualMemoryAdapter   streaming adapter for frozen GBDTs
@@ -18,6 +19,7 @@ Main classes:
     SettledEvidenceMixer    evidence mixer over settled binary forecasts
 """
 
+from .adaptive import UniversalAdapter
 from .budget import BinaryLossBudget
 from .delivery import PendingOrderAdapter
 from .evidence import SettledEvidenceMixer
@@ -48,6 +50,7 @@ MNMKernel = StaticResidualAdapter
 TreeKernelNewton = StaticResidualAdapter
 
 __all__ = [
+    "UniversalAdapter",
     "PendingOrderAdapter",
     "ForecastAdapter",
     "ForecastBlend",
