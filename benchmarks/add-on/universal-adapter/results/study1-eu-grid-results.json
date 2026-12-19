@@ -1,0 +1,373 @@
+{
+  "study": "eu_grid_opsd_2017_2019",
+  "countries": [
+    "DE",
+    "FR",
+    "GB_UKM",
+    "IT",
+    "ES",
+    "PL",
+    "SE",
+    "NO",
+    "NL",
+    "BE"
+  ],
+  "cpu_seconds": {
+    "yearly_tree": 2.828125,
+    "monthly_tree": 17.921875,
+    "yearly_tree_plus_universal_adapter_only": 3.171875,
+    "yearly_tree_plus_universal": 6.0,
+    "monthly_tree_plus_universal_adapter_only": 3.328125,
+    "monthly_tree_plus_universal": 21.25
+  },
+  "learned_weights": {
+    "yearly_tree_plus_universal": {
+      "entity_fast": 0.0,
+      "entity_slow": 0.0,
+      "global_fast": 0.0,
+      "global_slow": 0.0,
+      "temporal_slot_28": 0.16576783492561178,
+      "temporal_slot_7": 0.7119196397847722,
+      "temporal_slot_91": 0.0,
+      "temporal_trend": 0.04181671818050994
+    },
+    "monthly_tree_plus_universal": {
+      "entity_fast": 0.06134260744801193,
+      "entity_slow": 0.0,
+      "global_fast": 0.0,
+      "global_slow": 0.0,
+      "temporal_slot_28": 0.0,
+      "temporal_slot_7": 0.801975535354347,
+      "temporal_slot_91": 0.0,
+      "temporal_trend": 0.0
+    }
+  },
+  "overall": {
+    "days": 1095,
+    "zone_hours": 262138,
+    "mae_mw": {
+      "operator": 807.7112326911779,
+      "bias_7d": 650.7003773850296,
+      "yearly_tree": 602.2379380121537,
+      "monthly_tree": 588.0769007618596,
+      "yearly_tree_plus_universal": 562.4809045356667,
+      "monthly_tree_plus_universal": 562.3469524539724
+    },
+    "rmse_mw": {
+      "operator": 1335.13346278079,
+      "bias_7d": 1092.7945052660639,
+      "yearly_tree": 1043.4257365909052,
+      "monthly_tree": 1022.1182169073654,
+      "yearly_tree_plus_universal": 985.8906210600642,
+      "monthly_tree_plus_universal": 987.9166061239669
+    },
+    "contrasts_mae": {
+      "yearly_plus_universal_vs_yearly": {
+        "mae_gain_pct": 6.601549149778807,
+        "ci95_pct": [
+          5.588947873033536,
+          7.635980105516036
+        ]
+      },
+      "yearly_plus_universal_vs_monthly": {
+        "mae_gain_pct": 4.352491348160925,
+        "ci95_pct": [
+          3.335975405081685,
+          5.393908094711753
+        ]
+      },
+      "monthly_plus_universal_vs_monthly": {
+        "mae_gain_pct": 4.375269335448085,
+        "ci95_pct": [
+          3.6526598897420803,
+          5.127933414330916
+        ]
+      },
+      "yearly_plus_universal_vs_operator": {
+        "mae_gain_pct": 30.361138762232986,
+        "ci95_pct": [
+          28.598535217508793,
+          32.14188295506225
+        ]
+      },
+      "yearly_plus_universal_vs_bias7d": {
+        "mae_gain_pct": 13.557618208842992,
+        "ci95_pct": [
+          12.618807750921793,
+          14.506148080694214
+        ]
+      }
+    },
+    "contrasts_rmse": {
+      "yearly_plus_universal_vs_yearly": {
+        "rmse_gain_pct": 5.514059459451359,
+        "ci95_pct": [
+          4.156504555780922,
+          7.005357713628415
+        ]
+      },
+      "yearly_plus_universal_vs_monthly": {
+        "rmse_gain_pct": 3.5443645605804264,
+        "ci95_pct": [
+          2.232014014416901,
+          5.0601181603284395
+        ]
+      },
+      "monthly_plus_universal_vs_monthly": {
+        "rmse_gain_pct": 3.3461502023594436,
+        "ci95_pct": [
+          2.3728498688668056,
+          4.502749674722995
+        ]
+      }
+    }
+  },
+  "by_year": {
+    "2017": {
+      "days": 365,
+      "zone_hours": 87491,
+      "mae_mw": {
+        "operator": 726.8440640385869,
+        "bias_7d": 615.9722892730198,
+        "yearly_tree": 575.2194706978529,
+        "monthly_tree": 563.9638861546408,
+        "yearly_tree_plus_universal": 537.8172018777016,
+        "monthly_tree_plus_universal": 539.4476297153517
+      },
+      "rmse_mw": {
+        "operator": 1208.608259251008,
+        "bias_7d": 1023.5049044216396,
+        "yearly_tree": 994.3625428935894,
+        "monthly_tree": 963.4674743408892,
+        "yearly_tree_plus_universal": 932.0930205549479,
+        "monthly_tree_plus_universal": 929.6297775169259
+      },
+      "contrasts_mae": {
+        "yearly_plus_universal_vs_yearly": {
+          "mae_gain_pct": 6.50226056756652,
+          "ci95_pct": [
+            5.256396597463784,
+            7.785632813774018
+          ]
+        },
+        "yearly_plus_universal_vs_monthly": {
+          "mae_gain_pct": 4.6362337941918685,
+          "ci95_pct": [
+            2.879623789904053,
+            6.268391121359408
+          ]
+        },
+        "monthly_plus_universal_vs_monthly": {
+          "mae_gain_pct": 4.347132332612979,
+          "ci95_pct": [
+            3.3384232134327836,
+            5.32151702392664
+          ]
+        },
+        "yearly_plus_universal_vs_operator": {
+          "mae_gain_pct": 26.00652210194706,
+          "ci95_pct": [
+            22.96067306043685,
+            29.087550746606162
+          ]
+        },
+        "yearly_plus_universal_vs_bias7d": {
+          "mae_gain_pct": 12.68808496037347,
+          "ci95_pct": [
+            10.767338250912953,
+            14.537553609484902
+          ]
+        }
+      },
+      "contrasts_rmse": {
+        "yearly_plus_universal_vs_yearly": {
+          "rmse_gain_pct": 6.262255430241526,
+          "ci95_pct": [
+            3.99165155979026,
+            8.746936749243105
+          ]
+        },
+        "yearly_plus_universal_vs_monthly": {
+          "rmse_gain_pct": 3.2564102703523723,
+          "ci95_pct": [
+            0.8918809990677584,
+            5.848392019900553
+          ]
+        },
+        "monthly_plus_universal_vs_monthly": {
+          "rmse_gain_pct": 3.5120746392722557,
+          "ci95_pct": [
+            2.134529122373977,
+            5.212145365315913
+          ]
+        }
+      }
+    },
+    "2018": {
+      "days": 365,
+      "zone_hours": 87325,
+      "mae_mw": {
+        "operator": 746.4053662181507,
+        "bias_7d": 638.1219279635422,
+        "yearly_tree": 570.6293253230002,
+        "monthly_tree": 565.7451994718048,
+        "yearly_tree_plus_universal": 545.1828872576284,
+        "monthly_tree_plus_universal": 543.1827959423242
+      },
+      "rmse_mw": {
+        "operator": 1214.425174094054,
+        "bias_7d": 1049.7698201416056,
+        "yearly_tree": 963.3432101584448,
+        "monthly_tree": 958.3053868225624,
+        "yearly_tree_plus_universal": 929.4444706771386,
+        "monthly_tree_plus_universal": 928.9268676686337
+      },
+      "contrasts_mae": {
+        "yearly_plus_universal_vs_yearly": {
+          "mae_gain_pct": 4.459363887575874,
+          "ci95_pct": [
+            3.0394389435393276,
+            6.095560515046707
+          ]
+        },
+        "yearly_plus_universal_vs_monthly": {
+          "mae_gain_pct": 3.6345535469631596,
+          "ci95_pct": [
+            2.066468694013071,
+            5.3804380603789
+          ]
+        },
+        "monthly_plus_universal_vs_monthly": {
+          "mae_gain_pct": 3.988085723139223,
+          "ci95_pct": [
+            2.6037701948049086,
+            5.536765948326114
+          ]
+        },
+        "yearly_plus_universal_vs_operator": {
+          "mae_gain_pct": 26.958873564919028,
+          "ci95_pct": [
+            24.76675286088704,
+            29.147648198878134
+          ]
+        },
+        "yearly_plus_universal_vs_bias7d": {
+          "mae_gain_pct": 14.564464349707107,
+          "ci95_pct": [
+            13.212753161689294,
+            15.919755350359898
+          ]
+        }
+      },
+      "contrasts_rmse": {
+        "yearly_plus_universal_vs_yearly": {
+          "rmse_gain_pct": 3.5188642141081417,
+          "ci95_pct": [
+            1.5652084415151848,
+            6.027639912698794
+          ]
+        },
+        "yearly_plus_universal_vs_monthly": {
+          "rmse_gain_pct": 3.0116616834553467,
+          "ci95_pct": [
+            0.7544302826849913,
+            5.756944397124403
+          ]
+        },
+        "monthly_plus_universal_vs_monthly": {
+          "rmse_gain_pct": 3.065674007253416,
+          "ci95_pct": [
+            1.1985725671642438,
+            5.392091735415296
+          ]
+        }
+      }
+    },
+    "2019": {
+      "days": 365,
+      "zone_hours": 87322,
+      "mae_mw": {
+        "operator": 950.0428815579121,
+        "bias_7d": 698.0745586078514,
+        "yearly_tree": 660.9183945623448,
+        "monthly_tree": 634.5690513785912,
+        "yearly_tree_plus_universal": 604.4909520386183,
+        "monthly_tree_plus_universal": 604.4554086632253
+      },
+      "rmse_mw": {
+        "operator": 1553.323896688632,
+        "bias_7d": 1197.2082073864576,
+        "yearly_tree": 1161.7331087206219,
+        "monthly_tree": 1134.807422562553,
+        "yearly_tree_plus_universal": 1087.8786412168972,
+        "monthly_tree_plus_universal": 1095.9202568324426
+      },
+      "contrasts_mae": {
+        "yearly_plus_universal_vs_yearly": {
+          "mae_gain_pct": 8.537732190233916,
+          "ci95_pct": [
+            6.519801199153871,
+            10.499977126676292
+          ]
+        },
+        "yearly_plus_universal_vs_monthly": {
+          "mae_gain_pct": 4.739925351642782,
+          "ci95_pct": [
+            2.8521328415709166,
+            6.500260822095269
+          ]
+        },
+        "monthly_plus_universal_vs_monthly": {
+          "mae_gain_pct": 4.745526534889233,
+          "ci95_pct": [
+            3.4743720810057486,
+            6.004278606571893
+          ]
+        },
+        "yearly_plus_universal_vs_operator": {
+          "mae_gain_pct": 36.37224552986979,
+          "ci95_pct": [
+            33.58260011273289,
+            39.0217381837307
+          ]
+        },
+        "yearly_plus_universal_vs_bias7d": {
+          "mae_gain_pct": 13.405961500138908,
+          "ci95_pct": [
+            11.709406540365903,
+            15.061183620726371
+          ]
+        }
+      },
+      "contrasts_rmse": {
+        "yearly_plus_universal_vs_yearly": {
+          "rmse_gain_pct": 6.357266307496234,
+          "ci95_pct": [
+            3.975141866751391,
+            8.983686127103542
+          ]
+        },
+        "yearly_plus_universal_vs_monthly": {
+          "rmse_gain_pct": 4.135396051577123,
+          "ci95_pct": [
+            1.9892090548100545,
+            6.543065242321868
+          ]
+        },
+        "monthly_plus_universal_vs_monthly": {
+          "rmse_gain_pct": 3.426763427604118,
+          "ci95_pct": [
+            1.8036386088334095,
+            5.315004630383308
+          ]
+        }
+      }
+    }
+  },
+  "verdict": {
+    "efficiency_win": true,
+    "addon_win": true,
+    "cpu_ratio_yearly_plus_u_vs_monthly": 0.33478639930252835,
+    "cpu_savings_pct": 66.52136006974716
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "study": "sf311_abandoned_vehicles_2022_2024",
+  "total_filings": 59227,
+  "test_filings_per_seed": 47910,
+  "rmse_days": {
+    "frozen_tree": 5.003784972309622,
+    "frozen_tree_plus_universal": 4.841746539803526,
+    "monthly_tree": 4.364558798320397,
+    "monthly_tree_backlog": 4.352398548474714,
+    "monthly_tree_backlog_plus_bias": 4.403679508896206,
+    "monthly_tree_backlog_plus_universal": 4.3443575252261715
+  },
+  "mae_days": {
+    "frozen_tree": 3.7672783935023744,
+    "frozen_tree_plus_universal": 3.4818483585618965,
+    "monthly_tree": 3.161944618600859,
+    "monthly_tree_backlog": 3.200734837936548,
+    "monthly_tree_backlog_plus_bias": 3.144239570605067,
+    "monthly_tree_backlog_plus_universal": 3.1682624759913183
+  },
+  "bias_days": {
+    "frozen_tree": 1.2901246067386138,
+    "frozen_tree_plus_universal": 0.45553012321806235,
+    "monthly_tree": 0.19735401278339712,
+    "monthly_tree_backlog": 0.36643845331391256,
+    "monthly_tree_backlog_plus_bias": -0.04227551836017438,
+    "monthly_tree_backlog_plus_universal": 0.2524076163864523
+  },
+  "contrasts_rmse": {
+    "monthly_backlog_plus_u_vs_monthly_backlog": {
+      "rmse_gain_pct": 0.1847492401944706,
+      "ci95_pct": [
+        -1.5267267838146104,
+        1.636219153317092
+      ]
+    },
+    "monthly_backlog_plus_u_vs_monthly_plain": {
+      "rmse_gain_pct": 0.462847999710736,
+      "ci95_pct": [
+        -1.8518822082895214,
+        2.938440854213665
+      ]
+    },
+    "monthly_backlog_plus_u_vs_monthly_backlog_bias": {
+      "rmse_gain_pct": 1.347100386170108,
+      "ci95_pct": [
+        0.09236717988229616,
+        2.6344594256649594
+      ]
+    },
+    "frozen_plus_u_vs_frozen": {
+      "rmse_gain_pct": 3.2383172618887124,
+      "ci95_pct": [
+        -1.8086270958407595,
+        8.557724046010703
+      ]
+    },
+    "frozen_plus_u_vs_monthly_plain": {
+      "rmse_gain_pct": -10.933241217113721,
+      "ci95_pct": [
+        -14.30354353742559,
+        -7.318410295836927
+      ]
+    },
+    "frozen_plus_u_vs_monthly_backlog": {
+      "rmse_gain_pct": -11.243179729032459,
+      "ci95_pct": [
+        -14.762010311295448,
+        -7.667087491487509
+      ]
+    }
+  },
+  "mean_cpu_seconds_per_seed": {
+    "frozen_tree": 1.3229166666666667,
+    "monthly_tree": 12.489583333333334,
+    "monthly_tree_backlog": 15.0625,
+    "monthly_tree_backlog_plus_bias": 15.0625,
+    "frozen_tree_plus_universal": 4.78125,
+    "monthly_tree_backlog_plus_universal": 29.421875
+  },
+  "learned_weights_seed42": {
+    "frozen_tree_plus_universal": {
+      "pending_global": 0.3098577234164997,
+      "pending_entity": 0.24370938244663218,
+      "entity_fast": 0.18239247700882927,
+      "entity_slow": 0.0,
+      "global_fast": 0.5256921674041712,
+      "global_slow": 0.0,
+      "temporal_trend": 0.6663796451835897,
+      "temporal_slot_28": 0.0,
+      "temporal_slot_7": 0.0162263280330368,
+      "temporal_slot_91": 0.9917002803920508
+    },
+    "monthly_tree_backlog_plus_universal": {
+      "pending_entity": 0.03722554323413676,
+      "pending_global": 0.0,
+      "entity_fast": 0.06896126033728515,
+      "entity_slow": 0.0,
+      "global_fast": 0.0,
+      "global_slow": 0.0,
+      "temporal_trend": 0.3289245786543337,
+      "temporal_slot_28": 0.017766090373192038,
+      "temporal_slot_7": 0.0,
+      "temporal_slot_91": 0.2911702945672655
+    }
+  },
+  "verdict": {
+    "addon_win": false,
+    "zero_harm_ok": true,
+    "cpu_ratio_frozen_plus_u_vs_monthly_backlog": 0.31742738589211617
+  }
+}
