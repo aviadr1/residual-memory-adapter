@@ -1,0 +1,107 @@
+{
+  "study": "austin311_public_works_2022_2024",
+  "total_filings": 62343,
+  "test_filings_per_seed": 46435,
+  "rmse_days": {
+    "frozen_tree": 22.81285565126873,
+    "frozen_tree_plus_universal": 8.870530687312579,
+    "monthly_tree": 15.332475696284005,
+    "monthly_tree_backlog": 11.0048103605962,
+    "monthly_tree_backlog_plus_bias": 10.092271448247107,
+    "monthly_tree_backlog_plus_universal": 9.599652740334973
+  },
+  "mae_days": {
+    "frozen_tree": 21.08590686407611,
+    "frozen_tree_plus_universal": 6.602593368493602,
+    "monthly_tree": 12.71130349022146,
+    "monthly_tree_backlog": 8.237368330353291,
+    "monthly_tree_backlog_plus_bias": 6.5209126269211,
+    "monthly_tree_backlog_plus_universal": 6.44475829454196
+  },
+  "bias_days": {
+    "frozen_tree": 20.267539624055253,
+    "frozen_tree_plus_universal": 1.425156055772997,
+    "monthly_tree": 10.067653586252536,
+    "monthly_tree_backlog": 4.061685307764483,
+    "monthly_tree_backlog_plus_bias": 1.2813888860321752,
+    "monthly_tree_backlog_plus_universal": 1.2726294818783401
+  },
+  "contrasts_rmse": {
+    "monthly_backlog_plus_v2_vs_monthly_backlog": {
+      "rmse_gain_pct": 12.7685764153877,
+      "ci95_pct": [
+        5.978145899276866,
+        18.516298083254334
+      ]
+    },
+    "monthly_backlog_plus_v2_vs_monthly_plain": {
+      "rmse_gain_pct": 37.390067132723026,
+      "ci95_pct": [
+        27.11890370759332,
+        46.686612973784094
+      ]
+    },
+    "monthly_backlog_plus_v2_vs_monthly_backlog_bias": {
+      "rmse_gain_pct": 4.8811480194351775,
+      "ci95_pct": [
+        0.6035706786164039,
+        8.983446127643358
+      ]
+    },
+    "frozen_plus_v2_vs_frozen": {
+      "rmse_gain_pct": 61.116088126305016,
+      "ci95_pct": [
+        56.425948945676026,
+        65.18994648172816
+      ]
+    },
+    "frozen_plus_v2_vs_monthly_backlog": {
+      "rmse_gain_pct": 19.394061354529267,
+      "ci95_pct": [
+        3.827344024453539,
+        33.29938056407142
+      ]
+    }
+  },
+  "mean_cpu_seconds_per_seed": {
+    "frozen_tree": 1.40625,
+    "monthly_tree": 13.479166666666666,
+    "monthly_tree_backlog": 16.833333333333332,
+    "monthly_tree_backlog_plus_bias": 16.833333333333332,
+    "frozen_tree_plus_universal": 8.479166666666666,
+    "monthly_tree_backlog_plus_universal": 33.765625
+  },
+  "learned_weights_seed42": {
+    "frozen_tree_plus_universal_v2": {
+      "pending_global": 0.0,
+      "pending_entity": 0.0,
+      "entity_fast": 0.0,
+      "entity_slow": 0.016144833028895557,
+      "global_fast": 0.02805681263605335,
+      "global_slow": 0.003943484069397213,
+      "linear_residual": 0.8936753580238579,
+      "temporal_slot_28": 0.0008718689467317425,
+      "temporal_slot_7": 0.00529857732492495,
+      "temporal_slot_91": 0.0,
+      "temporal_trend": 0.06303921018433996
+    },
+    "monthly_tree_backlog_plus_universal_v2": {
+      "pending_entity": 0.06882983324769233,
+      "pending_global": 0.027314552863723803,
+      "entity_fast": 0.0,
+      "entity_slow": 0.005533453331319804,
+      "global_fast": 0.0,
+      "global_slow": 0.003749541950035706,
+      "linear_residual": 0.17543725415710817,
+      "temporal_slot_28": 0.10547737444230165,
+      "temporal_slot_7": 0.005849518034797869,
+      "temporal_slot_91": 0.04156255642834854,
+      "temporal_trend": 0.02715341276116827
+    }
+  },
+  "verdict": {
+    "addon_win": true,
+    "zero_harm_ok": true,
+    "cpu_ratio_frozen_plus_v2_vs_monthly_backlog": 0.5037128712871287
+  }
+}

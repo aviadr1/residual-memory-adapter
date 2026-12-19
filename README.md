@@ -122,7 +122,7 @@ budget.settle(tickets[row].ticket, int(label))
 
 ### Other APIs
 
-- **Unified 5-channel self-selecting adapter:** `UniversalAdapter` in [`src/residual_memory_adapter/adaptive.py`](src/residual_memory_adapter/adaptive.py) automatically combines global, temporal slot, entity/context-entity, distance-attenuated similarity, and pending-outcome residual memory via a causal non-negative meta-learner ([guide](docs/universal-adapter.md), [four-domain study](benchmarks/add-on/universal-adapter/README.md)).
+- **Unified 6-channel self-selecting adapter:** `UniversalAdapter` in [`src/residual_memory_adapter/adaptive.py`](src/residual_memory_adapter/adaptive.py) automatically combines global, linear-residual, temporal slot, entity/context-entity, auto-calibrated 3-scale similarity, and pending-outcome residual memory via a causal non-negative meta-learner ([guide](docs/universal-adapter.md), [six-study benchmark](benchmarks/add-on/universal-adapter/README.md)).
 - **Error-Gram regression mixing:** pass `regression_mixture="gram"` to `ResidualMemoryAdapter(..., task="regression")` ([`docs/gram-regression.md`](docs/gram-regression.md)).
 - **Rare-event delayed streams:** pass `lag_anchor="frozen"` to shrink lag-tempered corrections toward the frozen base margin instead of zero ([`benchmarks/heldout/queues/README.md`](benchmarks/heldout/queues/README.md)).
 - **Rebasing onto a retrained base model:** `rma.rebase(new_model, X_ref, X_mem=..., y_mem=..., t_mem=...)` carries over learned expert weights onto a refreshed GBDT.

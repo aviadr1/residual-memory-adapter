@@ -1,0 +1,120 @@
+{
+  "study": "eu_grid_unseen10_opsd_2017_2019",
+  "countries": [
+    "AT",
+    "CH",
+    "CZ",
+    "DK",
+    "FI",
+    "GR",
+    "HU",
+    "IE",
+    "PT",
+    "RO"
+  ],
+  "days": 1095,
+  "zone_hours": 262321,
+  "mae_mw": {
+    "operator": 219.86195710598847,
+    "bias_7d": 173.08085912350998,
+    "yearly_tree": 167.70400389227498,
+    "monthly_tree": 161.65898435925635,
+    "yearly_tree_plus_universal_v2": 156.35951004503048,
+    "monthly_tree_plus_universal_v2": 154.61027506775145
+  },
+  "rmse_mw": {
+    "operator": 334.6026748704155,
+    "bias_7d": 264.4458079202207,
+    "yearly_tree": 252.9547006944304,
+    "monthly_tree": 242.92234322500695,
+    "yearly_tree_plus_universal_v2": 236.26924842266143,
+    "monthly_tree_plus_universal_v2": 233.59006331684432
+  },
+  "contrasts_mae": {
+    "yearly_plus_v2_vs_yearly": {
+      "mae_gain_pct": 6.76459332153555,
+      "ci95_pct": [
+        5.651165149529263,
+        7.952993526393047
+      ]
+    },
+    "yearly_plus_v2_vs_monthly": {
+      "mae_gain_pct": 3.278181126295343,
+      "ci95_pct": [
+        2.4465911908629403,
+        4.128834442173882
+      ]
+    },
+    "monthly_plus_v2_vs_monthly": {
+      "mae_gain_pct": 4.360233561680971,
+      "ci95_pct": [
+        3.678363642630676,
+        5.071571449078115
+      ]
+    },
+    "yearly_plus_v2_vs_operator": {
+      "mae_gain_pct": 28.882871733169146,
+      "ci95_pct": [
+        27.379429660699913,
+        30.32475214394284
+      ]
+    },
+    "yearly_plus_v2_vs_bias7d": {
+      "mae_gain_pct": 9.661004205293,
+      "ci95_pct": [
+        8.720311724242775,
+        10.57252145473349
+      ]
+    }
+  },
+  "cpu_seconds": {
+    "yearly_tree": 3.84375,
+    "monthly_tree": 26.328125,
+    "yearly_tree_plus_universal_v2_adapter_only": 9.0,
+    "yearly_tree_plus_universal_v2": 12.84375,
+    "monthly_tree_plus_universal_v2_adapter_only": 9.015625,
+    "monthly_tree_plus_universal_v2": 35.34375
+  },
+  "learned_weights": {
+    "yearly_tree_plus_universal_v2": {
+      "entity_fast": 0.0,
+      "entity_slow": 0.0,
+      "global_fast": 0.0,
+      "global_slow": 0.0,
+      "linear_residual": 0.0,
+      "temporal_slot_28": 0.26650965011451494,
+      "temporal_slot_7": 0.10535035190525763,
+      "temporal_slot_91": 0.13199057018443028,
+      "temporal_trend": 0.0
+    },
+    "monthly_tree_plus_universal_v2": {
+      "entity_fast": 0.0,
+      "entity_slow": 0.0,
+      "global_fast": 0.0,
+      "global_slow": 0.0,
+      "linear_residual": 0.0,
+      "temporal_slot_28": 0.03792829840052036,
+      "temporal_slot_7": 0.220606668231368,
+      "temporal_slot_91": 0.15987373862513576,
+      "temporal_trend": 0.07140846426711984
+    }
+  },
+  "meta_regime_probs": {
+    "yearly_tree_plus_universal_v2": {
+      "base": 0.32916577460352764,
+      "fast": 0.3280036661663571,
+      "slow": 0.3428305592301153
+    },
+    "monthly_tree_plus_universal_v2": {
+      "base": 0.33626793037644465,
+      "fast": 0.3277894078796254,
+      "slow": 0.33594266174393
+    }
+  },
+  "verdict": {
+    "efficiency_win": true,
+    "addon_win": true,
+    "cpu_ratio_yearly_plus_v2_vs_monthly": 0.4878338278931751,
+    "cpu_savings_pct": 51.21661721068249
+  }
+}

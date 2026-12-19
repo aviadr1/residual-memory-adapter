@@ -8,7 +8,7 @@ This directory holds active project standards, verified technical notes, and pre
 
 | Document | Purpose |
 | :--- | :--- |
-| [`universal-adapter.md`](universal-adapter.md) | Usage guide for `UniversalAdapter`, the single 5-channel self-selecting residual adapter (global, temporal, entity, similarity, pending). |
+| [`universal-adapter.md`](universal-adapter.md) | Usage guide for `UniversalAdapter`, the single 6-channel self-selecting residual adapter (global, linear-residual, temporal, entity, similarity, pending). |
 | [`when-to-use-rma.md`](when-to-use-rma.md) | Practical decision guide: where residual memory helps, where stronger/simpler alternatives win, and open research priorities. |
 | [`standards-and-gaps.md`](standards-and-gaps.md) | Independent gap ledger, missing prior work, and the **10 mandatory standards** for any future claim or submission. |
 | [`../review/README.md`](../review/README.md) | Independent technical reviews behind the gap ledger: referee report, author response, reviewer reply, tabular peer review, PR #24 / black-box sidecar peer review, and all reviewer rerun scripts & JSON outputs. |

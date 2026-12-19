@@ -3,23 +3,26 @@
 `UniversalAdapter` wraps a frozen regression, binary, or multiclass predictor
 without modifying the base model or writing dataset-specific correction code.
 Pass your frozen model's predictions alongside whichever optional context
-signals exist in your domain, and the adapter maintains up to five
+signals exist in your domain, and the adapter maintains up to six
 complementary forms of residual memory:
 
 | Memory channel | Activated when you pass | What it tracks |
 | :--- | :--- | :--- |
 | **Global** | Always | Fast (7-step) and slow (56-step) recency-weighted residual bias / damped Newton offset, plus optional logit temperature calibration. |
-| **Temporal** | `slot=` (and/or sequential `update`) | Multi-horizon (7, 28, 91 step) periodic slot and `(entity_id, slot)` error profiles plus fast-minus-slow bias trend. |
-| **Entity** | `entity_id=` (plus `X=` for context weighting) | Empirical-Bayes per-entity residual mean and query-similarity-weighted entity residual (`0.0` identically for unseen entities). |
-| **Similarity** | `X=` | Distance-attenuated cosine-kernel residual memory in feature/embedding space (`sim_ref_` anchored so far/OOD queries decay toward zero). |
+| **Linear residual** | Always (adds projected features when `X=` is passed) | Scale-invariant online discounted / analytical LOO Ridge regression on `[1, z(base_pred)]` (plus up to 32 random-projected features of `X`), capturing multiplicative recalibration and regime-scale drift. |
+| **Temporal** | `slot=` (and/or sequential `update`) | Multi-horizon (7, 28, 91 step) periodic slot and hierarchical Empirical-Bayes `(entity_id, slot)` error profiles (shrunk toward `entity + slot - global`) plus fast-minus-slow bias trend. |
+| **Entity** | `entity_id=` (plus `X=` for context weighting) | Query-similarity-gated Empirical-Bayes per-entity residual mean and query-similarity-weighted entity residual (`0.0` identically for unseen entities). |
+| **Similarity** | `X=` | Auto-calibrated 3-scale (`sharp` prediction-aware, `med`, `broad`) distance-attenuated cosine-kernel residual memory in feature/embedding space (`sim_ref_` anchored so far/OOD queries decay toward zero), with exact consecutive-row deduplication for fast reranking. |
 | **Pending outcomes** | `fit_pending(...)` + `update_pending(...)` | Counting-process hazard shift from observed completions vs. expected exposure across all open items at risk. |
 
 A strictly causal, scale-invariant, regularized **non-negative meta-learner**
 evaluates every active channel on out-of-sample predictions (pre-update in
-streaming mode, leave-one-out in batch `fit` mode) and learns continuous
-channel weights $w_m \ge 0$. Unhelpful channels shrink automatically toward
-`0.0`, leaving the frozen base prediction untouched. Calling `disable()`
-returns exact unmodified base predictions/logits immediately.
+streaming mode via a dual-speed Fixed-Share mixture over fast `HL=10`, slow
+`HL=60`, and zero-weight `base` regimes; exact leave-one-out in batch `fit`
+mode) and learns continuous channel weights $w_m \ge 0$. Unhelpful channels
+shrink automatically toward `0.0`, leaving the frozen base prediction
+untouched. Calling `disable()` returns exact unmodified base
+predictions/logits immediately.
 
 ---
 
@@ -102,4 +105,4 @@ clf_adapter.disable()
   settlement).
 - **Independent multi-domain benchmark:** See
   [`benchmarks/add-on/universal-adapter/README.md`](../benchmarks/add-on/universal-adapter/README.md)
-  for the preregistered four-domain evaluation of the frozen default adapter.
+  for the preregistered six-study evaluation (v1 + v2 unseen holdouts) of the frozen default adapter.
