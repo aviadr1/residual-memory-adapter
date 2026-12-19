@@ -106,7 +106,8 @@ def test_discovers_similarity_memory_multiclass_and_attenuates_ood():
     acc_base = float(np.mean(p_base.argmax(axis=1) == y_te))
     acc_adapt = float(np.mean(p_adapt.argmax(axis=1) == y_te))
     assert acc_adapt > acc_base + 0.25
-    assert adapter.channel_weights().get("similarity", 0.0) > 0.5
+    w = adapter.channel_weights()
+    assert any(k.startswith("similarity_") and v > 0.5 for k, v in w.items())
 
     # Orthogonal / far OOD queries in a higher-dim subspace should be attenuated
     far = _normalize(rng.normal(size=(200, d)))
@@ -228,3 +229,74 @@ def test_cpu_speed_multiclass_and_entity_rerank():
     elapsed = perf_counter() - t0
     assert p.shape == (3000, 77)
     assert elapsed < 2.0, f"expected fast CPU inference, got {elapsed:.3f}s"
+
+
+def test_linear_residual_captures_multiplicative_and_feature_drift():
+    rng = np.random.default_rng(23)
+    adapter = UniversalAdapter(task="regression")
+    errs_base, errs_adapt = [], []
+    for day in range(50):
+        x = rng.normal(size=(40, 6))
+        base = rng.normal(10.0, 5.0, size=40)
+        # Multiplicative slope drift + linear feature drift (zero mean additive bias!)
+        y = base + 0.4 * (base - 10.0) + 2.0 * x[:, 0] + rng.normal(0.0, 0.3, size=40)
+        pred = adapter.predict(base, X=x)
+        if day >= 15:
+            errs_base.append((base - y) ** 2)
+            errs_adapt.append((pred - y) ** 2)
+        adapter.update(base, y, X=x)
+    assert np.sqrt(np.mean(errs_adapt)) < 0.35 * np.sqrt(np.mean(errs_base))
+    assert adapter.channel_weights().get("linear_residual", 0.0) > 0.5
+
+
+def test_hierarchical_slot_borrows_strength_for_unseen_pair():
+    adapter = UniversalAdapter(task="regression")
+    # Entity 0 has +5 bias; Slot 1 has +3 bias across Entity 1; Entity 0 has never seen Slot 1!
+    for _ in range(15):
+        base = np.zeros(4)
+        ents = [0, 1, 1, 2]
+        slots = [0, 0, 1, 1]
+        y = np.array([5.0, 0.0, 3.0, 3.0])
+        adapter.update(base, y, entity_id=ents, slot=slots)
+    _, diag = adapter.predict_with_diagnostics(np.zeros(1), entity_id=[0], slot=[1])
+    # Unseen pair (entity=0, slot=1) should borrow positive shift from entity 0 + slot 1
+    assert diag["channel_deltas"]["temporal_slot_7"][0] > 3.0
+
+
+def test_query_gated_entity_mean_protects_unrelated_queries():
+    rng = np.random.default_rng(77)
+    d = 16
+    q_topic = _normalize(np.ones((1, d)))
+    q_orth = np.zeros((1, d))
+    q_orth[0, 0] = 1.0
+    q_orth[0, 1] = -1.0
+    q_orth = _normalize(q_orth)
+
+    # Doc 0 appeared as negative 20 times ONLY for queries near q_topic
+    q_tr = _normalize(np.repeat(q_topic, 40, axis=0) + 0.02 * rng.normal(size=(40, d)))
+    d_tr = np.array([0] * 20 + [1] * 20)
+    b_tr = np.zeros(40)
+    y_tr = np.array([0.0] * 20 + [1.0] * 20)
+
+    adapter = UniversalAdapter(task="binary").fit(b_tr, y_tr, X=q_tr, entity_id=d_tr)
+    _, diag_same = adapter.predict_with_diagnostics([0.0], X=q_topic, entity_id=[0])
+    _, diag_orth = adapter.predict_with_diagnostics([0.0], X=q_orth, entity_id=[0])
+    # Orthogonal query should have strongly attenuated entity_mean penalty vs matching topic
+    assert abs(diag_orth["channel_deltas"]["entity_mean"][0]) < 0.1 * abs(diag_same["channel_deltas"]["entity_mean"][0])
+
+
+def test_deduplicated_similarity_search_speed():
+    rng = np.random.default_rng(9)
+    # Simulate 500 queries x 30 docs = 15,000 rows with 768-dim query vectors
+    q_u = _normalize(rng.normal(size=(500, 768)))
+    q_rep = np.repeat(q_u, 30, axis=0)
+    docs = rng.integers(0, 800, size=15_000)
+    b = rng.normal(-2.0, 1.0, size=15_000)
+    y = (rng.uniform(size=15_000) < expit(b)).astype(float)
+
+    t0 = perf_counter()
+    adapter = UniversalAdapter(task="binary").fit(b, y, X=q_rep, entity_id=docs)
+    pred = adapter.predict_logits(b[:3000], X=q_rep[:3000], entity_id=docs[:3000])
+    elapsed = perf_counter() - t0
+    assert pred.shape == (3000,)
+    assert elapsed < 5.0, f"expected fast deduplicated fit+pred, got {elapsed:.2f}s"
